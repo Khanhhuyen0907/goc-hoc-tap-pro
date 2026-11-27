@@ -93,6 +93,115 @@ h1{margin:4px 0 8px;font-size:clamp(24px,3.8vw,34px);color:#9f4963;font-weight:8
 .ebook-prog-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #8b5cf6, #10b981); border-radius: 999px; transition: width 0.3s ease; }
 
 /* Paged Book Card */
+
+/* Giao diện chuẩn Phiếu Bài Tập PDF (Binocs Cùng Linh · TeamXomLa-English) + Kéo thả & Gõ trực tiếp */
+.ebook-pdf-card {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+.ebook-part-pill {
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 13px;
+  padding: 4px 13px;
+  border-radius: 8px;
+  letter-spacing: .02em;
+}
+.ebook-part-pill.c1 { background: #1d4ed8; }
+.ebook-part-pill.c2 { background: #0284c7; }
+.ebook-part-pill.c3 { background: #7e22ce; }
+.ebook-part-pill.c4 { background: #047857; }
+.ebook-part-pill.c5 { background: #be185d; }
+.ebook-part-pill.c6 { background: #b45309; }
+
+.ebook-word-box-pdf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: #fffbeb;
+  border: 2px dashed #f59e0b;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 10px 0 14px;
+}
+.ebook-drag-word {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  color: #1e293b;
+  font-weight: 800;
+  font-size: 13.5px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  cursor: grab;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  transition: transform 0.12s, border-color 0.12s, background 0.12s;
+}
+.ebook-drag-word:active { cursor: grabbing; transform: scale(1.04); }
+.ebook-drag-word:hover { border-color: #0284c7; background: #f0f9ff; }
+.ebook-drag-word.used { opacity: 0.42; text-decoration: line-through; background: #f1f5f9; color: #64748b; }
+
+.ebook-pic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 11px;
+  margin-top: 8px;
+}
+.ebook-pic-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.ebook-pic-card.drag-over { border-color: #0284c7; background: #e0f2fe; box-shadow: 0 0 0 3px rgba(2,132,199,0.2); }
+.ebook-pic-card.correct { border-color: #10b981; background: #ecfdf5; }
+.ebook-pic-card.wrong { border-color: #e11d48; background: #fff1f2; }
+.ebook-pic-num { align-self: flex-start; font-size: 12px; font-weight: 900; color: #334155; }
+.ebook-pic-visual { font-size: 38px; line-height: 1.15; margin: 4px 0 6px; }
+.ebook-fill-line {
+  width: 100%;
+  border: 0 !important;
+  border-bottom: 2px solid #334155 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  text-align: center;
+  font-weight: 800;
+  font-size: 13.5px;
+  color: #0f172a;
+  padding: 3px 4px !important;
+}
+.ebook-fill-line:focus { border-bottom-color: #0284c7 !important; color: #0284c7; }
+
+.ebook-tf-box-btn {
+  width: 44px;
+  height: 34px;
+  border-radius: 8px;
+  border: 2px solid #94a3b8;
+  background: #ffffff;
+  color: #1e293b;
+  font-weight: 900;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.12s;
+}
+.ebook-tf-box-btn.active-t { background: #10b981; border-color: #059669; color: #ffffff; }
+.ebook-tf-box-btn.active-f { background: #e11d48; border-color: #be123c; color: #ffffff; }
+
 .ebook-page-frame { background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%); border: 2px solid #f2d7df; border-radius: 20px; padding: 18px 20px; box-shadow: 0 8px 24px rgba(195,105,133,.08); }
 .ebook-page-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1.5px dashed #f2d7df; }
 .ebook-page-badge { background: #0284c7; color: #fff; font-weight: 900; font-size: 12px; padding: 5px 14px; border-radius: 999px; letter-spacing: .04em; }
@@ -3708,18 +3817,28 @@ CẤU TRÚC JSON ĐẦU RA:
 
   function renderSinglePartHtml(part, pIdx, partGrade) {
     const partPoints = Number(part.points) || (part.items ? part.items.length : 5);
+    const pillClass = 'c' + ((pIdx % 6) + 1);
+    const partBadgeLabel = `Part ${part.partNumber || (pIdx + 1)}`;
+    const subTitleClean = String(part.title || '').replace(/^part\s*\d+\s*[·\-–—:]?\s*/i, '').trim();
+    const scorePillText = partGrade ? `${partGrade.earned} / ${partPoints}` : `___ / ${partPoints}`;
+
     let bodyHtml = `
-      <div style="margin-bottom: 12px;">
-        <div style="font-weight:900; font-size:17px; color:#a64e68;">${escapeHTML(part.title || `Part ${pIdx + 1}`)} <span style="font-size:12px; background:#fff3c9; color:#8a6a16; padding:2px 9px; border-radius:999px; margin-left:6px;">${partPoints} điểm</span></div>
-        ${part.instruction ? `<div class="small-note" style="margin-top:4px; font-weight:700; color:#51434a;">${escapeHTML(part.instruction)} ${speakBtnHtml(part.instruction)}</div>` : ''}
-      </div>
+      <div class="ebook-pdf-card">
+        <div class="row-between" style="margin-bottom: 6px; flex-wrap:wrap; gap:8px;">
+          <div class="flex" style="gap:8px;">
+            <span class="ebook-part-pill ${pillClass}">${escapeHTML(partBadgeLabel)}</span>
+            ${subTitleClean ? `<span style="font-weight:800; font-size:15px; color:#1e293b;">${escapeHTML(subTitleClean)}</span>` : ''}
+          </div>
+          <span style="font-weight:900; font-size:13px; color:#047857; background:#ecfdf5; border:1px solid #a7f3d0; padding:3px 10px; border-radius:999px;">${escapeHTML(scorePillText)} điểm</span>
+        </div>
+        ${part.instruction ? `<div style="font-weight:700; font-size:13.5px; color:#334155; margin-bottom:10px;">${escapeHTML(part.instruction)} ${speakBtnHtml(part.instruction)}</div>` : ''}
     `;
 
     if (part.passage) {
       bodyHtml += `
         <div class="ebook-passage">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <span style="font-size:12px; font-weight:800; color:#2e6950;">📖 Reading Text</span>
+            <span style="font-size:12px; font-weight:800; color:#2e6950;">📖 Reading Passage (Kéo từ vào chỗ trống hoặc gõ trực tiếp)</span>
             ${speakBtnHtml(part.passage, 'Nghe đọc cả đoạn')}
           </div>
           <div>${escapeHTML(part.passage)}</div>
@@ -3734,43 +3853,57 @@ CẤU TRÚC JSON ĐẦU RA:
       );
       if (words.length > 0) {
         bodyHtml += `
-          <div class="ebook-word-bank">
-            <span style="font-size:12px; font-weight:800; color:#a64e68; align-self:center; margin-right:4px;">📦 Word Box:</span>
+          <div class="ebook-word-box-pdf">
+            <span style="font-size:12px; font-weight:900; color:#b45309; margin-right:2px;">📦 Kéo thả hoặc bấm chọn từ:</span>
             ${words.map(w => `
-              <span class="ebook-word-chip ${usedSet.has(String(w).toLowerCase()) ? 'used' : ''}" data-wb-word="${escapeHTML(w)}" data-wb-part="${pIdx}">
-                ${escapeHTML(w)}
-                <span data-speak-en="${escapeHTML(w)}" title="Nghe phát âm" style="font-size:11px; opacity:0.85;">🔊</span>
+              <span class="ebook-drag-word ${usedSet.has(String(w).toLowerCase()) ? 'used' : ''}" draggable="true" data-drag-word="${escapeHTML(w)}" data-wb-word="${escapeHTML(w)}" data-wb-part="${pIdx}">
+                <span>${escapeHTML(w)}</span>
+                <span data-speak-en="${escapeHTML(w)}" title="Nghe phát âm" style="font-size:11px; opacity:0.8;">🔊</span>
               </span>
             `).join('')}
           </div>
         `;
       }
-      bodyHtml += (part.items || []).map((item, iIdx) => {
-        const ansKey = `p${pIdx}_q${iIdx}`;
-        const val = currentEbookUserAnswers[ansKey] || '';
-        const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
-        const rowClass = qRes ? (qRes.correct ? 'correct' : 'wrong') : '';
-        const visualHtml = item.emoji ? `<span class="ebook-visual-badge">${escapeHTML(item.emoji)}</span>` : '';
-        const selectHtml = words.length > 0
-          ? `<select data-ebook-ans="${ansKey}" style="max-width:210px; font-weight:700;">
-              <option value="">-- Chọn từ --</option>
-              ${words.map(w => `<option value="${escapeHTML(w)}" ${String(val).toLowerCase() === String(w).toLowerCase() ? 'selected' : ''}>${escapeHTML(w)}</option>`).join('')}
-            </select>`
-          : `<input type="text" data-ebook-ans="${ansKey}" value="${escapeHTML(val)}" placeholder="Nhập từ tiếng Anh..." style="max-width:220px; font-weight:700;">`;
 
-        return `
-          <div class="ebook-q-row ${rowClass}">
-            <div class="row-between" style="flex-wrap:wrap; gap:8px;">
-              <div style="display:flex; align-items:center; flex:1; min-width:200px;">
-                ${visualHtml}
-                <div style="font-weight:700; font-size:14px;"><b>${item.num || (iIdx + 1)}.</b> ${escapeHTML(item.prompt)} ${speakBtnHtml(item.answer || item.prompt)}</div>
+      const hasPictureCards = (part.items || []).some(it => !!it.emoji);
+      if (hasPictureCards) {
+        bodyHtml += `<div class="ebook-pic-grid">` + (part.items || []).map((item, iIdx) => {
+          const ansKey = `p${pIdx}_q${iIdx}`;
+          const val = currentEbookUserAnswers[ansKey] || '';
+          const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
+          const cardClass = qRes ? (qRes.correct ? 'correct' : 'wrong') : '';
+          return `
+            <div class="ebook-pic-card ${cardClass}" data-drop-target="${ansKey}">
+              <div class="row-between" style="width:100%;">
+                <span class="ebook-pic-num">${item.num || (iIdx + 1)}</span>
+                ${speakBtnHtml(item.answer || item.prompt || '')}
               </div>
-              ${selectHtml}
+              <div class="ebook-pic-visual">${escapeHTML(item.emoji || '🖼️')}</div>
+              ${item.prompt ? `<div style="font-size:11.5px; color:#64748b; margin-bottom:4px; line-height:1.25;">${escapeHTML(item.prompt)}</div>` : ''}
+              <input type="text" class="ebook-fill-line" data-ebook-ans="${ansKey}" value="${escapeHTML(val)}" placeholder="Kéo hoặc gõ...">
+              ${qRes && !qRes.correct ? `<div style="font-size:11px; font-weight:800; color:#be123c; margin-top:4px;">ĐA: ${escapeHTML(item.answer)}</div>` : (qRes && qRes.correct ? `<div style="font-size:11px; font-weight:800; color:#047857; margin-top:4px;">✓ Đúng</div>` : '')}
             </div>
-            ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✓ Chính xác!' : `✗ Chưa đúng · Đáp án: <b>${escapeHTML(item.answer)}</b>`}${item.explanation ? ` — ${escapeHTML(item.explanation)}` : ''}</div>` : ''}
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('') + `</div>`;
+      } else {
+        bodyHtml += (part.items || []).map((item, iIdx) => {
+          const ansKey = `p${pIdx}_q${iIdx}`;
+          const val = currentEbookUserAnswers[ansKey] || '';
+          const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
+          const rowClass = qRes ? (qRes.correct ? 'correct' : 'wrong') : '';
+          return `
+            <div class="ebook-q-row ${rowClass}" data-drop-target="${ansKey}">
+              <div class="row-between" style="flex-wrap:wrap; gap:8px;">
+                <div style="font-weight:700; font-size:14px; flex:1; min-width:220px;">
+                  <b>${item.num || (iIdx + 1)}.</b> ${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}
+                </div>
+                <input type="text" class="ebook-fill-line" data-ebook-ans="${ansKey}" value="${escapeHTML(val)}" placeholder="Kéo từ hoặc gõ đáp án..." style="max-width:210px;">
+              </div>
+              ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✓ Chính xác!' : `✗ Chưa đúng · Đáp án: <b>${escapeHTML(item.answer)}</b>`}${item.explanation ? ` — ${escapeHTML(item.explanation)}` : ''}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
     } else if (part.type === 'true_false') {
       bodyHtml += (part.items || []).map((item, iIdx) => {
         const ansKey = `p${pIdx}_q${iIdx}`;
@@ -3780,10 +3913,12 @@ CẤU TRÚC JSON ĐẦU RA:
         return `
           <div class="ebook-q-row ${rowClass}">
             <div class="row-between" style="flex-wrap:wrap; gap:8px;">
-              <div style="font-weight:700; font-size:14px; flex:1;"><b>${item.num || (iIdx + 1)}.</b> ${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}</div>
+              <div style="font-weight:700; font-size:14px; flex:1;">
+                <b style="color:#475569; margin-right:4px;">${item.num || (iIdx + 1)}</b> ${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}
+              </div>
               <div class="ebook-tf-group">
-                <button type="button" class="ebook-tf-btn ${val === 'T' ? 'selected-t' : ''}" data-tf-ans="${ansKey}" data-tf-val="T">T (True)</button>
-                <button type="button" class="ebook-tf-btn ${val === 'F' ? 'selected-f' : ''}" data-tf-ans="${ansKey}" data-tf-val="F">F (False)</button>
+                <button type="button" class="ebook-tf-box-btn ${val === 'T' ? 'active-t' : ''}" data-tf-ans="${ansKey}" data-tf-val="T">T</button>
+                <button type="button" class="ebook-tf-box-btn ${val === 'F' ? 'active-f' : ''}" data-tf-ans="${ansKey}" data-tf-val="F">F</button>
               </div>
             </div>
             ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✓ Chính xác!' : `✗ Chưa đúng · Đáp án: <b>${escapeHTML(item.answer)}</b>`}${item.explanation ? ` — ${escapeHTML(item.explanation)}` : ''}</div>` : ''}
@@ -3792,29 +3927,30 @@ CẤU TRÚC JSON ĐẦU RA:
       }).join('');
     } else if (part.type === 'matching') {
       const opts = Array.isArray(part.options) ? part.options : [];
+      if (opts.length > 0) {
+        bodyHtml += `
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px 12px; margin-bottom:10px; font-size:13px; color:#334155;">
+            <div style="font-weight:800; margin-bottom:4px;">📌 Cột đáp án tham khảo:</div>
+            ${opts.map(op => `<div style="margin:2px 0;">${escapeHTML(op)}</div>`).join('')}
+          </div>
+        `;
+      }
       bodyHtml += (part.items || []).map((item, iIdx) => {
         const ansKey = `p${pIdx}_q${iIdx}`;
-        const val = String(currentEbookUserAnswers[ansKey] || '').toLowerCase();
+        const val = String(currentEbookUserAnswers[ansKey] || '');
         const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
         const rowClass = qRes ? (qRes.correct ? 'correct' : 'wrong') : '';
         return `
           <div class="ebook-q-row ${rowClass}">
             <div class="row-between" style="flex-wrap:wrap; gap:8px;">
-              <div style="font-weight:700; font-size:14px;"><b>${item.num || (iIdx + 1)}.</b> ${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}</div>
-              <select data-ebook-ans="${ansKey}" style="max-width:360px; font-weight:700;">
-                <option value="">-- Chọn nghĩa tương ứng --</option>
-                ${opts.map(op => {
-                  const letter = String(op).trim().charAt(0).toLowerCase();
-                  return `<option value="${escapeHTML(letter)}" ${val === letter ? 'selected' : ''}>${escapeHTML(op)}</option>`;
-                }).join('')}
-              </select>
+              <div style="font-weight:800; font-size:14px;"><b>${item.num || (iIdx + 1)}.</b> ${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}</div>
+              <input type="text" class="ebook-fill-line" data-ebook-ans="${ansKey}" value="${escapeHTML(val)}" placeholder="Gõ chữ cái (VD: b, c)..." style="max-width:170px;">
             </div>
             ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✓ Chính xác!' : `✗ Chưa đúng · Đáp án: <b>${escapeHTML(item.answer)}</b>`}${item.explanation ? ` — ${escapeHTML(item.explanation)}` : ''}</div>` : ''}
           </div>
         `;
       }).join('');
     } else if (part.type === 'ordering') {
-      const totalOrd = (part.items || []).length;
       bodyHtml += (part.items || []).map((item, iIdx) => {
         const ansKey = `p${pIdx}_q${iIdx}`;
         const val = String(currentEbookUserAnswers[ansKey] || '');
@@ -3824,10 +3960,7 @@ CẤU TRÚC JSON ĐẦU RA:
           <div class="ebook-q-row ${rowClass}">
             <div class="row-between" style="flex-wrap:wrap; gap:8px;">
               <div style="font-weight:700; font-size:14px; flex:1;">${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}</div>
-              <select data-ebook-ans="${ansKey}" style="max-width:140px; font-weight:800;">
-                <option value="">-- Thứ tự --</option>
-                ${Array.from({length: totalOrd}, (_, k) => `<option value="${k+1}" ${val === String(k+1) ? 'selected' : ''}>Bước ${k+1}</option>`).join('')}
-              </select>
+              <input type="text" class="ebook-fill-line" data-ebook-ans="${ansKey}" value="${escapeHTML(val)}" placeholder="Số (1, 2, 3...)" style="max-width:110px;">
             </div>
             ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✓ Đúng thứ tự!' : `✗ Chưa đúng · Thứ tự đúng: <b>${escapeHTML(item.answer)}</b>`}</div>` : ''}
           </div>
@@ -3859,23 +3992,25 @@ CẤU TRÚC JSON ĐẦU RA:
       const kws = Array.isArray(part.keywords) ? part.keywords : [];
       const lowerVal = val.toLowerCase();
       const kwHtml = kws.length > 0 ? `
-        <div style="margin-bottom:8px;">
-          <span style="font-size:12px; font-weight:800; color:#8a7b82;">Từ khóa gợi ý (tự sáng xanh khi dùng): </span>
-          ${kws.map(k => `<span class="ebook-kw-chip ${lowerVal.includes(String(k).toLowerCase()) ? 'hit' : ''}">${escapeHTML(k)}</span>`).join('')}
+        <div class="ebook-word-box-pdf">
+          <span style="font-size:12px; font-weight:900; color:#b45309;">🔑 Kéo thả hoặc bấm chèn từ gợi ý: </span>
+          ${kws.map(k => `<span class="ebook-drag-word ${lowerVal.includes(String(k).toLowerCase()) ? 'used' : ''}" draggable="true" data-drag-word="${escapeHTML(k)}" data-insert-writing="${ansKey}">${escapeHTML(k)}</span>`).join('')}
         </div>
       ` : '';
       const wRes = partGrade && partGrade.writingFeedback ? partGrade.writingFeedback : null;
 
       bodyHtml += `
-        <div class="ebook-q-row">
-          <div style="font-weight:700; font-size:14px; margin-bottom:8px; color:#51434a;">✍️ ${escapeHTML(part.prompt || part.instruction || '')} ${speakBtnHtml(part.prompt || '')}</div>
+        <div class="ebook-q-row" data-drop-writing="${ansKey}">
+          <div style="font-weight:700; font-size:14px; margin-bottom:8px; color:#1e293b;">✍️ ${escapeHTML(part.prompt || part.instruction || '')} ${speakBtnHtml(part.prompt || '')}</div>
           ${kwHtml}
-          <textarea rows="5" data-ebook-writing="${ansKey}" placeholder="Con viết bài bằng tiếng Anh vào đây nhé..." style="width:100%; border:1.5px solid #f4cad7; border-radius:12px; padding:12px; font-size:14.5px; line-height:1.6;">${escapeHTML(val)}</textarea>
-          ${wRes ? `<div class="ebook-fb-feedback ok" style="margin-top:10px; white-space:pre-line;">🤖 <b>Thỏ AI chấm phần viết (${partGrade.earned}/${partPoints} điểm):</b>\n${escapeHTML(wRes)}</div>` : ''}
+          <textarea rows="5" data-ebook-writing="${ansKey}" placeholder="Con viết bài bằng tiếng Anh vào đây nhé..." style="width:100%; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px; font-size:14.5px; line-height:1.6;">${escapeHTML(val)}</textarea>
+          ${wRes ? `<div class="ebook-fb-feedback ok" style="margin-top:10px; white-space:pre-line;">🤖 <b>Thỏ AI chấm phần viết (${partGrade.earned}/${partPoints} điểm):</b>
+${escapeHTML(wRes)}</div>` : ''}
         </div>
       `;
     }
 
+    bodyHtml += `</div>`;
     return bodyHtml;
   }
 
@@ -4061,6 +4196,20 @@ CẤU TRÚC JSON ĐẦU RA:
       return;
     }
 
+    // Bấm chip từ khóa trong phần Writing để chèn nhanh vào đoạn văn
+    const writeKwChip = e.target.closest('[data-insert-writing]');
+    if (writeKwChip) {
+      const wKey = writeKwChip.dataset.insertWriting;
+      const kwText = writeKwChip.dataset.dragWord || '';
+      if (wKey && kwText) {
+        const prev = String(currentEbookUserAnswers[wKey] || '');
+        currentEbookUserAnswers[wKey] = prev ? (prev + (/[.!?]\s*$/.test(prev) ? ' ' : ' ') + kwText) : kwText;
+        persistEbookDraft();
+        renderEbookWorkspace();
+      }
+      return;
+    }
+
     // Bấm chip ngân hàng từ để điền nhanh vào ô trống tiếp theo trên trang hiện tại
     const wbChip = e.target.closest('[data-wb-word]');
     if (wbChip && currentEbookSchema) {
@@ -4077,6 +4226,62 @@ CẤU TRÚC JSON ĐẦU RA:
       }
       return;
     }
+
+
+  let draggedEbookWord = '';
+
+  document.addEventListener('dragstart', e => {
+    const chip = e.target.closest('[data-drag-word]');
+    if (!chip) return;
+    draggedEbookWord = chip.dataset.dragWord || '';
+    try {
+      e.dataTransfer.setData('text/plain', draggedEbookWord);
+      e.dataTransfer.effectAllowed = 'copy';
+    } catch (err) {}
+  });
+
+  document.addEventListener('dragover', e => {
+    const target = e.target.closest('[data-drop-target], [data-drop-writing], [data-ebook-ans]');
+    if (!target) return;
+    e.preventDefault();
+    const card = target.closest('.ebook-pic-card, .ebook-q-row');
+    if (card) card.classList.add('drag-over');
+  });
+
+  document.addEventListener('dragleave', e => {
+    const card = e.target.closest('.ebook-pic-card, .ebook-q-row');
+    if (card) card.classList.remove('drag-over');
+  });
+
+  document.addEventListener('drop', e => {
+    const target = e.target.closest('[data-drop-target], [data-drop-writing], [data-ebook-ans]');
+    if (!target) return;
+    e.preventDefault();
+    document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+
+    let word = draggedEbookWord;
+    try {
+      const dtWord = e.dataTransfer && e.dataTransfer.getData('text/plain');
+      if (dtWord) word = dtWord;
+    } catch (err) {}
+    if (!word) return;
+
+    const writeKey = target.dataset.dropWriting || (target.matches('[data-ebook-writing]') ? target.dataset.ebookWriting : '');
+    if (writeKey) {
+      const prev = String(currentEbookUserAnswers[writeKey] || '');
+      currentEbookUserAnswers[writeKey] = prev ? (prev + (/[.!?]\s*$/.test(prev) ? ' ' : ' ') + word) : word;
+      persistEbookDraft();
+      renderEbookWorkspace();
+      return;
+    }
+
+    const ansKey = target.dataset.dropTarget || (target.matches('[data-ebook-ans]') ? target.dataset.ebookAns : '');
+    if (ansKey) {
+      currentEbookUserAnswers[ansKey] = word;
+      persistEbookDraft();
+      renderEbookWorkspace();
+    }
+  });
 
     // Nút True / False
     const tfBtn = e.target.closest('[data-tf-ans]');
