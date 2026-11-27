@@ -1649,8 +1649,8 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
   //  THỎ AI CHUYÊN GIA ĐÁNH GIÁ VĂN HỌC
   // ========================================================
   async function callGeminiForEssay(contentsPayload, systemPrompt) {
-    let saved = localStorage.getItem('GEMINI_WORKING_MODEL') || 'gemini-1.5-flash';
-    let modelsToTry = [saved, ...['gemini-2.5-flash', 'gemini-2.0-flash-exp', 'gemini-1.5-flash'].filter(m => m !== saved)];
+    let saved = localStorage.getItem('GEMINI_WORKING_MODEL') || 'gemini-2.5-flash';
+    let modelsToTry = [saved, ...['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-pro'].filter(m => m !== saved)];
     let lastError = "";
     
     for (const m of modelsToTry) {
@@ -1851,9 +1851,9 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     div.innerHTML += text; box.appendChild(div); box.scrollTop = box.scrollHeight; return div;
   }
 
-  const ULTRA_FAST_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash-exp', 'gemini-1.5-flash'];
+  const ULTRA_FAST_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-pro'];
   async function callUltraFastGemini(contentsPayload, systemPrompt) {
-    let saved = localStorage.getItem('GEMINI_WORKING_MODEL') || 'gemini-1.5-flash';
+    let saved = localStorage.getItem('GEMINI_WORKING_MODEL') || 'gemini-2.5-flash';
     let modelsToTry = [saved, ...ULTRA_FAST_MODELS.filter(m => m !== saved)];
     let lastError = "";
     
@@ -2512,6 +2512,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     localStorage.setItem('TELE_CHAT_ID', $('cfgTeleChatId').value.trim());
 
     localStorage.removeItem('CUSTOM_ESSAY_SHEET_URL');
+  if ((localStorage.getItem('GEMINI_WORKING_MODEL') || '').includes('1.5')) localStorage.removeItem('GEMINI_WORKING_MODEL');
   updateSheetLinkUI();
     $('configDialog').close();
     toast("Đã lưu cài đặt thành công! ");
@@ -3433,7 +3434,7 @@ CẤU TRÚC JSON ĐẦU RA:
     }
     partsPayload.push({ text: promptText });
 
-    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash-exp', 'gemini-1.5-flash'];
+    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-pro'];
     let lastErr = '';
     for (const m of modelsToTry) {
       try {
