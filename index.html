@@ -1650,7 +1650,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
   // ========================================================
   async function callGeminiForEssay(contentsPayload, systemPrompt) {
     let saved = localStorage.getItem('GEMINI_WORKING_MODEL') || 'gemini-2.5-flash';
-    let modelsToTry = [saved, ...['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-pro'].filter(m => m !== saved)];
+    let modelsToTry = [saved, ...['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-3.1-pro-preview'].filter(m => m !== saved)];
     let lastError = "";
     
     for (const m of modelsToTry) {
@@ -1851,7 +1851,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     div.innerHTML += text; box.appendChild(div); box.scrollTop = box.scrollHeight; return div;
   }
 
-  const ULTRA_FAST_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-pro'];
+  const ULTRA_FAST_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-3.1-pro-preview'];
   async function callUltraFastGemini(contentsPayload, systemPrompt) {
     let saved = localStorage.getItem('GEMINI_WORKING_MODEL') || 'gemini-2.5-flash';
     let modelsToTry = [saved, ...ULTRA_FAST_MODELS.filter(m => m !== saved)];
@@ -3434,7 +3434,7 @@ CẤU TRÚC JSON ĐẦU RA:
     }
     partsPayload.push({ text: promptText });
 
-    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-pro'];
+    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-3.1-pro-preview'];
     let lastErr = '';
     for (const m of modelsToTry) {
       try {
@@ -3468,6 +3468,44 @@ CẤU TRÚC JSON ĐẦU RA:
         lastErr = e.message;
       }
     }
+    // Tự động dò danh sách model khả dụng từ tài khoản Gemini API nếu các model mặc định bị từ chối
+    try {
+      const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${geminiApiKey}`);
+      const listData = await listRes.json();
+      if (listData && Array.isArray(listData.models)) {
+        const usable = listData.models
+          .filter(md => Array.isArray(md.supportedGenerationMethods) && md.supportedGenerationMethods.includes("generateContent"))
+          .map(md => String(md.name || "").replace(/^models\//, ""))
+          .filter(name => /gemini/i.test(name) && !/embedding|imagen|veo|tts|live/i.test(name));
+        for (const dynModel of usable.slice(0, 4)) {
+          try {
+            const ep = `https://generativelanguage.googleapis.com/v1beta/models/${dynModel}:generateContent?key=${geminiApiKey}`;
+            const r2 = await fetch(ep, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ role: 'user', parts: partsPayload }],
+                generationConfig: {
+                  temperature: 0.2,
+                  maxOutputTokens: 8192,
+                  responseMimeType: "application/json"
+                }
+              })
+            });
+            const d2 = await r2.json();
+            if (d2 && d2.candidates && d2.candidates[0] && d2.candidates[0].content) {
+              const rawT = d2.candidates[0].content.parts.map(p => p.text || '').join('').trim();
+              const cleanT = rawT.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+              const parsed2 = JSON.parse(cleanT);
+              if (parsed2 && Array.isArray(parsed2.parts) && parsed2.parts.length > 0) {
+                return parsed2;
+              }
+            }
+          } catch (eDyn) {}
+        }
+      }
+    } catch (eList) {}
+
     throw new Error(lastErr || "AI chưa phân tích được file PDF này.");
   }
 
