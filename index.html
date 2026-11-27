@@ -82,6 +82,138 @@ h1{margin:4px 0 8px;font-size:clamp(24px,3.8vw,34px);color:#9f4963;font-weight:8
 .ebook-video-chip { display: inline-flex; align-items: center; gap: 5px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-weight: 800; font-size: 12px; padding: 5px 10px; border-radius: 9px; text-decoration: none; cursor: pointer; margin: 2px 4px 2px 0; transition: 0.15s; }
 .ebook-video-chip:hover { background: #fee2e2; }
 
+
+/* Giao diện chuẩn Binocs Cùng Linh · TeamXomLa-English (giống 100% phiếu bài tập PDF) */
+.binocs-sheet-header {
+  background: #ffffff;
+  border-bottom: 3px solid #16a34a;
+  padding: 14px 18px 12px;
+  border-radius: 16px 16px 0 0;
+}
+.binocs-brand-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.binocs-logo-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dcfce7, #fef9c3);
+  border: 2px solid #16a34a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.binocs-week-pill {
+  background: #f59e0b;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 13.5px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 8px rgba(245,158,11,0.25);
+}
+.binocs-meta-line {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1fr;
+  gap: 14px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #334155;
+}
+.binocs-meta-field {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  border-bottom: 1.5px dotted #94a3b8;
+  padding-bottom: 3px;
+}
+.binocs-meta-field input {
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 4px !important;
+  font-weight: 800;
+  font-size: 13.5px;
+  color: #0f172a;
+  width: 100%;
+  outline: none !important;
+}
+.binocs-status-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+  padding: 9px 16px;
+  margin-bottom: 14px;
+}
+.binocs-tf-cell-box {
+  width: 44px;
+  height: 32px;
+  border-radius: 7px;
+  border: 2px solid #94a3b8;
+  background: #ffffff;
+  color: #1e293b;
+  font-weight: 900;
+  font-size: 13.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.12s;
+}
+.binocs-tf-cell-box.example-fixed {
+  border-color: #16a34a;
+  color: #15803d;
+  background: #f0fdf4;
+  cursor: default;
+}
+.binocs-tf-cell-box.sel-t {
+  background: #16a34a;
+  border-color: #15803d;
+  color: #ffffff;
+}
+.binocs-tf-cell-box.sel-f {
+  background: #e11d48;
+  border-color: #be123c;
+  color: #ffffff;
+}
+.binocs-tf-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 6px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.binocs-tf-row:last-child { border-bottom: 0; }
+.binocs-example-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: 6px;
+}
+@media(max-width:768px){
+  .binocs-meta-line { grid-template-columns: 1fr; gap: 8px; }
+}
+
 .ebook-book-header { background: linear-gradient(135deg, #f5f9ff, #fff5f8); border: 1.5px solid #dbe7ff; border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; }
 .ebook-brand-pill { display: inline-block; background: #fff3c9; color: #8a6a16; font-weight: 800; font-size: 11px; padding: 3px 10px; border-radius: 999px; letter-spacing: .04em; text-transform: uppercase; }
 .ebook-student-grid { display: grid; grid-template-columns: 1.3fr 0.8fr 0.9fr; gap: 10px; margin: 12px 0; }
@@ -852,32 +984,39 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
 
         <!-- KHÔNG GIAN LÀM BÀI SÁCH ĐIỆN TỬ LẬT TRANG -->
         <div id="ebookWorkspace" style="display:none;">
-          <!-- 1. HEADER SÁCH ĐIỆN TỬ + THÔNG TIN BÉ + THANH TIẾN ĐỘ -->
-          <div class="ebook-book-header">
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-              <span class="ebook-brand-pill" id="ebookSubjectPill">ENGLISH E-WORKBOOK · WATCH · READ · SPEAK · WRITE</span>
-              <span class="small-note" id="ebookSubTitleText" style="font-weight:700; color:#0369a1;"></span>
-            </div>
-            <h3 id="ebookBookHeading" style="margin:6px 0 2px; font-size:20px; font-weight:900; color:#1e293b;"></h3>
+          <!-- 1. HEADER PHIẾU BÀI TẬP BINOCS CÙNG LINH + THÔNG TIN BÉ + THANH TIẾN ĐỘ -->
+          <div style="margin-bottom: 14px;">
+            <div class="binocs-sheet-header">
+              <div class="binocs-brand-row">
+                <div class="flex" style="gap:10px;">
+                  <span class="binocs-logo-badge">🦉</span>
+                  <div>
+                    <div id="ebookBookHeading" style="font-size:21px; font-weight:900; color:#15803d; line-height:1.15;">Binocs Cùng Linh</div>
+                    <div id="ebookSubTitleText" style="font-size:12.5px; font-weight:700; color:#64748b; margin-top:2px;">TeamXomLa-English · Watch · Read · Speak · Write</div>
+                  </div>
+                </div>
+                <span class="binocs-week-pill" id="binocsWeekBadge">WEEK 01</span>
+              </div>
 
-            <div class="ebook-student-grid">
-              <div>
-                <label style="font-size:11.5px; margin-bottom:3px;">Họ và tên bé (Name)</label>
-                <input type="text" id="ebookStudentName" value="Khánh Huyền" placeholder="Họ và tên bé...">
-              </div>
-              <div>
-                <label style="font-size:11.5px; margin-bottom:3px;">Lớp (Class)</label>
-                <input type="text" id="ebookStudentClass" placeholder="VD: 4A...">
-              </div>
-              <div>
-                <label style="font-size:11.5px; margin-bottom:3px;">Ngày làm (Date)</label>
-                <input type="date" id="ebookStudentDate">
+              <div class="binocs-meta-line">
+                <div class="binocs-meta-field">
+                  <span>Name:</span>
+                  <input type="text" id="ebookStudentName" value="Khánh Huyền" placeholder="Họ và tên bé...">
+                </div>
+                <div class="binocs-meta-field">
+                  <span>Class:</span>
+                  <input type="text" id="ebookStudentClass" placeholder="Lớp...">
+                </div>
+                <div class="binocs-meta-field">
+                  <span>Date:</span>
+                  <input type="date" id="ebookStudentDate">
+                </div>
               </div>
             </div>
 
-            <div class="ebook-status-bar">
+            <div class="binocs-status-strip">
               <div class="flex" style="gap:8px;">
-                <span style="font-weight:800; font-size:13px; color:#334155;" id="ebookProgressLabel">Tiến độ hoàn thành: 0/0 phần</span>
+                <span style="font-weight:800; font-size:12.5px; color:#334155;" id="ebookProgressLabel">Tiến độ: 0/0 phần</span>
                 <span class="ebook-pill-saved" id="ebookAutoSaveBadge">💾 Đã lưu tự động</span>
               </div>
               <div class="flex" style="gap:8px;">
@@ -886,7 +1025,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
                 <button type="button" class="btn btn-soft btn-small" id="btnEbookTopReset" style="color:#b64b63;">🔄 Làm lại</button>
               </div>
             </div>
-            <div class="ebook-prog-track"><div class="ebook-prog-fill" id="ebookProgFill" style="width:0%;"></div></div>
+            <div class="ebook-prog-track" style="margin-top:6px;"><div class="ebook-prog-fill" id="ebookProgFill" style="width:0%;"></div></div>
           </div>
 
           <!-- HỌC LIỆU ĐA PHƯƠNG TIỆN ĐI KÈM (AUDIO MP3 · MINDMAP · VIDEO) -->
@@ -3492,7 +3631,7 @@ Hãy đọc kỹ file PDF ĐỀ BÀI (và file PDF ĐÁP ÁN / KEY nếu đượ
 
 QUY TẮC BẮT BUỘC:
 1. Chỉ trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc trong markdown \`\`\`json, không thêm lời giải thích ngoài JSON).
-2. Giữ nguyên đầy đủ tất cả các phần (Part 1, Part 2, Part 3...) và tất cả các câu hỏi. Nếu có câu ví dụ (0), hãy ghi chú rõ hoặc chỉ đưa các câu hỏi tính điểm (1, 2, 3...) vào mảng "items".
+2. Giữ nguyên đầy đủ tất cả các phần (Part 1, Part 2, Part 3...) và tất cả các câu hỏi. Nếu phiếu có câu ví dụ mẫu (0), hãy đưa vào trường "example": { "num": 0, "emoji": "...", "prompt": "...", "answer": "..." } (nếu là matching thì "answer": "a. ...") và đưa các câu hỏi tính điểm (1, 2, 3...) vào mảng "items".
 3. Sử dụng đúng 6 loại bài tập ("type") sau:
    - "word_bank": Nhìn tranh / đọc câu / đọc đoạn văn và chọn từ từ hộp từ gợi ý.
      + "wordBank": mảng các từ gợi ý trong hộp (bao gồm cả từ thừa nếu có), ví dụ ["penguin", "fish", "seal", "basement"].
@@ -3798,8 +3937,12 @@ CẤU TRÚC JSON ĐẦU RA:
     const completedParts = parts.filter((p, idx) => isPartCompleted(p, idx)).length;
     const totalMax = computeTotalMaxPoints(currentEbookSchema);
 
-    $('ebookBookHeading').textContent = currentEbookSchema.title || 'Sách Bài Tập Điện Tử Tiếng Anh';
-    $('ebookSubTitleText').textContent = currentEbookSchema.subtitle || '';
+    $('ebookBookHeading').textContent = currentEbookSchema.brandTitle || 'Binocs Cùng Linh';
+    $('ebookSubTitleText').textContent = currentEbookSchema.subtitle || 'TeamXomLa-English · Watch · Read · Speak · Write';
+    const weekMatch = (currentEbookSchema.title || '').match(/(week\s*\d+|tuần\s*\d+)/i);
+    if ($('binocsWeekBadge')) {
+      $('binocsWeekBadge').textContent = weekMatch ? weekMatch[0].toUpperCase() : (currentEbookSchema.title || 'WEEK 01');
+    }
     $('ebookProgressLabel').textContent = `Tiến độ hoàn thành: ${completedParts}/${totalParts} phần`;
     const pct = totalParts > 0 ? Math.round((completedParts / totalParts) * 100) : 0;
     $('ebookProgFill').style.width = `${pct}%`;
@@ -3865,9 +4008,19 @@ CẤU TRÚC JSON ĐẦU RA:
         `;
       }
 
-      const hasPictureCards = (part.items || []).some(it => !!it.emoji);
+      const hasPictureCards = (part.items || []).some(it => !!it.emoji) || (part.example && part.example.emoji);
       if (hasPictureCards) {
-        bodyHtml += `<div class="ebook-pic-grid">` + (part.items || []).map((item, iIdx) => {
+        const exCard = part.example ? `
+          <div class="ebook-pic-card" style="background:#f0fdf4; border-color:#86efac;">
+            <div class="row-between" style="width:100%;">
+              <span class="ebook-pic-num">0</span>
+              <span class="binocs-example-tag">Ví dụ</span>
+            </div>
+            <div class="ebook-pic-visual">${escapeHTML(part.example.emoji || '🐧')}</div>
+            <div style="font-weight:900; font-size:13.5px; color:#15803d; border-bottom:2px solid #16a34a; width:100%; padding-bottom:3px;">${escapeHTML(part.example.answer || part.example.prompt || '')}</div>
+          </div>
+        ` : '';
+        bodyHtml += `<div class="ebook-pic-grid">${exCard}` + (part.items || []).map((item, iIdx) => {
           const ansKey = `p${pIdx}_q${iIdx}`;
           const val = currentEbookUserAnswers[ansKey] || '';
           const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
@@ -3905,6 +4058,17 @@ CẤU TRÚC JSON ĐẦU RA:
         }).join('');
       }
     } else if (part.type === 'true_false') {
+      if (part.example) {
+        bodyHtml += `
+          <div class="binocs-tf-row" style="background:#f0fdf4; border-radius:8px; padding:9px 10px; margin-bottom:4px;">
+            <div style="font-weight:700; font-size:14px; flex:1;">
+              <b style="color:#15803d; margin-right:6px;">0</b> ${escapeHTML(part.example.prompt || '')}
+              <span class="binocs-example-tag">Ví dụ</span>
+            </div>
+            <span class="binocs-tf-cell-box example-fixed">${escapeHTML(String(part.example.answer || 'T').toUpperCase())}</span>
+          </div>
+        `;
+      }
       bodyHtml += (part.items || []).map((item, iIdx) => {
         const ansKey = `p${pIdx}_q${iIdx}`;
         const val = String(currentEbookUserAnswers[ansKey] || '').toUpperCase();
