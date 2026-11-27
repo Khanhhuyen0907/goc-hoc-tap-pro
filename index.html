@@ -61,6 +61,99 @@ h1{margin:4px 0 8px;font-size:clamp(24px,3.8vw,34px);color:#9f4963;font-weight:8
 .main-tab-btn.active { background: #e97998; color: #fff; border-color: #e97998; box-shadow: 0 4px 12px rgba(233,121,152,0.25); }
 
 .view-homework { display: grid; grid-template-columns: minmax(400px, 1fr) 340px; gap: 18px; align-items: start; }
+
+/* CSS TAB BÀI TẬP ĐIỆN TỬ (SÁCH ĐIỆN TỬ TIẾNG ANH LẬT TRANG & CHỤP FACEBOOK) */
+.view-ebook { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: start; }
+.ebook-list-container { display: flex; flex-direction: column; gap: 8px; max-height: 760px; overflow-y: auto; padding-right: 4px; }
+.ebook-item-card { background: #fff; border: 1px solid #f4cad7; border-radius: 13px; padding: 12px; cursor: pointer; transition: 0.2s; position: relative; }
+.ebook-item-card:hover { background: #fff0f4; border-color: #e97998; }
+.ebook-item-card.active { background: #fff2f6; border-color: #e97998; box-shadow: 0 4px 14px rgba(233,121,152,0.22); }
+
+/* E-Book Header & Student Info */
+
+/* Học Liệu Đa Phương Tiện đi kèm tuần học (MP3, Mindmap, Video) */
+.ebook-media-hub { background: linear-gradient(135deg, #f0fdf4, #eff6ff); border: 1.5px solid #bbf7d0; border-radius: 16px; padding: 13px 16px; margin-bottom: 14px; }
+.ebook-media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+.ebook-media-card { background: #fff; border: 1px solid #dbeafe; border-radius: 12px; padding: 10px 12px; }
+.ebook-media-card-title { font-size: 12.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+.ebook-mindmap-thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
+.ebook-mindmap-thumb { width: 84px; height: 62px; object-fit: cover; border-radius: 8px; border: 1.5px solid #93c5fd; cursor: pointer; transition: 0.15s; background: #f8fafc; }
+.ebook-mindmap-thumb:hover { transform: scale(1.05); border-color: #2563eb; }
+.ebook-video-chip { display: inline-flex; align-items: center; gap: 5px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-weight: 800; font-size: 12px; padding: 5px 10px; border-radius: 9px; text-decoration: none; cursor: pointer; margin: 2px 4px 2px 0; transition: 0.15s; }
+.ebook-video-chip:hover { background: #fee2e2; }
+
+.ebook-book-header { background: linear-gradient(135deg, #f5f9ff, #fff5f8); border: 1.5px solid #dbe7ff; border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; }
+.ebook-brand-pill { display: inline-block; background: #fff3c9; color: #8a6a16; font-weight: 800; font-size: 11px; padding: 3px 10px; border-radius: 999px; letter-spacing: .04em; text-transform: uppercase; }
+.ebook-student-grid { display: grid; grid-template-columns: 1.3fr 0.8fr 0.9fr; gap: 10px; margin: 12px 0; }
+.ebook-student-grid input { background: #fff; border: 1.5px solid #e2d5dc; border-radius: 11px; padding: 8px 12px; font-weight: 700; font-size: 13.5px; color: #51434a; }
+.ebook-status-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ebook-pill-saved { background: #e3f2ff; color: #1558b0; font-weight: 800; font-size: 12px; padding: 4px 11px; border-radius: 999px; }
+.ebook-pill-score { background: #fff3c9; color: #8a6a16; font-weight: 900; font-size: 13px; padding: 5px 13px; border-radius: 999px; border: 1px solid #f3d98b; }
+.ebook-prog-track { height: 8px; background: #e9eef5; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+.ebook-prog-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #8b5cf6, #10b981); border-radius: 999px; transition: width 0.3s ease; }
+
+/* Paged Book Card */
+.ebook-page-frame { background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%); border: 2px solid #f2d7df; border-radius: 20px; padding: 18px 20px; box-shadow: 0 8px 24px rgba(195,105,133,.08); }
+.ebook-page-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1.5px dashed #f2d7df; }
+.ebook-page-badge { background: #0284c7; color: #fff; font-weight: 900; font-size: 12px; padding: 5px 14px; border-radius: 999px; letter-spacing: .04em; }
+.ebook-page-dots { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
+.ebook-page-dot { border: 1.5px solid #f2d7df; background: #fff; color: #8a5665; font-weight: 800; font-size: 11.5px; padding: 4px 10px; border-radius: 8px; cursor: pointer; }
+.ebook-page-dot.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+.ebook-page-dot.graded { background: #e1f5ec; color: #2e6950; border-color: #86efac; }
+.ebook-page-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1.5px dashed #f2d7df; }
+
+/* Question Components & English TTS */
+.ebook-speak-btn { border: 1px solid #bae6fd; background: #f0f9ff; color: #0369a1; border-radius: 999px; padding: 2px 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; transition: 0.15s; vertical-align: middle; }
+.ebook-speak-btn:hover { background: #0284c7; color: #fff; }
+.ebook-word-bank { display: flex; flex-wrap: wrap; gap: 7px; background: #fff0f4; border: 1px solid #f4cad7; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
+.ebook-word-chip { background: #fff; border: 1.5px solid #e97998; color: #a64e68; font-weight: 800; font-size: 13px; padding: 4px 11px; border-radius: 999px; cursor: pointer; transition: 0.15s; user-select: none; display: inline-flex; align-items: center; gap: 5px; }
+.ebook-word-chip:hover { background: #e97998; color: #fff; }
+.ebook-word-chip.used { opacity: 0.45; text-decoration: line-through; background: #f5f5f5; border-color: #ccc; color: #888; }
+.ebook-passage { background: #f8fcfb; border-left: 4px solid #4c9475; padding: 13px 16px; border-radius: 10px; line-height: 1.8; font-size: 14.5px; color: #3c4a45; margin-bottom: 14px; white-space: pre-line; }
+.ebook-q-row { background: #fff; border: 1.5px solid #f2d7df; border-radius: 13px; padding: 12px 14px; margin-bottom: 10px; transition: 0.2s; }
+.ebook-q-row.correct { border-color: #4c9475; background: #f1fbf7; }
+.ebook-q-row.wrong { border-color: #e95f83; background: #fff2f5; }
+.ebook-visual-badge { display: inline-flex; align-items: center; justify-content: center; font-size: 26px; background: #fff8fa; border: 1px solid #f4cad7; border-radius: 10px; width: 44px; height: 44px; margin-right: 8px; flex-shrink: 0; }
+.ebook-tf-group { display: inline-flex; gap: 8px; }
+.ebook-tf-btn { border: 1.5px solid #f4cad7; background: #fff; color: #8a5665; font-weight: 800; padding: 6px 15px; border-radius: 9px; cursor: pointer; font-size: 13px; }
+.ebook-tf-btn.selected-t { background: #36795f; color: #fff; border-color: #36795f; }
+.ebook-tf-btn.selected-f { background: #c95c78; color: #fff; border-color: #c95c78; }
+.ebook-mc-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }
+.ebook-mc-opt { border: 1.5px solid #f2d7df; background: #fffafb; border-radius: 10px; padding: 8px 12px; cursor: pointer; font-weight: 700; font-size: 13.5px; text-align: left; display: flex; align-items: center; gap: 8px; transition: 0.15s; }
+.ebook-mc-opt:hover { border-color: #e97998; background: #fff0f4; }
+.ebook-mc-opt.selected { border-color: #0284c7; background: #e0f2fe; color: #0369a1; }
+.ebook-kw-chip { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: #fff0f4; border: 1px solid #f4cad7; color: #a64e68; margin: 2px 4px 2px 0; }
+.ebook-kw-chip.hit { background: #dff5ef; border-color: #4c9475; color: #2e6950; }
+.ebook-fb-feedback { margin-top: 8px; font-size: 12.5px; font-weight: 700; padding: 7px 11px; border-radius: 8px; }
+.ebook-fb-feedback.ok { background: #e1f5ec; color: #2e6950; }
+.ebook-fb-feedback.err { background: #ffe4e8; color: #b64b63; }
+
+/* Share & Export Box (Facebook, Full PNG, PDF A4, Print, Word .doc) */
+.ebook-export-box { background: linear-gradient(135deg, #f8fbff, #fff8fb); border: 1.5px solid #dbe7ff; border-radius: 18px; padding: 16px 18px; margin-top: 18px; }
+.ebook-export-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.ebook-exp-btn { border: 1.5px solid transparent; border-radius: 12px; padding: 11px 14px; font-weight: 800; font-size: 13.5px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.15s; }
+.ebook-exp-fb { background: #4338ca; color: #fff; box-shadow: 0 4px 12px rgba(67,56,202,0.25); }
+.ebook-exp-fb:hover { background: #3730a3; }
+.ebook-exp-png { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.ebook-exp-png:hover { background: #dbeafe; }
+.ebook-exp-pdf { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+.ebook-exp-pdf:hover { background: #ffe4e6; }
+.ebook-exp-print { background: #fefce8; color: #a16207; border-color: #fef08a; }
+.ebook-exp-print:hover { background: #fef9c3; }
+.ebook-exp-doc { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.ebook-exp-doc:hover { background: #d1fae5; }
+
+@media(max-width:950px){
+  .view-ebook { grid-template-columns: 1fr; }
+  .ebook-student-grid { grid-template-columns: 1fr; }
+  .ebook-export-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  body * { visibility: hidden !important; }
+  #ebookPrintArea, #ebookPrintArea * { visibility: visible !important; }
+  #ebookPrintArea { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; background: #fff !important; padding: 10mm !important; }
+}
+
 .view-essay { display: grid; grid-template-columns: 310px minmax(360px, 1.1fr) minmax(400px, 1.4fr); gap: 16px; align-items: stretch; }
 
 .panel{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px}
@@ -357,8 +450,9 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
 
   <!-- ĐIỀU HƯỚNG TABS CHÍNH -->
   <div class="main-tabs">
-    <button class="main-tab-btn active" id="tabHomeworkBtn"> Góc Bài Tập</button>
-    <button class="main-tab-btn" id="tabEssayBtn"> Góc Tập Làm Văn</button>
+    <button class="main-tab-btn active" id="tabHomeworkBtn">📚 Góc Bài Tập</button>
+    <button class="main-tab-btn" id="tabEssayBtn">✍️ Góc Tập Làm Văn</button>
+    <button class="main-tab-btn" id="tabEbookBtn">📱 Bài tập điện tử</button>
   </div>
 
   <!-- VIEW 1: GÓC BÀI TẬP -->
@@ -516,8 +610,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
       <div class="panel-head" style="justify-content: space-between;">
         <h2> Danh Sách Bài Văn</h2>
         <div class="flex" style="gap: 8px;">
-          <a href="https://docs.google.com/spreadsheets/d/1p4TBXqVhIStmcgvK0C6Ktdm84SMMKWr4qjXr-1hqwRg/edit?gid=0#gid=0" id="linkOpenEssaySheet" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-small" style="font-weight:800;text-decoration:none;color:#a64e68; border-color:#f4cad7;"> GG Sheets</a>
-          <button class="btn btn-soft btn-small" id="btnSyncEssaySheet" title="Đồng bộ từ Google Sheet" style="color:#1a73e8; border-color:#c2d7fa; background:#f0f6ff; font-weight:800;"> Đồng bộ</button>
+          <button class="btn btn-soft btn-small" id="btnSyncEssaySheet" title="Đồng bộ từ Gochoctap" style="color:#1a73e8; border-color:#c2d7fa; background:#f0f6ff; font-weight:800;">🔄 Đồng bộ</button>
         </div>
       </div>
       <div class="panel-body" style="padding: 12px; flex: 1;">
@@ -601,6 +694,146 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
       </div>
     </section>
   </div>
+
+
+  <!-- VIEW 3: BÀI TẬP ĐIỆN TỬ TIẾNG ANH (SÁCH ĐIỆN TỬ LẬT TRANG & CHỤP FACEBOOK) -->
+  <div class="view-ebook" id="viewEbook" style="display: none;">
+    <!-- CỘT TRÁI: DANH SÁCH BÀI TẬP ĐIỆN TỬ -->
+    <section class="panel" style="display: flex; flex-direction: column;">
+      <div class="panel-head" style="justify-content: space-between;">
+        <h2>📱 Bài Tập Điện Tử</h2>
+        <button class="btn btn-soft btn-small" id="btnSyncEbookSheet" style="color:#1a73e8; border-color:#c2d7fa; background:#f0f6ff; font-weight:800;">🔄 Đồng bộ</button>
+      </div>
+      <div class="panel-body" style="padding: 12px;">
+        <div style="margin-bottom: 10px;">
+          <input type="text" id="searchEbookInput" placeholder="🔍 Tìm bài tập tiếng Anh (VD: WB, SB, Week 01)..." style="width: 100%; border: 1px solid #f4cad7; border-radius: 10px; padding: 9px 12px; font-size: 13px; font-weight: 700; color: #a64e68; background: #fffdfd;">
+        </div>
+        <div id="ebookListContainer" class="ebook-list-container">
+          <div class="empty">Chưa có bài tập điện tử nào. Mẹ bỏ file PDF vào thư mục <b>3. Bài Tập Điện Tử</b> trên Drive rồi bấm <b>Đồng bộ</b> nhé!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CỘT PHẢI: SÁCH BÀI TẬP ĐIỆN TỬ TƯƠNG TÁC -->
+    <section class="panel" style="display: flex; flex-direction: column;">
+      <div class="panel-head" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+        <div>
+          <h2 id="ebookActiveTitle" style="margin: 0;">📖 Chọn một bài tập tiếng Anh bên trái để bắt đầu</h2>
+          <div id="ebookActiveMeta" class="small-note" style="margin-top: 3px;">Sách bài tập điện tử lật trang · Có loa phát âm tiếng Anh, tự chấm điểm & chụp nộp Facebook</div>
+        </div>
+        <div class="flex" style="gap: 6px; flex-wrap: wrap;" id="ebookTopActions">
+          <a id="btnEbookViewPdf" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-small" style="display:none;">📄 Xem PDF gốc</a>
+          <button type="button" class="btn btn-soft btn-small" id="btnEbookTogglePdfPreview" style="display:none;">👁️ Khung PDF</button>
+          <button type="button" class="btn btn-soft btn-small" id="btnEbookRegenerate" style="display:none; color:#1a73e8;">🤖 AI tạo lại đề</button>
+        </div>
+      </div>
+
+      <div class="panel-body" style="padding: 16px 20px;">
+        <!-- KHUNG XEM NHANH PDF GỐC (ẨN/HIỆN) -->
+        <div id="ebookPdfDrawer" style="display:none; margin-bottom:16px; border:1.5px solid #f4cad7; border-radius:14px; overflow:hidden; background:#faf7f8;">
+          <div style="background:#fff0f4; padding:8px 14px; display:flex; justify-content:space-between; align-items:center; font-size:12.5px; font-weight:800; color:#a64e68;">
+            <span>📄 Tài liệu PDF gốc đính kèm</span>
+            <button type="button" class="btn btn-soft btn-small" onclick="document.getElementById('ebookPdfDrawer').style.display='none'">Đóng khung</button>
+          </div>
+          <iframe id="ebookPdfIframe" src="" style="width:100%; height:420px; border:none; display:block;"></iframe>
+        </div>
+
+        <!-- TRẠNG THÁI CHỜ / TẢI AI / UPLOAD DỰ PHÒNG -->
+        <div id="ebookStatusArea"></div>
+
+        <!-- KHÔNG GIAN LÀM BÀI SÁCH ĐIỆN TỬ LẬT TRANG -->
+        <div id="ebookWorkspace" style="display:none;">
+          <!-- 1. HEADER SÁCH ĐIỆN TỬ + THÔNG TIN BÉ + THANH TIẾN ĐỘ -->
+          <div class="ebook-book-header">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="ebook-brand-pill" id="ebookSubjectPill">ENGLISH E-WORKBOOK · WATCH · READ · SPEAK · WRITE</span>
+              <span class="small-note" id="ebookSubTitleText" style="font-weight:700; color:#0369a1;"></span>
+            </div>
+            <h3 id="ebookBookHeading" style="margin:6px 0 2px; font-size:20px; font-weight:900; color:#1e293b;"></h3>
+
+            <div class="ebook-student-grid">
+              <div>
+                <label style="font-size:11.5px; margin-bottom:3px;">Họ và tên bé (Name)</label>
+                <input type="text" id="ebookStudentName" value="Khánh Huyền" placeholder="Họ và tên bé...">
+              </div>
+              <div>
+                <label style="font-size:11.5px; margin-bottom:3px;">Lớp (Class)</label>
+                <input type="text" id="ebookStudentClass" placeholder="VD: 4A...">
+              </div>
+              <div>
+                <label style="font-size:11.5px; margin-bottom:3px;">Ngày làm (Date)</label>
+                <input type="date" id="ebookStudentDate">
+              </div>
+            </div>
+
+            <div class="ebook-status-bar">
+              <div class="flex" style="gap:8px;">
+                <span style="font-weight:800; font-size:13px; color:#334155;" id="ebookProgressLabel">Tiến độ hoàn thành: 0/0 phần</span>
+                <span class="ebook-pill-saved" id="ebookAutoSaveBadge">💾 Đã lưu tự động</span>
+              </div>
+              <div class="flex" style="gap:8px;">
+                <span class="ebook-pill-score" id="ebookTotalScoreBadge">Điểm tổng: ___ / 0 điểm</span>
+                <button type="button" class="btn btn-green btn-small" id="btnEbookTopSubmit" style="font-weight:900;">🏆 Nộp bài & Chấm điểm</button>
+                <button type="button" class="btn btn-soft btn-small" id="btnEbookTopReset" style="color:#b64b63;">🔄 Làm lại</button>
+              </div>
+            </div>
+            <div class="ebook-prog-track"><div class="ebook-prog-fill" id="ebookProgFill" style="width:0%;"></div></div>
+          </div>
+
+          <!-- HỌC LIỆU ĐA PHƯƠNG TIỆN ĐI KÈM (AUDIO MP3 · MINDMAP · VIDEO) -->
+          <div id="ebookMediaHub" style="display:none;"></div>
+
+          <!-- THÔNG BÁO KẾT QUẢ SAU KHI NỘP BÀI -->
+          <div id="ebookScoreBanner" style="display:none; margin-bottom: 16px; padding: 15px 18px; border-radius: 16px; border: 2px solid #4c9475; background: linear-gradient(135deg, #e5f7f2, #fff);"></div>
+
+          <!-- CHỌN NHANH TRANG (PART 1..N) -->
+          <div class="ebook-page-dots" id="ebookPageDots"></div>
+
+          <!-- KHUNG TRANG SÁCH ĐIỆN TỬ HIỆN TẠI (PAGE X / N) -->
+          <div class="ebook-page-frame">
+            <div class="ebook-page-topbar">
+              <div class="flex" style="gap:8px;">
+                <span class="ebook-page-badge" id="ebookPageIndicator">PAGE 1 / 1</span>
+                <span id="ebookCurrentPartScoreTag" style="font-size:12px; font-weight:800; color:#36795f;"></span>
+              </div>
+              <div class="flex" style="gap:8px;">
+                <button type="button" class="btn btn-gold btn-small" id="btnEbookGradePage">✨ Chấm phần này</button>
+                <button type="button" class="btn btn-green btn-small" id="btnEbookPageSubmit" style="font-weight:900;">🏆 Nộp bài & Chấm điểm</button>
+              </div>
+            </div>
+
+            <div id="ebookPartsContainer"></div>
+
+            <div class="ebook-page-nav">
+              <button type="button" class="btn btn-soft" id="btnEbookPrevPage">⬅️ Trang trước</button>
+              <button type="button" class="btn btn-soft" id="btnEbookBottomReset" style="color:#b64b63;">🔄 Làm lại</button>
+              <button type="button" class="btn btn-primary" id="btnEbookNextPage" style="background:#0284c7;">Trang sau ➡️</button>
+            </div>
+          </div>
+
+          <!-- 2. KHUNG CHIA SẺ THÀNH TÍCH & LƯU TRỮ (ĐĂNG FACEBOOK & XUẤT FILE) -->
+          <div class="ebook-export-box">
+            <div class="row-between" style="flex-wrap:wrap; gap:6px;">
+              <div>
+                <div style="font-size:11px; font-weight:800; color:#4f46e5; letter-spacing:.04em; text-transform:uppercase;">CHIA SẺ THÀNH TÍCH & LƯU TRỮ</div>
+                <div style="font-size:16px; font-weight:900; color:#1e293b; margin-top:2px;">📸 Chụp Ảnh Đăng Facebook & Xuất File Bài Làm</div>
+              </div>
+              <span class="small-note" style="font-weight:700; color:#64748b;">Xử lý trực tiếp trên trình duyệt · Sắc nét chuẩn Retina</span>
+            </div>
+
+            <div class="ebook-export-grid">
+              <button type="button" class="ebook-exp-btn ebook-exp-fb" id="btnEbookCaptureResult">📸 Chụp Ảnh Phiếu Kết Quả (Đăng Facebook)</button>
+              <button type="button" class="ebook-exp-btn ebook-exp-png" id="btnEbookFullPng">🖼️ Chụp Toàn Bộ Bài Làm (Full PNG)</button>
+              <button type="button" class="ebook-exp-btn ebook-exp-pdf" id="btnEbookExportPdf">📄 Xuất File PDF (Khổ A4)</button>
+              <button type="button" class="ebook-exp-btn ebook-exp-print" id="btnEbookPrint">🖨️ In Bài Làm</button>
+              <button type="button" class="ebook-exp-btn ebook-exp-doc" id="btnEbookExportDoc">📝 Xuất File Báo Cáo (.doc)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="ebookPrintArea" style="display:none;"></div>
 
   <div class="footer"> Góc học tập của Khánh Huyền · Kết nối Supabase Cloud & Google Sheets </div>
 </div>
@@ -841,15 +1074,16 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
   <div class="modal-head"><h2> Cài đặt hệ thống & Thông báo</h2><button class="close" data-close="configDialog">×</button></div>
   <form id="configForm" class="modal-body">
     <div class="field">
-      <label for="cfgSheetUrl">1. Đường link Google Sheet Góc Bài Tập:</label>
+      <label for="cfgSheetUrl">1. Đường link Google Sheet tổng hợp (Gochoctap):</label>
       <input type="text" id="cfgSheetUrl" placeholder="https://docs.google.com/spreadsheets/d/...">
     </div>
-    <div class="field" style="margin-top: 14px;">
-      <label for="cfgEssaySheetUrl">2. Đường link Google Sheet Góc Tập Làm Văn:</label>
-      <input type="text" id="cfgEssaySheetUrl" placeholder="https://docs.google.com/spreadsheets/d/...">
+    <div class="field" style="margin-top: 14px; background:#f2fbf7; padding:12px; border-radius:10px; border:1px solid #bfe3d5;">
+      <label style="color:#2e6950; margin-bottom:4px;">2. Link Web App Apps Script (quét 3 thư mục Drive, đọc PDF & ghi điểm):</label>
+      <input type="text" id="cfgAppsScriptUrl" placeholder="https://script.google.com/macros/s/.../exec">
+      <div class="small-note" style="margin-top:4px;">Dán link triển khai Web App của file Code.gs để đồng bộ đề PDF, đáp án Key và tự ghi điểm vào cột score.</div>
     </div>
     <div class="field" style="margin-top: 14px; background:#fff5f7; padding:12px; border-radius:10px; border:1px solid #f6cfda;">
-      <label style="color:#a64e68; margin-bottom:4px;">3. Google Gemini API Key (để Thỏ AI chấm bài và trò chuyện):</label>
+      <label style="color:#a64e68; margin-bottom:4px;">3. Google Gemini API Key (để AI dựng sách điện tử & chấm bài):</label>
       <input type="password" id="cfgGeminiKey" placeholder="Dán mã AIza... vào đây">
     </div>
     <div class="field" style="background:#f0f6ff; padding:12px; border-radius:10px; border:1px solid #c2d7fa; margin-top: 14px;">
@@ -965,6 +1199,39 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
   <div class="modal-body" id="reportContent"></div>
 </dialog>
 
+
+<!-- DIALOG XEM SƠ ĐỒ TƯ DUY (MINDMAP) -->
+<dialog id="ebookMindmapDialog" style="width: min(880px, calc(100% - 20px));">
+  <div class="modal-head">
+    <h2 id="ebookMindmapTitle">🧠 Sơ Đồ Tư Duy Bài Học (Mindmap)</h2>
+    <button class="close" data-close="ebookMindmapDialog">×</button>
+  </div>
+  <div class="modal-body" style="text-align:center; background:#f8fafc;">
+    <img id="ebookMindmapFullImg" src="" style="max-width:100%; max-height:72vh; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.12);">
+    <div style="margin-top:10px;">
+      <a id="ebookMindmapExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-small">🔗 Mở ảnh gốc trên Google Drive</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- DIALOG XEM TRƯỚC & COPY ẢNH ĐĂNG FACEBOOK / FULL PNG -->
+<dialog id="ebookShareDialog" style="width: min(760px, calc(100% - 20px));">
+  <div class="modal-head">
+    <h2 id="ebookShareDialogTitle">📸 Phiếu Kết Quả Bài Tập Tiếng Anh (Đăng Facebook)</h2>
+    <button class="close" data-close="ebookShareDialog">×</button>
+  </div>
+  <div class="modal-body" style="text-align:center;">
+    <p class="small-note" style="margin-top:0;">Mẹ bấm <b>📋 Copy Ảnh</b> rồi mở Facebook nhấn <code>Ctrl + V</code> (hoặc Dán) trực tiếp vào bài đăng, hoặc tải file PNG về máy!</p>
+    <div style="background:#f8fafc; padding:12px; border-radius:14px; border:1px solid #e2e8f0; margin-bottom:14px; max-height:60vh; overflow:auto;">
+      <img id="ebookSharePreviewImg" src="" style="max-width:100%; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.12);">
+    </div>
+    <div class="flex" style="justify-content:center; gap:10px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary" id="btnCopyEbookCard" style="background:#4338ca;">📋 Copy Ảnh (Dán thẳng Facebook)</button>
+      <button type="button" class="btn btn-gold" id="btnDownloadEbookCard">⬇️ Tải Ảnh PNG Về Máy</button>
+    </div>
+  </div>
+</dialog>
+
 <div class="toast" id="toast"></div>
 <div id="star-toast"> Giỏi lắm con gái iu! Đã nhận sao thưởng  </div>
 <audio id="applauseAudio" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3" preload="auto"></audio>
@@ -980,7 +1247,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
   const SUBJECTS = ['Toán','Tiếng Việt','Tiếng Anh','Khoa học','Đọc sách','Khác'];
   const $ = id => document.getElementById(id);
   const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
-  const monthISO = date => date.slice(0,7);
+  const monthISO = date => String(date || '').slice(0,7);
   const fmtDate = iso => { if(!iso) return ''; const [y,m,d]=iso.split('-').map(Number); return new Date(y,m-1,d).toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'}); };
   const shortDate = iso => { if(!iso) return ''; const [y,m,d]=iso.split('-').map(Number); return `${d}/${m}`; };
   const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1064,64 +1331,53 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     return url;
   }
 
-  const DEFAULT_ESSAY_SHEET_URL = "https://docs.google.com/spreadsheets/d/1p4TBXqVhIStmcgvK0C6Ktdm84SMMKWr4qjXr-1hqwRg/edit?gid=0#gid=0";
-  function getEssaySheetUrl() { return localStorage.getItem('CUSTOM_ESSAY_SHEET_URL') || DEFAULT_ESSAY_SHEET_URL; }
-
   let essayListData = [];
   let currentSelectedEssayId = null;
 
   async function loadEssayTabFromSheet(isManual = false) {
-    const container = $('essayListContainer');
     const syncBtn = $('btnSyncEssaySheet');
     if (syncBtn) { syncBtn.disabled = true; syncBtn.textContent = 'Đang tải... '; }
 
     try {
-      const rawUrl = getEssaySheetUrl();
-      const match = rawUrl.match(/\/d\/([a-zA-Z0-9-_]+)/);
-      if (!match) throw new Error("Link Sheet chưa chính xác.");
-      const sheetId = match[1];
-      const gid = (rawUrl.match(/gid=([0-9]+)/) || [])[1] || '0';
-
-      const json = await fetchGoogleSheetJSONP(sheetId, gid);
-      const rows = (json && json.table && json.table.rows) ? json.table.rows : [];
-      
-      const loaded = [];
-      for (let i = 1; i < rows.length; i++) {
-        const c = rows[i].c || [];
-        const id = c[0] ? String(c[0].v || '').trim() : '';
-        const tieuDe = c[1] ? String(c[1].v || '').trim() : '';
-        const monHoc = c[2] ? String(c[2].v || 'Tiếng Việt').trim() : 'Tiếng Việt';
-        const ngayCanLam = c[3] ? String(c[3].f || c[3].v || '').trim() : '';
-        let linkTaiLieu = c[4] ? String(c[4].v || '').trim() : '';
-        linkTaiLieu = formatDriveEmbedUrl(linkTaiLieu);
-
-        const soSao = c[5] ? String(c[5].v || '2').trim() : '2';
-        const trangThai = localStorage.getItem(`essay_status_${id}`) || (c[6] ? String(c[6].v || 'Chưa làm').trim() : 'Chưa làm');
-        
-        const intro = localStorage.getItem(`essay_intro_${id}`) || (c[7] ? String(c[7].v || '').trim() : '');
-        const body = localStorage.getItem(`essay_body_${id}`) || (c[8] ? String(c[8].v || '').trim() : '');
-        const conclusion = localStorage.getItem(`essay_conclusion_${id}`) || (c[9] ? String(c[9].v || '').trim() : '');
-        const complete = localStorage.getItem(`essay_complete_${id}`) || '';
-
-        if (id && tieuDe) {
-          loaded.push({ id, tieuDe, monHoc, ngayCanLam, linkTaiLieu, soSao, trangThai, intro, body, conclusion, complete });
-        }
+      if (isManual) {
+        await syncGoogleSheetsToSupabase(true);
       }
+      const loaded = [];
+      const metaCache = getTaskMetaCache();
+      const sortedMetas = Object.values(metaCache).sort((a, b) => Number(a.sheet_id || 0) - Number(b.sheet_id || 0));
 
-      if (loaded.length > 0) {
-        essayListData = loaded;
-        if (isManual) toast(` Đã đồng bộ thành công ${loaded.length} bài văn từ Google Sheets!`);
-      } else {
-        throw new Error("Google Sheet chưa có dòng bài tập nào.");
+      sortedMetas.forEach(m => {
+        if (normalizeTabType(m.tab) === 'Góc tập làm văn') {
+          const eid = 'sheet_' + m.sheet_id;
+          const dateFmt = m.date ? shortDate(m.date) : 'Chưa xếp ngày';
+          loaded.push({
+            id: eid,
+            sheetTaskId: m.sheet_id,
+            tieuDe: m.title,
+            monHoc: m.subject || 'Tiếng Việt',
+            ngayCanLam: dateFmt,
+            linkTaiLieu: formatDriveEmbedUrl(m.detail || ''),
+            soSao: String(m.points || '2'),
+            trangThai: localStorage.getItem(`essay_status_${eid}`) || 'Chưa làm',
+            intro: localStorage.getItem(`essay_intro_${eid}`) || '',
+            body: localStorage.getItem(`essay_body_${eid}`) || '',
+            conclusion: localStorage.getItem(`essay_conclusion_${eid}`) || '',
+            complete: localStorage.getItem(`essay_complete_${eid}`) || ''
+          });
+        }
+      });
+
+      essayListData = loaded;
+      if (isManual) {
+        toast(`✅ Đã đồng bộ ${loaded.length} bài tập làm văn từ Gochoctap!`);
       }
     } catch (err) {
-      console.error("Lỗi tải Sheet:", err.message);
-      essayListData = [];
-      if (isManual) toast("Chưa lấy được dữ liệu từ Sheet: " + err.message);
+      console.error("Lỗi tải danh sách bài văn:", err.message);
+      if (isManual) toast("Lỗi đồng bộ: " + err.message);
     } finally {
-      if (syncBtn) { syncBtn.disabled = false; syncBtn.textContent = ' Đồng bộ'; }
+      if (syncBtn) { syncBtn.disabled = false; syncBtn.textContent = '🔄 Đồng bộ'; }
       renderEssayListUI();
-      if (essayListData.length > 0 && !currentSelectedEssayId) {
+      if (essayListData.length > 0 && (!currentSelectedEssayId || !essayListData.some(x => x.id === currentSelectedEssayId))) {
         selectEssayItem(essayListData[0].id);
       }
       loadEssaySubmissionsFromCloud();
@@ -1307,6 +1563,23 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
           status: status,
           updated_at: new Date().toISOString()
         }, { onConflict: 'essay_id' });
+
+        // Đồng bộ trạng thái sang Góc Bài Tập nếu bài đã được gắn vào bảng tasks
+        if (item.sheetTaskId) {
+          const matchedTask = state.tasks.find(t => String(t.sheet_id) === String(item.sheetTaskId));
+          if (matchedTask) {
+            const mappedStatus = status === 'Đã duyệt' ? 'approved' : (status === 'Chờ mẹ duyệt' ? 'pending' : (status === 'Cần làm lại' ? 'redo' : ''));
+            if (mappedStatus) {
+              const existingSub = state.submissions.find(s => String(s.task_id) === String(matchedTask.id));
+              if (existingSub) {
+                await sb.from('task_submissions').update({ status: mappedStatus, note: '✍️ Bài tập làm văn' }).eq('id', existingSub.id);
+              } else {
+                await sb.from('task_submissions').insert([{ task_id: matchedTask.id, proof_url: '', note: '✍️ Bài tập làm văn', status: mappedStatus }]);
+              }
+              await loadDataFromSupabase();
+            }
+          }
+        }
       } catch (err) {
         console.error(err);
       }
@@ -1527,7 +1800,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
 
   const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/1INPJnlsU0saiIBP92mkRCLShU3qWZ20elD1OxRKnNVc/edit?gid=0#gid=0";
   function getStoredSheetUrl() { return localStorage.getItem('CUSTOM_SHEET_URL') || DEFAULT_SHEET_URL; }
-  function updateSheetLinkUI() { if ($('linkOpenSheet')) $('linkOpenSheet').href = getStoredSheetUrl(); if ($('linkOpenEssaySheet')) $('linkOpenEssaySheet').href = getEssaySheetUrl(); }
+  function updateSheetLinkUI() { if ($('linkOpenSheet')) $('linkOpenSheet').href = getStoredSheetUrl(); }
   function toast(msg){ const t=$('toast'); if(!t) return; t.textContent=msg; t.style.display='block'; clearTimeout(toast.timer); toast.timer=setTimeout(()=>t.style.display='none', 2800); }
   function subjectClass(s){return 'sub-'+(s||'Khác').replaceAll(' ','-');}
   function linkifyDetail(text) { if (!text) return ''; const safe = escapeHTML(text); return safe.replace(/(https?:\/\/[^\s]+)/g, url => `<div><a href="${url}" target="_blank" class="task-link-btn"> Mở bài tập trực tuyến</a></div>`); }
@@ -2187,9 +2460,36 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
   }
   $('btnDownloadCert').onclick = () => { const link = document.createElement('a'); link.download = `thiep-khen-thuong-${todayISO()}.png`; link.href = $('certCanvas').toDataURL(); link.click(); toast('Đã tải thiệp khen thưởng! '); };
 
+  function getAppsScriptUrl() {
+    return (localStorage.getItem('APPS_SCRIPT_WEBAPP_URL') || '').trim();
+  }
+
+  function getTaskMetaCache() {
+    try { return JSON.parse(localStorage.getItem('TASK_META_CACHE') || '{}'); } catch(e) { return {}; }
+  }
+
+  function saveTaskMetaCache(mapObj) {
+    localStorage.setItem('TASK_META_CACHE', JSON.stringify(mapObj));
+  }
+
+  function getTaskMeta(task) {
+    const cache = getTaskMetaCache();
+    const keyBySheet = task.sheet_id ? String(task.sheet_id).trim() : '';
+    const keyById = task.id ? String(task.id).trim() : '';
+    return cache[keyBySheet] || cache[keyById] || {};
+  }
+
+  function normalizeTabType(rawTab) {
+    const t = String(rawTab || '').toLowerCase().trim();
+    if (!t) return '';
+    if (t.includes('tập làm văn') || t.includes('tap lam van') || t.includes('văn')) return 'Góc tập làm văn';
+    if (t.includes('điện tử') || t.includes('dien tu') || t.includes('ebook')) return 'Bài tập điện tử';
+    return String(rawTab || '').trim();
+  }
+
   $('btnConfigSheet').onclick = () => {
     $('cfgSheetUrl').value = getStoredSheetUrl();
-    $('cfgEssaySheetUrl').value = getEssaySheetUrl();
+    $('cfgAppsScriptUrl').value = getAppsScriptUrl();
     $('cfgGeminiKey').value = geminiApiKey;
     $('cfgTeleToken').value = localStorage.getItem('TELE_TOKEN') || '';
     $('cfgTeleChatId').value = localStorage.getItem('TELE_CHAT_ID') || '';
@@ -2199,11 +2499,11 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
   $('configForm').onsubmit = e => {
     e.preventDefault();
     const url = $('cfgSheetUrl').value.trim();
-    const essayUrl = $('cfgEssaySheetUrl').value.trim();
+    const scriptUrl = $('cfgAppsScriptUrl').value.trim();
     const key = $('cfgGeminiKey').value.trim();
 
     if (url) localStorage.setItem('CUSTOM_SHEET_URL', url);
-    if (essayUrl) localStorage.setItem('CUSTOM_ESSAY_SHEET_URL', essayUrl);
+    localStorage.setItem('APPS_SCRIPT_WEBAPP_URL', scriptUrl);
     if (key) {
       geminiApiKey = key;
       localStorage.setItem('GEMINI_KEY', key);
@@ -2211,40 +2511,167 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     localStorage.setItem('TELE_TOKEN', $('cfgTeleToken').value.trim());
     localStorage.setItem('TELE_CHAT_ID', $('cfgTeleChatId').value.trim());
 
-    updateSheetLinkUI();
+    localStorage.removeItem('CUSTOM_ESSAY_SHEET_URL');
+  updateSheetLinkUI();
     $('configDialog').close();
     toast("Đã lưu cài đặt thành công! ");
 
-    if (url) syncGoogleSheetsToSupabase();
-    loadEssayTabFromSheet(true);
+    if (url || scriptUrl) syncGoogleSheetsToSupabase();
   };
 
-  async function syncGoogleSheetsToSupabase() {
-    const rawUrl = getStoredSheetUrl(); const btn = $('btnSyncSheet');
-    btn.disabled = true; btn.textContent = 'Đang đồng bộ... '; toast('Đang đọc bài tập từ Google Sheets...');
+  async function syncGoogleSheetsToSupabase(silent = false) {
+    const rawUrl = getStoredSheetUrl();
+    const scriptUrl = getAppsScriptUrl();
+    const btn = $('btnSyncSheet');
+    if (btn) { btn.disabled = true; btn.textContent = 'Đang đồng bộ... '; }
+    if (!silent) toast('Đang đọc bài tập từ Google Sheets...');
     try {
-      const sheetId = (rawUrl.match(/\/d\/([a-zA-Z0-9-_]+)/) || [])[1];
-      const gid = (rawUrl.match(/gid=([0-9]+)/) || [])[1] || '0';
-      if (!sheetId) throw new Error("Link Sheet chưa đúng.");
-      const json = await fetchGoogleSheetJSONP(sheetId, gid);
-      const rows = (json && json.table && json.table.rows) ? json.table.rows : [];
+      const metaCache = getTaskMetaCache();
       const tasksToUpsert = [];
-      for (const row of rows) {
-        const c = row.c || [];
-        const taskId = c[0] ? String(c[0].v || '').trim() : '';
-        const title = c[1] ? String(c[1].v || '').trim() : '';
-        const subject = c[2] ? String(c[2].v || 'Toán').trim() : 'Toán';
-        let dateStr = c[3] ? (c[3].f || String(c[3].v || '')) : todayISO();
-        if (dateStr.includes('/')) { const p = dateStr.split('/'); dateStr = p[0].length === 4 ? `${p[0]}-${p[1].padStart(2,'0')}-${p[2].padStart(2,'0')}` : `${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}`; }
-        if (taskId && title) tasksToUpsert.push({ sheet_id: taskId, title, subject, task_date: dateStr, detail: c[5] ? String(c[5].v || '') : '', points: c[6] ? Number(c[6].v) || 1 : 1 });
+
+      // Ưu tiên đọc từ Apps Script Web App nếu đã cấu hình
+      if (scriptUrl && scriptUrl.startsWith('http')) {
+        const res = await fetch(scriptUrl);
+        const items = await res.json();
+        if (Array.isArray(items) && items.length > 0) {
+          for (const it of items) {
+            const taskId = String(it.taskId || '').trim();
+            const title = String(it.title || '').trim();
+            if (!taskId || !title) continue;
+            const dateStr = String(it.date || '').trim();
+            const dueStr = String(it.due || '').trim();
+            const tabNorm = normalizeTabType(it.tab);
+            const prev = metaCache[taskId] || {};
+            metaCache[taskId] = {
+              ...prev,
+              sheet_id: taskId,
+              title,
+              subject: it.subject || 'Toán',
+              date: dateStr,
+              due: dueStr,
+              detail: String(it.detail || '').trim(),
+              answerKey: String(it.answerKey || '').trim(),
+              points: Number(it.points) || 1,
+              score: String(it.score || prev.score || '').trim(),
+              year: String(it.year || '').trim(),
+              tab: tabNorm
+            };
+            if (dateStr) {
+              tasksToUpsert.push({
+                sheet_id: taskId,
+                title,
+                subject: it.subject || 'Toán',
+                task_date: dateStr,
+                detail: String(it.detail || '').trim(),
+                points: Number(it.points) || 1
+              });
+            }
+          }
+        }
       }
-      if (tasksToUpsert.length === 0) throw new Error("Chưa có dòng bài tập nào.");
-      if (sb) { const { error } = await sb.from('tasks').upsert(tasksToUpsert, { onConflict: 'sheet_id' }); if (error) throw error; }
-      toast(` Đã đồng bộ ${tasksToUpsert.length} bài!`);
+
+      // Đọc trực tiếp từ Google Sheet Gochoctap qua JSONP (nếu chưa có Apps Script URL)
+      if (Object.keys(metaCache).length === 0 || (!scriptUrl && tasksToUpsert.length === 0)) {
+        const sheetId = (rawUrl.match(/\/d\/([a-zA-Z0-9-_]+)/) || [])[1];
+        const gid = (rawUrl.match(/gid=([0-9]+)/) || [])[1] || '0';
+        if (!sheetId) throw new Error("Link Sheet chưa đúng.");
+        const json = await fetchGoogleSheetJSONP(sheetId, gid);
+        const cols = (json && json.table && json.table.cols) ? json.table.cols : [];
+        const rows = (json && json.table && json.table.rows) ? json.table.rows : [];
+
+        // A: taskId | B: title | C: subject | D: date | E: due | F: detail | G: Đáp án / Key | H: points | I: score | J: Năm | K: Tab
+        let idxId = 0, idxTitle = 1, idxSub = 2, idxDate = 3, idxDue = 4, idxDetail = 5, idxKey = 6, idxPts = 7, idxScore = 8, idxYear = 9, idxTab = 10;
+        cols.forEach((col, idx) => {
+          const lbl = String(col.label || '').toLowerCase().trim();
+          if (!lbl) return;
+          if (lbl.includes('taskid') || lbl.includes('mã bài')) idxId = idx;
+          else if (lbl.includes('title') || lbl.includes('tên bài')) idxTitle = idx;
+          else if (lbl.includes('subject') || lbl.includes('môn')) idxSub = idx;
+          else if (lbl.includes('due') || lbl.includes('hạn')) idxDue = idx;
+          else if (lbl === 'date' || lbl.includes('ngày')) idxDate = idx;
+          else if (lbl.includes('đáp án') || lbl.includes('dap an') || lbl === 'key' || lbl.includes('/ key')) idxKey = idx;
+          else if (lbl.includes('detail') || lbl.includes('hướng dẫn') || lbl.includes('link')) idxDetail = idx;
+          else if (lbl.includes('point') || lbl.includes('điểm thưởng')) idxPts = idx;
+          else if (lbl.includes('score') || lbl.includes('điểm số')) idxScore = idx;
+          else if (lbl.includes('năm') || lbl.includes('year')) idxYear = idx;
+          else if (lbl === 'tab' || lbl.includes('tab')) idxTab = idx;
+        });
+
+        for (const row of rows) {
+          const c = row.c || [];
+          const getVal = (idx) => (idx >= 0 && c[idx] && c[idx].v !== null && c[idx].v !== undefined) ? String(c[idx].v).trim() : '';
+          const getFmt = (idx) => (idx >= 0 && c[idx]) ? String(c[idx].f || c[idx].v || '').trim() : '';
+
+          const taskId = getVal(idxId);
+          const title = getVal(idxTitle);
+          if (!taskId || !title || taskId.toLowerCase().includes('taskid')) continue;
+
+          const subject = getVal(idxSub) || 'Toán';
+          let dateStr = getFmt(idxDate);
+          if (dateStr.includes('/')) {
+            const p = dateStr.split('/');
+            dateStr = p[0].length === 4 ? `${p[0]}-${p[1].padStart(2,'0')}-${p[2].padStart(2,'0')}` : `${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}`;
+          }
+          let dueStr = getFmt(idxDue);
+          if (dueStr.includes('/')) {
+            const p = dueStr.split('/');
+            dueStr = p[0].length === 4 ? `${p[0]}-${p[1].padStart(2,'0')}-${p[2].padStart(2,'0')}` : `${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}`;
+          }
+
+          const detailStr = getVal(idxDetail);
+          const keyStr = idxKey >= 0 ? getVal(idxKey) : '';
+          const ptsNum = Number(getVal(idxPts)) || 1;
+          const scoreStr = getVal(idxScore);
+          const yearStr = getVal(idxYear);
+          const tabNorm = normalizeTabType(getVal(idxTab));
+
+          const prev = metaCache[taskId] || {};
+          metaCache[taskId] = {
+            ...prev,
+            sheet_id: taskId,
+            title,
+            subject,
+            date: dateStr,
+            due: dueStr,
+            detail: detailStr,
+            answerKey: keyStr,
+            points: ptsNum,
+            score: scoreStr || prev.score || '',
+            year: yearStr,
+            tab: tabNorm
+          };
+
+          if (dateStr) {
+            tasksToUpsert.push({
+              sheet_id: taskId,
+              title,
+              subject,
+              task_date: dateStr,
+              detail: detailStr,
+              points: ptsNum
+            });
+          }
+        }
+      }
+
+      saveTaskMetaCache(metaCache);
+      const totalSynced = Object.keys(metaCache).length;
+      if (totalSynced === 0) throw new Error("Chưa có dòng bài tập nào trong Gochoctap.");
+      if (sb && tasksToUpsert.length > 0) {
+        const { error } = await sb.from('tasks').upsert(tasksToUpsert, { onConflict: 'sheet_id' });
+        if (error) throw error;
+      } else if (!sb) {
+        state.tasks = tasksToUpsert.map(t => ({ id: 'local_' + t.sheet_id, ...t }));
+      }
+      if (!silent) toast(`✅ Đã đồng bộ ${Object.keys(metaCache).length} bài tập từ Gochoctap!`);
       await loadDataFromSupabase();
+      renderEbookListUI();
+      await loadEssayTabFromSheet(false);
     } catch(err) {
-      await showCustomAlert("Lỗi đồng bộ: " + err.message, "Đồng bộ thất bại ", "");
-    } finally { btn.disabled = false; btn.textContent = ' Đồng bộ Bài Tập'; }
+      if (!silent) await showCustomAlert("Lỗi đồng bộ: " + err.message, "Đồng bộ thất bại ", "");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = ' Đồng bộ Bài Tập'; }
+    }
   }
   $('btnSyncSheet').onclick = syncGoogleSheetsToSupabase;
 
@@ -2357,10 +2784,26 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
       const isPending = sub && sub.status === 'pending';
       const isRedo = sub && sub.status === 'redo';
 
+      const meta = getTaskMeta(t);
+      const targetTab = normalizeTabType(meta.tab);
+      const localEbookScore = localStorage.getItem(`ebook_score_${t.sheet_id || t.id}`) || '';
+      const displayScore = localEbookScore || meta.score || '';
+
       let statusBadge = `<span class="badge-status status-todo">Chưa làm</span>`;
       if (isApproved) statusBadge = `<span class="badge-status status-done">✓ Mẹ đã duyệt (+${t.points}) (+1k)</span>`;
-      else if (isPending) statusBadge = `<span class="badge-status status-pending"> Chờ mẹ duyệt</span>`;
+      else if (isPending) statusBadge = `<span class="badge-status status-pending">⏳ Chờ mẹ duyệt</span>`;
       else if (isRedo) statusBadge = `<span class="badge-status status-redo"> Cần làm lại</span>`;
+
+      let scoreBadgeHtml = displayScore
+        ? `<span class="badge-status" style="background:#e3f2ff; color:#1558b0; border:1px solid #b6d7ff; margin-left:4px;">🎯 Điểm: ${escapeHTML(displayScore)}</span>`
+        : '';
+
+      let jumpTabBtnHtml = '';
+      if (targetTab === 'Bài tập điện tử') {
+        jumpTabBtnHtml = `<div style="margin-top:6px;"><button type="button" class="btn-quiz" style="background:#e3f2ff; color:#1558b0; border-color:#b6d7ff;" data-jump-ebook="${escapeHTML(t.sheet_id || t.id)}">📱 ${isApproved || isPending ? 'Xem / Làm lại bài tập điện tử' : 'Làm bài tập điện tử ngay →'}</button></div>`;
+      } else if (targetTab === 'Góc tập làm văn') {
+        jumpTabBtnHtml = `<div style="margin-top:6px;"><button type="button" class="btn-quiz" style="background:#fff0f4; color:#c95c78; border-color:#f4cad7;" data-jump-essay="${escapeHTML(t.sheet_id || t.id)}">✍️ Mở làm bài tập làm văn →</button></div>`;
+      }
 
       let quizBtnHtml = (t.questions && t.questions.length > 0) ? `<div><button type="button" class="btn-quiz" data-open-quiz="${t.id}">${isApproved ? ' Xem lại' : ' Làm trắc nghiệm'} (${t.questions.length} câu)</button></div>` : '';
       let redoAlertHtml = isRedo ? `<div style="background:#fff0f4; border-left:4px solid #e95f83; padding:8px 12px; border-radius:8px; margin-top:8px; color:#b64b63; font-size:13px;"><b> Lời nhắn từ Mẹ:</b> ${escapeHTML(sub.note || 'Con kiểm tra lại bài nhé!')}</div>` : '';
@@ -2369,16 +2812,21 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
         : (isRedo ? `<div class="flex" style="gap:6px;"><button class="btn btn-primary btn-small" data-submit-task="${t.id}" style="background:#e95f83;"> Nộp lại bài</button><button class="btn btn-soft btn-small" data-view-proof="${t.id}"> Xem bài cũ</button></div>`
         : `<div class="flex" style="gap:6px;"><button class="btn btn-soft btn-small" data-view-proof="${t.id}"> Xem bài nộp</button>${isAdminUnlocked && isPending ? `<button class="btn btn-green btn-small" data-quick-approve="${sub.id}" data-pts="${t.points}"> Duyệt nhanh</button>` : ''}</div>`);
 
+      const titleClickAttr = targetTab === 'Bài tập điện tử'
+        ? `style="cursor:pointer; text-decoration:underline dotted #1a73e8;" data-jump-ebook="${escapeHTML(t.sheet_id || t.id)}"`
+        : (targetTab === 'Góc tập làm văn' ? `style="cursor:pointer; text-decoration:underline dotted #c95c78;" data-jump-essay="${escapeHTML(t.sheet_id || t.id)}"` : '');
+
       return `
         <div class="task ${isApproved ? 'done' : ''}">
           <span class="subject ${subjectClass(t.subject)}">${escapeHTML(t.subject)}</span>
           <div>
-            <div class="task-title">${escapeHTML(t.title)} <span style="font-size:12px; color:#a46d22;">(+${t.points})</span> ${statusBadge}</div>
+            <div class="task-title"><span ${titleClickAttr}>${escapeHTML(t.title)}</span> <span style="font-size:12px; color:#a46d22;">(+${t.points})</span> ${statusBadge} ${scoreBadgeHtml}</div>
             ${t.detail ? `<div class="task-detail">${linkifyDetail(t.detail)}</div>` : ''}
+            ${jumpTabBtnHtml}
             ${quizBtnHtml}
             ${redoAlertHtml}
           </div>
-          <div class="task-actions">${actionBtn}${isAdminUnlocked ? `<button class="icon-btn" data-delete-task="${t.id}"></button>` : ''}</div>
+          <div class="task-actions">${actionBtn}${isAdminUnlocked ? `<button class="icon-btn" data-delete-task="${t.id}">🗑️</button>` : ''}</div>
         </div>
       `;
     }).join('') : '<div class="empty">Chưa có bài nào cho ngày này. Mẹ bấm chọn các ngày khác trên thanh lịch tuần nhé!</div>';
@@ -2670,29 +3118,1572 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
   $('filterSubject').onchange = e => { filterSubject = e.target.value; renderTasks(); };
   document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $(b.dataset.close).close());
 
-  const tabHomeworkBtn = $('tabHomeworkBtn');
-  const tabEssayBtn = $('tabEssayBtn');
-  const viewHomework = $('viewHomework');
-  const viewEssay = $('viewEssay');
 
-  if (tabHomeworkBtn && tabEssayBtn) {
-    tabHomeworkBtn.onclick = () => {
-      tabHomeworkBtn.classList.add('active');
-      tabEssayBtn.classList.remove('active');
-      viewHomework.style.display = 'grid';
-      viewEssay.style.display = 'none';
-    };
-    tabEssayBtn.onclick = () => {
-      tabEssayBtn.classList.add('active');
-      tabHomeworkBtn.classList.remove('active');
-      viewEssay.style.display = 'grid';
-      viewHomework.style.display = 'none';
+  // ========================================================
+  // MODULE BÀI TẬP ĐIỆN TỬ TIẾNG ANH (SÁCH LẬT TRANG & CHỤP FACEBOOK)
+  // ========================================================
+  let currentSelectedEbookId = null;
+  let currentEbookSchema = null;
+  let currentEbookUserAnswers = {};
+  let currentEbookGradeResult = null;
+  let currentEbookPageIdx = 0;
+  let currentEbookPartGrades = {}; // { [pIdx]: partGradeObj }
+  let lastGeneratedFbCardDataUrl = '';
+  let lastGeneratedCardFilename = 'ket-qua-tieng-anh.png';
+
+  // Phát âm tiếng Anh (Web Speech API)
+  function speakEnglishText(text) {
+    if (!text || !('speechSynthesis' in window)) {
+      return toast("Trình duyệt chưa hỗ trợ đọc phát âm tiếng Anh.");
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(String(text).replace(/_+/g, ' blank '));
+      utter.lang = 'en-US';
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {}
+  }
+
+  function speakBtnHtml(text, label = '') {
+    if (!text) return '';
+    return `<button type="button" class="ebook-speak-btn" data-speak-en="${escapeHTML(text)}" title="Nghe phát âm tiếng Anh">🔊${label ? ' ' + escapeHTML(label) : ''}</button>`;
+  }
+
+  function switchMainTab(target) {
+    const tabHomeworkBtn = $('tabHomeworkBtn');
+    const tabEssayBtn = $('tabEssayBtn');
+    const tabEbookBtn = $('tabEbookBtn');
+    const viewHomework = $('viewHomework');
+    const viewEssay = $('viewEssay');
+    const viewEbook = $('viewEbook');
+
+    [tabHomeworkBtn, tabEssayBtn, tabEbookBtn].forEach(b => b && b.classList.remove('active'));
+    if (viewHomework) viewHomework.style.display = 'none';
+    if (viewEssay) viewEssay.style.display = 'none';
+    if (viewEbook) viewEbook.style.display = 'none';
+
+    if (target === 'essay') {
+      if (tabEssayBtn) tabEssayBtn.classList.add('active');
+      if (viewEssay) viewEssay.style.display = 'grid';
       loadEssayTabFromSheet();
+    } else if (target === 'ebook') {
+      if (tabEbookBtn) tabEbookBtn.classList.add('active');
+      if (viewEbook) viewEbook.style.display = 'grid';
+      renderEbookListUI();
+    } else {
+      if (tabHomeworkBtn) tabHomeworkBtn.classList.add('active');
+      if (viewHomework) viewHomework.style.display = 'grid';
+    }
+  }
+
+  function getEbookTasksList() {
+    const metaCache = getTaskMetaCache();
+    const list = [];
+    const seen = new Set();
+
+    state.tasks.forEach(t => {
+      const m = getTaskMeta(t);
+      if (normalizeTabType(m.tab) === 'Bài tập điện tử') {
+        const key = String(t.sheet_id || t.id);
+        seen.add(key);
+        list.push({
+          key,
+          taskId: t.id,
+          sheetId: t.sheet_id || '',
+          title: t.title,
+          subject: t.subject || 'Tiếng Anh',
+          date: t.task_date || m.date || '',
+          detail: t.detail || m.detail || '',
+          answerKey: m.answerKey || '',
+          points: Number(t.points || m.points || 2),
+          score: localStorage.getItem(`ebook_score_${key}`) || m.score || ''
+        });
+      }
+    });
+
+    Object.values(metaCache).forEach(m => {
+      if (normalizeTabType(m.tab) === 'Bài tập điện tử') {
+        const key = String(m.sheet_id);
+        if (!seen.has(key)) {
+          seen.add(key);
+          list.push({
+            key,
+            taskId: 'local_' + key,
+            sheetId: key,
+            title: m.title,
+            subject: m.subject || 'Tiếng Anh',
+            date: m.date || '',
+            detail: m.detail || '',
+            answerKey: m.answerKey || '',
+            points: Number(m.points || 2),
+            score: localStorage.getItem(`ebook_score_${key}`) || m.score || ''
+          });
+        }
+      }
+    });
+
+    return list.sort((a, b) => Number(a.sheetId || 0) - Number(b.sheetId || 0));
+  }
+
+  function renderEbookListUI() {
+    const container = $('ebookListContainer');
+    if (!container) return;
+    const q = ($('searchEbookInput')?.value || '').toLowerCase().trim();
+    const items = getEbookTasksList().filter(it =>
+      !q || it.title.toLowerCase().includes(q) || it.subject.toLowerCase().includes(q) || it.date.includes(q)
+    );
+
+    if (items.length === 0) {
+      container.innerHTML = `<div class="empty">Chưa có bài tập tiếng Anh điện tử nào.<br><span style="font-size:12px;">Mẹ bỏ file PDF vào thư mục <b>3. Bài Tập Điện Tử</b> trên Drive rồi bấm <b>Đồng bộ</b> nhé!</span></div>`;
+      return;
+    }
+
+    container.innerHTML = items.map(item => {
+      const isSelected = item.key === currentSelectedEbookId;
+      const sub = state.submissions.find(s => String(s.task_id) === String(item.taskId));
+      const isApproved = sub && sub.status === 'approved';
+      const isPending = sub && sub.status === 'pending';
+      const hasCachedSchema = !!localStorage.getItem(`ebook_schema_${item.key}`);
+
+      let statusHtml = `<span class="badge-status status-todo">Chưa làm</span>`;
+      if (isApproved) statusHtml = `<span class="badge-status status-done">✓ Mẹ đã duyệt</span>`;
+      else if (isPending || item.score) statusHtml = `<span class="badge-status status-pending">⏳ Chờ mẹ duyệt</span>`;
+
+      return `
+        <div class="ebook-item-card ${isSelected ? 'active' : ''}" data-select-ebook="${escapeHTML(item.key)}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span class="subject ${subjectClass(item.subject)}" style="font-size:11px; padding:2px 8px;">${escapeHTML(item.subject)}</span>
+            <span class="badge-status" style="background:#fff3c9; color:#8a6a16; font-size:10.5px;">⭐ +${item.points} sao</span>
+          </div>
+          <div style="font-weight:800; font-size:14px; color:#a64e68; margin:6px 0 4px;">${escapeHTML(item.title)}</div>
+          <div style="font-size:11.5px; color:#8a7b82; margin-bottom:6px;">📅 Ngày làm: <b>${escapeHTML(item.date ? shortDate(item.date) : 'Chưa xếp ngày')}</b></div>
+          <div class="row-between" style="font-size:11px; flex-wrap:wrap; gap:4px;">
+            ${statusHtml}
+            ${item.score ? `<span class="badge-status" style="background:#e3f2ff; color:#1558b0;">🎯 ${escapeHTML(item.score)}</span>` : (hasCachedSchema ? '<span style="color:#36795f; font-weight:700;">⚡ Sẵn sàng</span>' : '<span style="color:#1a73e8; font-weight:700;">🤖 AI chuyển PDF</span>')}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  $('searchEbookInput')?.addEventListener('input', renderEbookListUI);
+  $('btnSyncEbookSheet')?.addEventListener('click', () => syncGoogleSheetsToSupabase(false));
+
+  let currentEbookMediaBundle = { audios: [], mindmaps: [], videos: [] };
+
+  async function fetchLessonBundleViaAppsScript(detailUrl, answerKeyUrl = '') {
+    const scriptUrl = getAppsScriptUrl();
+    if (!scriptUrl) throw new Error("NO_SCRIPT_URL");
+    const reqUrl = `${scriptUrl}${scriptUrl.includes('?') ? '&' : '?'}action=getLessonBundle&url=${encodeURIComponent(detailUrl)}&keyUrl=${encodeURIComponent(answerKeyUrl || '')}`;
+    const res = await fetch(reqUrl);
+    const data = await res.json();
+    if (!data || !data.ok || !data.worksheetBase64) {
+      throw new Error((data && data.error) || "Không tải được bộ tài liệu từ Google Drive.");
+    }
+    return data;
+  }
+
+  async function fetchDriveFileBase64ViaAppsScript(fileId) {
+    const scriptUrl = getAppsScriptUrl();
+    if (!scriptUrl || !fileId) return null;
+    const reqUrl = `${scriptUrl}${scriptUrl.includes('?') ? '&' : '?'}action=getFileBase64&fileId=${encodeURIComponent(fileId)}`;
+    const res = await fetch(reqUrl);
+    const data = await res.json();
+    return (data && data.ok && data.base64) ? data : null;
+  }
+
+  function renderEbookMediaHub(media) {
+    const box = $('ebookMediaHub');
+    if (!box) return;
+    const audios = (media && Array.isArray(media.audios)) ? media.audios : [];
+    const mindmaps = (media && Array.isArray(media.mindmaps)) ? media.mindmaps : [];
+    const videos = (media && Array.isArray(media.videos)) ? media.videos : [];
+
+    if (audios.length === 0 && mindmaps.length === 0 && videos.length === 0) {
+      box.style.display = 'none';
+      box.innerHTML = '';
+      return;
+    }
+
+    let cardsHtml = '';
+
+    if (audios.length > 0) {
+      cardsHtml += `
+        <div class="ebook-media-card">
+          <div class="ebook-media-card-title">🎧 Bài nghe Audio (MP3)</div>
+          ${audios.map((au, idx) => `
+            <div style="margin-bottom:6px;">
+              <div style="font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">${escapeHTML(au.name)}</div>
+              <div id="ebookAudioSlot_${idx}" class="flex" style="gap:6px;">
+                <button type="button" class="btn btn-primary btn-small" style="background:#0284c7;" data-load-audio-idx="${idx}">▶️ Nghe trực tiếp</button>
+                <a href="${escapeHTML(au.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-small">Mở Drive</a>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    if (mindmaps.length > 0) {
+      cardsHtml += `
+        <div class="ebook-media-card">
+          <div class="ebook-media-card-title">🧠 Sơ đồ tư duy (Mindmap)</div>
+          <div class="ebook-mindmap-thumbs">
+            ${mindmaps.map((mm, idx) => `
+              <img class="ebook-mindmap-thumb" src="${escapeHTML(mm.thumbUrl)}" alt="${escapeHTML(mm.name)}" title="Bấm phóng to: ${escapeHTML(mm.name)}" data-open-mindmap-idx="${idx}">
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    if (videos.length > 0) {
+      cardsHtml += `
+        <div class="ebook-media-card">
+          <div class="ebook-media-card-title">🎬 Video bài giảng tuần</div>
+          <div>
+            ${videos.map(v => `
+              <a href="${escapeHTML(v.url)}" target="_blank" rel="noopener noreferrer" class="ebook-video-chip">▶️ ${escapeHTML(v.title)}</a>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    box.style.display = 'block';
+    box.innerHTML = `
+      <div class="ebook-media-hub">
+        <div class="row-between" style="flex-wrap:wrap; gap:6px;">
+          <span style="font-weight:900; font-size:13.5px; color:#15803d;">🎒 Học liệu đi kèm từ cô giáo (Audio · Mindmap · Video)</span>
+          <span class="small-note" style="font-weight:700;">Tự động lấy từ thư mục bài học</span>
+        </div>
+        <div class="ebook-media-grid">${cardsHtml}</div>
+      </div>
+    `;
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function parsePdfToInteractiveEbook(item, worksheetBase64, answerKeyBase64 = null) {
+    if (!geminiApiKey) {
+      throw new Error("Mẹ chưa nhập Google Gemini API Key trong mục ⚙️ Cài đặt!");
+    }
+
+    const promptText = `Bạn là chuyên gia số hóa phiếu bài tập TIẾNG ANH tiểu học thành Sách Bài Tập Điện Tử tương tác chuẩn JSON.
+Hãy đọc kỹ file PDF ĐỀ BÀI (và file PDF ĐÁP ÁN / KEY nếu được đính kèm bên dưới) để chuyển toàn bộ các phần (Part 1, Part 2...) và tất cả câu hỏi trong phiếu thành JSON chuẩn xác 100%.
+
+QUY TẮC BẮT BUỘC:
+1. Chỉ trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc trong markdown \`\`\`json, không thêm lời giải thích ngoài JSON).
+2. Giữ nguyên đầy đủ tất cả các phần (Part 1, Part 2, Part 3...) và tất cả các câu hỏi. Nếu có câu ví dụ (0), hãy ghi chú rõ hoặc chỉ đưa các câu hỏi tính điểm (1, 2, 3...) vào mảng "items".
+3. Sử dụng đúng 6 loại bài tập ("type") sau:
+   - "word_bank": Nhìn tranh / đọc câu / đọc đoạn văn và chọn từ từ hộp từ gợi ý.
+     + "wordBank": mảng các từ gợi ý trong hộp (bao gồm cả từ thừa nếu có), ví dụ ["penguin", "fish", "seal", "basement"].
+     + "passage": (tùy chọn) đoạn văn có đánh số chỗ trống (1) ___, (2) ___ nếu là bài điền từ vào đoạn văn.
+     + "items": mảng { "num": 1, "emoji": "🐟", "prompt": "Mô tả tranh hoặc câu hỏi", "answer": "fish", "explanation": "giải thích ngắn" }. (Trường "emoji" chọn 1 biểu tượng minh họa trực quan khớp với tranh/từ vựng nếu là bài nhìn tranh!).
+   - "true_false": Đúng hoặc Sai (T / F).
+     + "items": mảng { "num": 1, "prompt": "Câu nhận định tiếng Anh", "answer": "T" hoặc "F", "explanation": "giải thích ngắn từ đáp án" }.
+   - "matching": Nối từ/câu với nghĩa tiếng Anh.
+     + "options": mảng các lựa chọn bên cột phải, ví dụ ["b. a flat 'wing' that a penguin uses to swim", "c. a very big and powerful thunderstorm", ...].
+     + "items": mảng { "num": 1, "prompt": "twister", "answer": "d", "explanation": "another name for a tornado" } (answer chỉ ghi chữ cái đầu như "b", "c", "d"...).
+   - "multiple_choice": Trắc nghiệm chọn A, B, C hoặc D.
+     + "passage": (tùy chọn) đoạn văn đọc hiểu tiếng Anh nếu phần đó có bài đọc.
+     + "items": mảng { "num": 1, "prompt": "Câu hỏi tiếng Anh", "choices": ["A. ...", "B. ...", "C. ..."], "answer": "B", "explanation": "giải thích" } (answer chỉ ghi chữ cái in hoa "A", "B", "C" hoặc "D").
+   - "ordering": Sắp xếp thứ tự câu/bước (1, 2, 3, 4...).
+     + "items": mảng { "num": 1, "prompt": "Nội dung bước/câu cần đánh số thứ tự", "answer": "1", "explanation": "giải thích" } (answer là số thứ tự đúng "1", "2", "3"...).
+   - "writing": Phần viết đoạn văn tiếng Anh.
+     + "prompt": Đề bài yêu cầu viết.
+     + "keywords": mảng các từ khóa gợi ý, ví dụ ["basement", "table", "knees", "arms", "head", "stay inside"].
+     + "maxPoints": số điểm tối đa của phần viết (ví dụ 5).
+     + "rubric": thang điểm & bài mẫu từ file đáp án để AI chấm bài.
+
+CẤU TRÚC JSON ĐẦU RA:
+{
+  "title": "${item.title.replace(/"/g, '\\"')}",
+  "subtitle": "Watch · Read · Speak · Write",
+  "totalPoints": 35,
+  "parts": [
+    {
+      "partNumber": 1,
+      "title": "Part 1 · Look and read · Write the word",
+      "instruction": "Choose a word from the box and write it for each item.",
+      "type": "word_bank",
+      "points": 6,
+      "wordBank": ["..."],
+      "passage": "",
+      "items": [
+        { "num": 1, "emoji": "🐟", "prompt": "...", "answer": "...", "explanation": "..." }
+      ]
+    }
+  ]
+}`;
+
+    const partsPayload = [
+      { inlineData: { mimeType: "application/pdf", data: worksheetBase64 } }
+    ];
+    if (answerKeyBase64) {
+      partsPayload.push({ inlineData: { mimeType: "application/pdf", data: answerKeyBase64 } });
+    }
+    partsPayload.push({ text: promptText });
+
+    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash-exp', 'gemini-1.5-flash'];
+    let lastErr = '';
+    for (const m of modelsToTry) {
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${geminiApiKey}`;
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: partsPayload }],
+            generationConfig: {
+              temperature: 0.2,
+              maxOutputTokens: 8192,
+              responseMimeType: "application/json"
+            }
+          })
+        });
+        const data = await res.json();
+        if (data.error) {
+          lastErr = data.error.message;
+          continue;
+        }
+        if (data.candidates && data.candidates[0] && data.candidates[0].content) {
+          const rawText = data.candidates[0].content.parts.map(p => p.text || '').join('').trim();
+          const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+          const parsed = JSON.parse(cleaned);
+          if (parsed && Array.isArray(parsed.parts) && parsed.parts.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        lastErr = e.message;
+      }
+    }
+    throw new Error(lastErr || "AI chưa phân tích được file PDF này.");
+  }
+
+  function initStudentHeaderFields(item) {
+    const savedName = localStorage.getItem('EBOOK_STUDENT_NAME') || 'Khánh Huyền';
+    const savedClass = localStorage.getItem('EBOOK_STUDENT_CLASS') || '';
+    if ($('ebookStudentName')) $('ebookStudentName').value = savedName;
+    if ($('ebookStudentClass')) $('ebookStudentClass').value = savedClass;
+    if ($('ebookStudentDate')) $('ebookStudentDate').value = item.date || todayISO();
+  }
+
+  $('ebookStudentName')?.addEventListener('input', e => localStorage.setItem('EBOOK_STUDENT_NAME', e.target.value));
+  $('ebookStudentClass')?.addEventListener('input', e => localStorage.setItem('EBOOK_STUDENT_CLASS', e.target.value));
+
+  async function selectEbookItem(key, forceRegenerate = false) {
+    currentSelectedEbookId = key;
+    currentEbookPageIdx = 0;
+    renderEbookListUI();
+
+    const item = getEbookTasksList().find(x => x.key === key);
+    if (!item) return;
+
+    $('ebookActiveTitle').textContent = `📖 ${item.title}`;
+    $('ebookActiveMeta').textContent = `${item.subject} · ${item.date ? 'Ngày ' + shortDate(item.date) : 'Sách bài tập điện tử'} · Thưởng +${item.points} sao`;
+
+    const embedUrl = formatDriveEmbedUrl(item.detail);
+    if (embedUrl) {
+      $('btnEbookViewPdf').style.display = 'inline-flex';
+      $('btnEbookViewPdf').href = embedUrl.replace('/preview', '/view');
+      $('btnEbookTogglePdfPreview').style.display = 'inline-flex';
+      $('ebookPdfIframe').src = embedUrl;
+    } else {
+      $('btnEbookViewPdf').style.display = 'none';
+      $('btnEbookTogglePdfPreview').style.display = 'none';
+      $('ebookPdfDrawer').style.display = 'none';
+    }
+    $('btnEbookRegenerate').style.display = 'inline-flex';
+
+    initStudentHeaderFields(item);
+
+    try {
+      currentEbookUserAnswers = JSON.parse(localStorage.getItem(`ebook_answers_${key}`) || '{}');
+    } catch (e) { currentEbookUserAnswers = {}; }
+
+    try {
+      currentEbookGradeResult = JSON.parse(localStorage.getItem(`ebook_grade_${key}`) || 'null');
+    } catch (e) { currentEbookGradeResult = null; }
+
+    currentEbookPartGrades = {};
+    if (currentEbookGradeResult && Array.isArray(currentEbookGradeResult.parts)) {
+      currentEbookGradeResult.parts.forEach((pg, idx) => { currentEbookPartGrades[idx] = pg; });
+    }
+
+    try {
+      currentEbookMediaBundle = JSON.parse(localStorage.getItem(`ebook_media_${key}`) || '{"audios":[],"mindmaps":[],"videos":[]}');
+    } catch (e) { currentEbookMediaBundle = { audios: [], mindmaps: [], videos: [] }; }
+
+    const cachedRaw = !forceRegenerate ? localStorage.getItem(`ebook_schema_${key}`) : null;
+    if (cachedRaw) {
+      try {
+        currentEbookSchema = JSON.parse(cachedRaw);
+        $('ebookStatusArea').innerHTML = '';
+        $('ebookWorkspace').style.display = 'block';
+        renderEbookMediaHub(currentEbookMediaBundle);
+        renderEbookWorkspace();
+        // Cập nhật ngầm học liệu mới nếu cô giáo vừa bổ sung vào thư mục Drive
+        if (item.detail && getAppsScriptUrl()) {
+          fetchLessonBundleViaAppsScript(item.detail, item.answerKey).then(b => {
+            const m = { audios: b.audios || [], mindmaps: b.mindmaps || [], videos: b.videos || [] };
+            currentEbookMediaBundle = m;
+            localStorage.setItem(`ebook_media_${key}`, JSON.stringify(m));
+            renderEbookMediaHub(m);
+          }).catch(() => {});
+        }
+        return;
+      } catch (e) {}
+    }
+
+    $('ebookWorkspace').style.display = 'none';
+    $('ebookStatusArea').innerHTML = `
+      <div style="text-align:center; padding: 36px 20px; background:#fff8fa; border:1.5px dashed #f4cad7; border-radius:16px;">
+        <div style="font-size:40px; margin-bottom:10px;">🤖✨</div>
+        <h3 style="margin:0 0 6px; color:#a64e68;">Thỏ AI đang đọc thư mục bài học Tiếng Anh & dựng sách điện tử...</h3>
+        <p class="small-note" style="margin:0;">Đang lấy đề bài, file đáp án, audio nghe & mindmap từ Google Drive. Chỉ mất khoảng 5–10 giây ở lần mở đầu tiên thôi nhé!</p>
+      </div>
+    `;
+
+    try {
+      if (!item.detail) throw new Error("Bài tập này chưa có link file PDF đề bài ở cột F.");
+      const bundle = await fetchLessonBundleViaAppsScript(item.detail, item.answerKey);
+      currentEbookMediaBundle = {
+        audios: bundle.audios || [],
+        mindmaps: bundle.mindmaps || [],
+        videos: bundle.videos || []
+      };
+      localStorage.setItem(`ebook_media_${key}`, JSON.stringify(currentEbookMediaBundle));
+
+      const schema = await parsePdfToInteractiveEbook(item, bundle.worksheetBase64, bundle.answerKeyBase64 || null);
+      localStorage.setItem(`ebook_schema_${key}`, JSON.stringify(schema));
+      currentEbookSchema = schema;
+      $('ebookStatusArea').innerHTML = '';
+      $('ebookWorkspace').style.display = 'block';
+      renderEbookMediaHub(currentEbookMediaBundle);
+      renderEbookWorkspace();
+      renderEbookListUI();
+      toast("🎉 Đã dựng xong Sách Bài Tập Điện Tử!");
+    } catch (err) {
+      const isNoScript = err.message === "NO_SCRIPT_URL";
+      $('ebookStatusArea').innerHTML = `
+        <div style="padding: 24px 20px; background:#fff8fa; border:1.5px solid #f4cad7; border-radius:16px;">
+          <h3 style="margin:0 0 8px; color:#c95c78;">${isNoScript ? '⚙️ Cần kết nối Link Web App Apps Script (hoặc chọn PDF từ máy)' : '⚠️ Chưa tự động tải được PDF từ Drive'}</h3>
+          <p class="small-note" style="margin:0 0 14px; line-height:1.6;">
+            ${isNoScript
+              ? 'Để web tự động đọc PDF từ link Google Drive và tự ghi điểm về Sheet, Mẹ chỉ cần dán <b>Link Web App Apps Script</b> vào mục <b>⚙️ Cài đặt</b>.<br>Hoặc bé có thể chọn nhanh file PDF đề bài (và file Key) từ máy tính bên dưới để AI dựng sách điện tử ngay:'
+              : `Chi tiết: <b>${escapeHTML(err.message)}</b><br>Bé có thể chọn trực tiếp file PDF đề bài (và file Key nếu có) từ máy tính bên dưới để AI dựng bài ngay:`}
+          </p>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:12px;">
+            <div>
+              <label>1. File PDF Đề bài Tiếng Anh *</label>
+              <input type="file" id="manualEbookWsFile" accept="application/pdf">
+            </div>
+            <div>
+              <label>2. File PDF Đáp án Key (nếu có)</label>
+              <input type="file" id="manualEbookKeyFile" accept="application/pdf">
+            </div>
+          </div>
+          <div class="flex" style="gap:8px;">
+            <button type="button" class="btn btn-primary" id="btnRunManualPdfToEbook">✨ AI Tạo Sách Điện Tử Ngay</button>
+            <button type="button" class="btn btn-soft" onclick="document.getElementById('btnConfigSheet').click()">⚙️ Mở Cài đặt dán Link Web App</button>
+          </div>
+        </div>
+      `;
+
+      $('btnRunManualPdfToEbook').onclick = async () => {
+        const wsFile = $('manualEbookWsFile')?.files?.[0];
+        const keyFile = $('manualEbookKeyFile')?.files?.[0];
+        if (!wsFile) return toast("Vui lòng chọn file PDF đề bài trước nhé!");
+        $('btnRunManualPdfToEbook').disabled = true;
+        $('btnRunManualPdfToEbook').textContent = "🤖 AI đang dựng sách...";
+        try {
+          const wsB64 = await fileToBase64(wsFile);
+          const keyB64 = keyFile ? await fileToBase64(keyFile) : null;
+          const schema = await parsePdfToInteractiveEbook(item, wsB64, keyB64);
+          localStorage.setItem(`ebook_schema_${key}`, JSON.stringify(schema));
+          currentEbookSchema = schema;
+          $('ebookStatusArea').innerHTML = '';
+          $('ebookWorkspace').style.display = 'block';
+          renderEbookWorkspace();
+          renderEbookListUI();
+          toast("🎉 Đã tạo xong Sách Bài Tập Điện Tử!");
+        } catch (e2) {
+          showCustomAlert(e2.message, "Lỗi tạo sách điện tử", "⚠️");
+        } finally {
+          if ($('btnRunManualPdfToEbook')) {
+            $('btnRunManualPdfToEbook').disabled = false;
+            $('btnRunManualPdfToEbook').textContent = "✨ AI Tạo Sách Điện Tử Ngay";
+          }
+        }
+      };
+    }
+  }
+
+  function computeTotalMaxPoints(schema) {
+    if (!schema || !Array.isArray(schema.parts)) return 0;
+    return schema.parts.reduce((s, p) => s + (Number(p.points) || (p.items ? p.items.length : 5)), 0);
+  }
+
+  function isPartCompleted(part, pIdx) {
+    if (part.type === 'writing') {
+      return String(currentEbookUserAnswers[`p${pIdx}_writing`] || '').trim().length > 0;
+    }
+    const items = Array.isArray(part.items) ? part.items : [];
+    if (items.length === 0) return false;
+    return items.every((_, iIdx) => String(currentEbookUserAnswers[`p${pIdx}_q${iIdx}`] || '').trim() !== '');
+  }
+
+  function updateEbookHeaderStats() {
+    if (!currentEbookSchema) return;
+    const parts = currentEbookSchema.parts || [];
+    const totalParts = parts.length;
+    const completedParts = parts.filter((p, idx) => isPartCompleted(p, idx)).length;
+    const totalMax = computeTotalMaxPoints(currentEbookSchema);
+
+    $('ebookBookHeading').textContent = currentEbookSchema.title || 'Sách Bài Tập Điện Tử Tiếng Anh';
+    $('ebookSubTitleText').textContent = currentEbookSchema.subtitle || '';
+    $('ebookProgressLabel').textContent = `Tiến độ hoàn thành: ${completedParts}/${totalParts} phần`;
+    const pct = totalParts > 0 ? Math.round((completedParts / totalParts) * 100) : 0;
+    $('ebookProgFill').style.width = `${pct}%`;
+
+    if (currentEbookGradeResult) {
+      $('ebookTotalScoreBadge').textContent = `Điểm tổng: ${currentEbookGradeResult.scoreEarned} / ${totalMax} điểm`;
+    } else {
+      const partialSum = Object.values(currentEbookPartGrades).reduce((s, pg) => s + (Number(pg.earned) || 0), 0);
+      const hasAnyPartial = Object.keys(currentEbookPartGrades).length > 0;
+      $('ebookTotalScoreBadge').textContent = hasAnyPartial
+        ? `Điểm tạm tính: ${Math.round(partialSum * 10) / 10} / ${totalMax} điểm`
+        : `Điểm tổng: ___ / ${totalMax} điểm`;
+    }
+  }
+
+  function renderSinglePartHtml(part, pIdx, partGrade) {
+    const partPoints = Number(part.points) || (part.items ? part.items.length : 5);
+    let bodyHtml = `
+      <div style="margin-bottom: 12px;">
+        <div style="font-weight:900; font-size:17px; color:#a64e68;">${escapeHTML(part.title || `Part ${pIdx + 1}`)} <span style="font-size:12px; background:#fff3c9; color:#8a6a16; padding:2px 9px; border-radius:999px; margin-left:6px;">${partPoints} điểm</span></div>
+        ${part.instruction ? `<div class="small-note" style="margin-top:4px; font-weight:700; color:#51434a;">${escapeHTML(part.instruction)} ${speakBtnHtml(part.instruction)}</div>` : ''}
+      </div>
+    `;
+
+    if (part.passage) {
+      bodyHtml += `
+        <div class="ebook-passage">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:12px; font-weight:800; color:#2e6950;">📖 Reading Text</span>
+            ${speakBtnHtml(part.passage, 'Nghe đọc cả đoạn')}
+          </div>
+          <div>${escapeHTML(part.passage)}</div>
+        </div>
+      `;
+    }
+
+    if (part.type === 'word_bank') {
+      const words = Array.isArray(part.wordBank) ? part.wordBank : [];
+      const usedSet = new Set(
+        (part.items || []).map((_, iIdx) => String(currentEbookUserAnswers[`p${pIdx}_q${iIdx}`] || '').trim().toLowerCase()).filter(Boolean)
+      );
+      if (words.length > 0) {
+        bodyHtml += `
+          <div class="ebook-word-bank">
+            <span style="font-size:12px; font-weight:800; color:#a64e68; align-self:center; margin-right:4px;">📦 Word Box:</span>
+            ${words.map(w => `
+              <span class="ebook-word-chip ${usedSet.has(String(w).toLowerCase()) ? 'used' : ''}" data-wb-word="${escapeHTML(w)}" data-wb-part="${pIdx}">
+                ${escapeHTML(w)}
+                <span data-speak-en="${escapeHTML(w)}" title="Nghe phát âm" style="font-size:11px; opacity:0.85;">🔊</span>
+              </span>
+            `).join('')}
+          </div>
+        `;
+      }
+      bodyHtml += (part.items || []).map((item, iIdx) => {
+        const ansKey = `p${pIdx}_q${iIdx}`;
+        const val = currentEbookUserAnswers[ansKey] || '';
+        const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
+        const rowClass = qRes ? (qRes.correct ? 'correct' : 'wrong') : '';
+        const visualHtml = item.emoji ? `<span class="ebook-visual-badge">${escapeHTML(item.emoji)}</span>` : '';
+        const selectHtml = words.length > 0
+          ? `<select data-ebook-ans="${ansKey}" style="max-width:210px; font-weight:700;">
+              <option value="">-- Chọn từ --</option>
+              ${words.map(w => `<option value="${escapeHTML(w)}" ${String(val).toLowerCase() === String(w).toLowerCase() ? 'selected' : ''}>${escapeHTML(w)}</option>`).join('')}
+            </select>`
+          : `<input type="text" data-ebook-ans="${ansKey}" value="${escapeHTML(val)}" placeholder="Nhập từ tiếng Anh..." style="max-width:220px; font-weight:700;">`;
+
+        return `
+          <div class="ebook-q-row ${rowClass}">
+            <div class="row-between" style="flex-wrap:wrap; gap:8px;">
+              <div style="display:flex; align-items:center; flex:1; min-width:200px;">
+                ${visualHtml}
+                <div style="font-weight:700; font-size:14px;"><b>${item.num || (iIdx + 1)}.</b> ${escapeHTML(item.prompt)} ${speakBtnHtml(item.answer || item.prompt)}</div>
+              </div>
+              ${selectHtml}
+            </div>
+            ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✓ Chính xác!' : `✗ Chưa đúng · Đáp án: <b>${escapeHTML(item.answer)}</b>`}${item.explanation ? ` — ${escapeHTML(item.explanation)}` : ''}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    } else if (part.type === 'true_false') {
+      bodyHtml += (part.items || []).map((item, iIdx) => {
+        const ansKey = `p${pIdx}_q${iIdx}`;
+        const val = String(currentEbookUserAnswers[ansKey] || '').toUpperCase();
+        const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
+        const rowClass = qRes ? (qRes.correct ? 'correct' : 'wrong') : '';
+        return `
+          <div class="ebook-q-row ${rowClass}">
+            <div class="row-between" style="flex-wrap:wrap; gap:8px;">
+              <div style="font-weight:700; font-size:14px; flex:1;"><b>${item.num || (iIdx + 1)}.</b> ${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}</div>
+              <div class="ebook-tf-group">
+                <button type="button" class="ebook-tf-btn ${val === 'T' ? 'selected-t' : ''}" data-tf-ans="${ansKey}" data-tf-val="T">T (True)</button>
+                <button type="button" class="ebook-tf-btn ${val === 'F' ? 'selected-f' : ''}" data-tf-ans="${ansKey}" data-tf-val="F">F (False)</button>
+              </div>
+            </div>
+            ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✓ Chính xác!' : `✗ Chưa đúng · Đáp án: <b>${escapeHTML(item.answer)}</b>`}${item.explanation ? ` — ${escapeHTML(item.explanation)}` : ''}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    } else if (part.type === 'matching') {
+      const opts = Array.isArray(part.options) ? part.options : [];
+      bodyHtml += (part.items || []).map((item, iIdx) => {
+        const ansKey = `p${pIdx}_q${iIdx}`;
+        const val = String(currentEbookUserAnswers[ansKey] || '').toLowerCase();
+        const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
+        const rowClass = qRes ? (qRes.correct ? 'correct' : 'wrong') : '';
+        return `
+          <div class="ebook-q-row ${rowClass}">
+            <div class="row-between" style="flex-wrap:wrap; gap:8px;">
+              <div style="font-weight:700; font-size:14px;"><b>${item.num || (iIdx + 1)}.</b> ${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}</div>
+              <select data-ebook-ans="${ansKey}" style="max-width:360px; font-weight:700;">
+                <option value="">-- Chọn nghĩa tương ứng --</option>
+                ${opts.map(op => {
+                  const letter = String(op).trim().charAt(0).toLowerCase();
+                  return `<option value="${escapeHTML(letter)}" ${val === letter ? 'selected' : ''}>${escapeHTML(op)}</option>`;
+                }).join('')}
+              </select>
+            </div>
+            ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✓ Chính xác!' : `✗ Chưa đúng · Đáp án: <b>${escapeHTML(item.answer)}</b>`}${item.explanation ? ` — ${escapeHTML(item.explanation)}` : ''}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    } else if (part.type === 'ordering') {
+      const totalOrd = (part.items || []).length;
+      bodyHtml += (part.items || []).map((item, iIdx) => {
+        const ansKey = `p${pIdx}_q${iIdx}`;
+        const val = String(currentEbookUserAnswers[ansKey] || '');
+        const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
+        const rowClass = qRes ? (qRes.correct ? 'correct' : 'wrong') : '';
+        return `
+          <div class="ebook-q-row ${rowClass}">
+            <div class="row-between" style="flex-wrap:wrap; gap:8px;">
+              <div style="font-weight:700; font-size:14px; flex:1;">${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}</div>
+              <select data-ebook-ans="${ansKey}" style="max-width:140px; font-weight:800;">
+                <option value="">-- Thứ tự --</option>
+                ${Array.from({length: totalOrd}, (_, k) => `<option value="${k+1}" ${val === String(k+1) ? 'selected' : ''}>Bước ${k+1}</option>`).join('')}
+              </select>
+            </div>
+            ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✓ Đúng thứ tự!' : `✗ Chưa đúng · Thứ tự đúng: <b>${escapeHTML(item.answer)}</b>`}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    } else if (part.type === 'multiple_choice') {
+      bodyHtml += (part.items || []).map((item, iIdx) => {
+        const ansKey = `p${pIdx}_q${iIdx}`;
+        const val = String(currentEbookUserAnswers[ansKey] || '').toUpperCase();
+        const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
+        const rowClass = qRes ? (qRes.correct ? 'correct' : 'wrong') : '';
+        const choices = Array.isArray(item.choices) ? item.choices : [];
+        return `
+          <div class="ebook-q-row ${rowClass}">
+            <div style="font-weight:700; font-size:14px;"><b>${item.num || (iIdx + 1)}.</b> ${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}</div>
+            <div class="ebook-mc-options">
+              ${choices.map((ch, cIdx) => {
+                const letter = String(ch).trim().charAt(0).toUpperCase() || ['A','B','C','D'][cIdx];
+                return `<button type="button" class="ebook-mc-opt ${val === letter ? 'selected' : ''}" data-mc-ans="${ansKey}" data-mc-val="${letter}">${escapeHTML(ch)}</button>`;
+              }).join('')}
+            </div>
+            ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✓ Chính xác!' : `✗ Chưa đúng · Đáp án: <b>${escapeHTML(item.answer)}</b>`}${item.explanation ? ` — ${escapeHTML(item.explanation)}` : ''}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    } else if (part.type === 'writing') {
+      const ansKey = `p${pIdx}_writing`;
+      const val = currentEbookUserAnswers[ansKey] || '';
+      const kws = Array.isArray(part.keywords) ? part.keywords : [];
+      const lowerVal = val.toLowerCase();
+      const kwHtml = kws.length > 0 ? `
+        <div style="margin-bottom:8px;">
+          <span style="font-size:12px; font-weight:800; color:#8a7b82;">Từ khóa gợi ý (tự sáng xanh khi dùng): </span>
+          ${kws.map(k => `<span class="ebook-kw-chip ${lowerVal.includes(String(k).toLowerCase()) ? 'hit' : ''}">${escapeHTML(k)}</span>`).join('')}
+        </div>
+      ` : '';
+      const wRes = partGrade && partGrade.writingFeedback ? partGrade.writingFeedback : null;
+
+      bodyHtml += `
+        <div class="ebook-q-row">
+          <div style="font-weight:700; font-size:14px; margin-bottom:8px; color:#51434a;">✍️ ${escapeHTML(part.prompt || part.instruction || '')} ${speakBtnHtml(part.prompt || '')}</div>
+          ${kwHtml}
+          <textarea rows="5" data-ebook-writing="${ansKey}" placeholder="Con viết bài bằng tiếng Anh vào đây nhé..." style="width:100%; border:1.5px solid #f4cad7; border-radius:12px; padding:12px; font-size:14.5px; line-height:1.6;">${escapeHTML(val)}</textarea>
+          ${wRes ? `<div class="ebook-fb-feedback ok" style="margin-top:10px; white-space:pre-line;">🤖 <b>Thỏ AI chấm phần viết (${partGrade.earned}/${partPoints} điểm):</b>\n${escapeHTML(wRes)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    return bodyHtml;
+  }
+
+  function renderEbookWorkspace() {
+    if (!currentEbookSchema) return;
+    const parts = currentEbookSchema.parts || [];
+    if (parts.length === 0) return;
+
+    if (currentEbookPageIdx < 0) currentEbookPageIdx = 0;
+    if (currentEbookPageIdx >= parts.length) currentEbookPageIdx = parts.length - 1;
+
+    updateEbookHeaderStats();
+
+    // Banner kết quả tổng sau khi nộp bài
+    const banner = $('ebookScoreBanner');
+    if (currentEbookGradeResult) {
+      banner.style.display = 'block';
+      banner.innerHTML = `
+        <div class="row-between" style="flex-wrap:wrap; gap:10px;">
+          <div>
+            <div style="font-size:12.5px; font-weight:800; color:#36795f;">🎉 ĐÃ CHẤM ĐIỂM & ĐỒNG BỘ LÊN GOOGLE SHEET</div>
+            <div style="font-size:22px; font-weight:900; color:#a64e68; margin:3px 0;">Tổng điểm: ${escapeHTML(currentEbookGradeResult.scoreDisplay)}</div>
+            <div class="small-note" style="color:#2e6950; font-weight:700;">Trạng thái bên Góc Bài Tập đã chuyển thành "⏳ Chờ mẹ duyệt". Bấm chụp phiếu kết quả để đăng Facebook nhé!</div>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnBannerShareFb" style="background:#4338ca;">📸 Chụp Phiếu Kết Quả (FB)</button>
+        </div>
+      `;
+      $('btnBannerShareFb').onclick = openEbookShareModal;
+    } else {
+      banner.style.display = 'none';
+    }
+
+    // Thanh chọn nhanh các trang (Part 1 .. Part N)
+    const dotsBox = $('ebookPageDots');
+    if (dotsBox) {
+      dotsBox.innerHTML = parts.map((p, idx) => {
+        const isAct = idx === currentEbookPageIdx;
+        const isGraded = !!currentEbookPartGrades[idx];
+        return `<button type="button" class="ebook-page-dot ${isAct ? 'active' : ''} ${isGraded ? 'graded' : ''}" data-goto-page="${idx}">Trang ${idx + 1}: Part ${p.partNumber || (idx + 1)}${isGraded ? ' ✓' : ''}</button>`;
+      }).join('');
+    }
+
+    // Thanh tiêu đề trang hiện tại
+    const currentPart = parts[currentEbookPageIdx];
+    const currentPartGrade = currentEbookPartGrades[currentEbookPageIdx] || null;
+    const partMax = Number(currentPart.points) || (currentPart.items ? currentPart.items.length : 5);
+
+    $('ebookPageIndicator').textContent = `PAGE ${currentEbookPageIdx + 1} / ${parts.length}`;
+    $('ebookCurrentPartScoreTag').textContent = currentPartGrade
+      ? `✅ Đạt ${currentPartGrade.earned} / ${partMax} điểm`
+      : '';
+
+    $('btnEbookPrevPage').disabled = currentEbookPageIdx === 0;
+    $('btnEbookPrevPage').style.opacity = currentEbookPageIdx === 0 ? '0.45' : '1';
+    $('btnEbookNextPage').disabled = currentEbookPageIdx === parts.length - 1;
+    $('btnEbookNextPage').style.opacity = currentEbookPageIdx === parts.length - 1 ? '0.45' : '1';
+
+    $('ebookPartsContainer').innerHTML = renderSinglePartHtml(currentPart, currentEbookPageIdx, currentPartGrade);
+  }
+
+  function persistEbookDraft() {
+    if (!currentSelectedEbookId) return;
+    localStorage.setItem(`ebook_answers_${currentSelectedEbookId}`, JSON.stringify(currentEbookUserAnswers));
+    const badge = $('ebookAutoSaveBadge');
+    if (badge) {
+      badge.textContent = '💾 Đã lưu tự động';
+    }
+    updateEbookHeaderStats();
+  }
+
+  document.addEventListener('change', e => {
+    const sel = e.target.closest('[data-ebook-ans]');
+    if (sel) {
+      currentEbookUserAnswers[sel.dataset.ebookAns] = sel.value;
+      persistEbookDraft();
+      renderEbookWorkspace();
+    }
+  });
+
+  document.addEventListener('input', e => {
+    const inp = e.target.closest('[data-ebook-ans]');
+    if (inp) {
+      currentEbookUserAnswers[inp.dataset.ebookAns] = inp.value;
+      persistEbookDraft();
+    }
+    const wInp = e.target.closest('[data-ebook-writing]');
+    if (wInp) {
+      currentEbookUserAnswers[wInp.dataset.ebookWriting] = wInp.value;
+      persistEbookDraft();
+      const card = wInp.closest('.ebook-q-row');
+      if (card) {
+        const lower = wInp.value.toLowerCase();
+        card.querySelectorAll('.ebook-kw-chip').forEach(chip => {
+          chip.classList.toggle('hit', lower.includes(chip.textContent.toLowerCase()));
+        });
+      }
+    }
+  });
+
+  document.addEventListener('click', async e => {
+    // Phát Audio MP3 trực tiếp từ Drive qua Apps Script
+    const loadAudioBtn = e.target.closest('[data-load-audio-idx]');
+    if (loadAudioBtn) {
+      const idx = Number(loadAudioBtn.dataset.loadAudioIdx);
+      const au = currentEbookMediaBundle.audios[idx];
+      if (!au) return;
+      loadAudioBtn.disabled = true;
+      loadAudioBtn.textContent = '⏳ Đang tải âm thanh...';
+      const fileData = await fetchDriveFileBase64ViaAppsScript(au.id);
+      const slot = $(`ebookAudioSlot_${idx}`);
+      if (fileData && fileData.base64 && slot) {
+        const mime = fileData.mimeType || 'audio/mpeg';
+        slot.innerHTML = `<audio controls autoplay src="data:${mime};base64,${fileData.base64}" style="width:100%; height:36px;"></audio>`;
+      } else {
+        loadAudioBtn.disabled = false;
+        loadAudioBtn.textContent = '▶️ Nghe trực tiếp';
+        window.open(au.url, '_blank');
+      }
+      return;
+    }
+
+    // Phóng to ảnh Sơ đồ tư duy (Mindmap)
+    const openMindmap = e.target.closest('[data-open-mindmap-idx]');
+    if (openMindmap) {
+      const idx = Number(openMindmap.dataset.openMindmapIdx);
+      const mm = currentEbookMediaBundle.mindmaps[idx];
+      if (!mm) return;
+      $('ebookMindmapTitle').textContent = `🧠 ${mm.name}`;
+      $('ebookMindmapFullImg').src = mm.thumbUrl;
+      $('ebookMindmapExternalLink').href = mm.url;
+      $('ebookMindmapDialog').showModal();
+      // Tải bản nét gốc qua Apps Script nếu file nằm trong thư mục chia sẻ hạn chế
+      fetchDriveFileBase64ViaAppsScript(mm.id).then(fData => {
+        if (fData && fData.base64) {
+          $('ebookMindmapFullImg').src = `data:${fData.mimeType || 'image/jpeg'};base64,${fData.base64}`;
+        }
+      });
+      return;
+    }
+
+    // Loa phát âm tiếng Anh
+    const speakBtn = e.target.closest('[data-speak-en]');
+    if (speakBtn) {
+      e.stopPropagation();
+      speakEnglishText(speakBtn.dataset.speakEn);
+      return;
+    }
+
+    // Chuyển trang sách điện tử
+    const gotoPage = e.target.closest('[data-goto-page]');
+    if (gotoPage) {
+      currentEbookPageIdx = Number(gotoPage.dataset.gotoPage) || 0;
+      renderEbookWorkspace();
+      return;
+    }
+
+    // Nhảy từ Góc Bài Tập sang Bài tập điện tử
+    const jumpEbook = e.target.closest('[data-jump-ebook]');
+    if (jumpEbook) {
+      const key = jumpEbook.dataset.jumpEbook;
+      switchMainTab('ebook');
+      selectEbookItem(key);
+      return;
+    }
+
+    // Nhảy từ Góc Bài Tập sang Góc Tập Làm Văn
+    const jumpEssay = e.target.closest('[data-jump-essay]');
+    if (jumpEssay) {
+      const sheetKey = jumpEssay.dataset.jumpEssay;
+      switchMainTab('essay');
+      setTimeout(() => {
+        const targetId = 'sheet_' + sheetKey;
+        const found = essayListData.find(x => x.id === targetId || x.sheetTaskId === sheetKey);
+        if (found) selectEssayItem(found.id);
+      }, 250);
+      return;
+    }
+
+    // Chọn bài trong danh sách Bài tập điện tử
+    const selEbook = e.target.closest('[data-select-ebook]');
+    if (selEbook) {
+      selectEbookItem(selEbook.dataset.selectEbook);
+      return;
+    }
+
+    // Bấm chip ngân hàng từ để điền nhanh vào ô trống tiếp theo trên trang hiện tại
+    const wbChip = e.target.closest('[data-wb-word]');
+    if (wbChip && currentEbookSchema) {
+      const pIdx = Number(wbChip.dataset.wbPart);
+      const word = wbChip.dataset.wbWord;
+      const part = currentEbookSchema.parts[pIdx];
+      if (part && Array.isArray(part.items)) {
+        const emptyIdx = part.items.findIndex((_, idx) => !String(currentEbookUserAnswers[`p${pIdx}_q${idx}`] || '').trim());
+        if (emptyIdx !== -1) {
+          currentEbookUserAnswers[`p${pIdx}_q${emptyIdx}`] = word;
+          persistEbookDraft();
+          renderEbookWorkspace();
+        }
+      }
+      return;
+    }
+
+    // Nút True / False
+    const tfBtn = e.target.closest('[data-tf-ans]');
+    if (tfBtn) {
+      currentEbookUserAnswers[tfBtn.dataset.tfAns] = tfBtn.dataset.tfVal;
+      persistEbookDraft();
+      renderEbookWorkspace();
+      return;
+    }
+
+    // Nút Multiple Choice
+    const mcBtn = e.target.closest('[data-mc-ans]');
+    if (mcBtn) {
+      currentEbookUserAnswers[mcBtn.dataset.mcAns] = mcBtn.dataset.mcVal;
+      persistEbookDraft();
+      renderEbookWorkspace();
+      return;
+    }
+  });
+
+  $('btnEbookPrevPage')?.addEventListener('click', () => {
+    if (currentEbookPageIdx > 0) {
+      currentEbookPageIdx--;
+      renderEbookWorkspace();
+    }
+  });
+
+  $('btnEbookNextPage')?.addEventListener('click', () => {
+    if (currentEbookSchema && currentEbookPageIdx < (currentEbookSchema.parts || []).length - 1) {
+      currentEbookPageIdx++;
+      renderEbookWorkspace();
+    }
+  });
+
+  $('btnEbookTogglePdfPreview')?.addEventListener('click', () => {
+    const d = $('ebookPdfDrawer');
+    d.style.display = d.style.display === 'none' ? 'block' : 'none';
+  });
+
+  $('btnEbookRegenerate')?.addEventListener('click', async () => {
+    if (!currentSelectedEbookId) return;
+    const ok = await showCustomConfirm("AI sẽ đọc lại file PDF và dựng lại sách bài tập mới. Tiếp tục nhé?", "AI tạo lại đề", "🤖");
+    if (ok) selectEbookItem(currentSelectedEbookId, true);
+  });
+
+  async function handleResetEbook() {
+    if (!currentSelectedEbookId) return;
+    const ok = await showCustomConfirm("Con muốn xóa hết câu trả lời hiện tại để làm lại từ đầu nhé?", "Làm lại bài tập", "🔄");
+    if (ok) {
+      currentEbookUserAnswers = {};
+      currentEbookGradeResult = null;
+      currentEbookPartGrades = {};
+      currentEbookPageIdx = 0;
+      localStorage.removeItem(`ebook_answers_${currentSelectedEbookId}`);
+      localStorage.removeItem(`ebook_grade_${currentSelectedEbookId}`);
+      renderEbookWorkspace();
+      toast("Đã làm mới toàn bộ sách bài tập!");
+    }
+  }
+  $('btnEbookTopReset')?.addEventListener('click', handleResetEbook);
+  $('btnEbookBottomReset')?.addEventListener('click', handleResetEbook);
+
+  async function gradeWritingWithAI(part, studentText) {
+    if (!studentText || !studentText.trim()) {
+      return { score: 0, feedback: "Con chưa viết câu nào cho phần này." };
+    }
+    if (!geminiApiKey) {
+      const maxP = Number(part.maxPoints || part.points || 5);
+      const kws = Array.isArray(part.keywords) ? part.keywords : [];
+      const hits = kws.filter(k => studentText.toLowerCase().includes(String(k).toLowerCase())).length;
+      const est = kws.length > 0 ? Math.max(1, Math.round((hits / kws.length) * maxP)) : Math.ceil(maxP * 0.8);
+      return { score: est, feedback: `Đã dùng ${hits}/${kws.length} từ khóa gợi ý. (Chưa có Gemini API Key nên hệ thống tạm chấm theo từ khóa).` };
+    }
+    const maxP = Number(part.maxPoints || part.points || 5);
+    const prompt = `Bạn là giáo viên Tiếng Anh tiểu học thân thiện. Hãy chấm phần viết tiếng Anh dưới đây trên thang điểm ${maxP}.
+Đề bài: ${part.prompt || part.instruction || ''}
+Từ khóa gợi ý: ${(part.keywords || []).join(', ')}
+Tiêu chí / Đáp án mẫu: ${part.rubric || 'Đúng yêu cầu, đủ ý, đúng ngữ pháp và chính tả tiếng Anh.'}
+Bài viết của học sinh: "${studentText}"
+
+Trả về JSON duy nhất: { "score": <số từ 0 đến ${maxP}>, "feedback": "<nhận xét ngắn gọn 2-3 câu bằng tiếng Việt khích lệ + sửa lỗi ngữ pháp/chính tả nếu có>" }`;
+
+    try {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiApiKey}`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
+        })
+      });
+      const data = await res.json();
+      const raw = data.candidates[0].content.parts.map(p => p.text || '').join('').trim();
+      const parsed = JSON.parse(raw.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim());
+      return {
+        score: Math.min(maxP, Math.max(0, Number(parsed.score) || 0)),
+        feedback: parsed.feedback || "Con làm tốt lắm!"
+      };
+    } catch (e) {
+      return { score: Math.ceil(maxP * 0.8), feedback: "Con viết rất cố gắng! Mẹ xem thêm bài viết của con nhé." };
+    }
+  }
+
+  async function gradeSinglePart(part, pIdx) {
+    const partMax = Number(part.points) || (part.items ? part.items.length : 5);
+    if (part.type === 'writing') {
+      const wText = currentEbookUserAnswers[`p${pIdx}_writing`] || '';
+      const wGraded = await gradeWritingWithAI(part, wText);
+      return {
+        title: part.title || `Part ${pIdx + 1}`,
+        earned: wGraded.score,
+        max: partMax,
+        writingText: wText,
+        writingFeedback: wGraded.feedback
+      };
+    }
+    const items = Array.isArray(part.items) ? part.items : [];
+    const perItemPts = items.length > 0 ? (partMax / items.length) : 1;
+    let correctCount = 0;
+    const itemGrades = items.map((qItem, iIdx) => {
+      const rawUser = String(currentEbookUserAnswers[`p${pIdx}_q${iIdx}`] || '').trim();
+      const uVal = rawUser.toLowerCase();
+      const cVal = String(qItem.answer || '').trim().toLowerCase();
+      const isOk = uVal !== '' && (uVal === cVal || (part.type === 'matching' && uVal.charAt(0) === cVal.charAt(0)));
+      if (isOk) correctCount++;
+      return {
+        num: qItem.num || (iIdx + 1),
+        prompt: qItem.prompt || '',
+        correct: isOk,
+        userVal: rawUser,
+        answer: qItem.answer || '',
+        explanation: qItem.explanation || ''
+      };
+    });
+    const earnedPart = Math.round(correctCount * perItemPts * 10) / 10;
+    return {
+      title: part.title || `Part ${pIdx + 1}`,
+      earned: earnedPart,
+      max: partMax,
+      items: itemGrades
     };
   }
 
+  // Nút "✨ Chấm phần này" trên trang hiện tại
+  $('btnEbookGradePage')?.addEventListener('click', async () => {
+    if (!currentEbookSchema) return;
+    const btn = $('btnEbookGradePage');
+    btn.disabled = true;
+    btn.textContent = "⏳ Đang chấm...";
+    try {
+      const part = currentEbookSchema.parts[currentEbookPageIdx];
+      const graded = await gradeSinglePart(part, currentEbookPageIdx);
+      currentEbookPartGrades[currentEbookPageIdx] = graded;
+      renderEbookWorkspace();
+      toast(`✨ Phần này con đạt ${graded.earned}/${graded.max} điểm!`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "✨ Chấm phần này";
+    }
+  });
+
+  // Nút "🏆 Nộp bài & Chấm điểm" toàn bộ bài
+  async function handleFullEbookSubmit() {
+    if (!currentSelectedEbookId || !currentEbookSchema) return;
+    const item = getEbookTasksList().find(x => x.key === currentSelectedEbookId);
+    if (!item) return;
+
+    const btns = [$('btnEbookTopSubmit'), $('btnEbookPageSubmit')].filter(Boolean);
+    btns.forEach(b => { b.disabled = true; b.textContent = "⏳ Đang chấm..."; });
+
+    try {
+      let totalEarned = 0;
+      let totalMax = 0;
+      const partResults = [];
+
+      for (let pIdx = 0; pIdx < (currentEbookSchema.parts || []).length; pIdx++) {
+        const part = currentEbookSchema.parts[pIdx];
+        const graded = await gradeSinglePart(part, pIdx);
+        currentEbookPartGrades[pIdx] = graded;
+        totalEarned += graded.earned;
+        totalMax += graded.max;
+        partResults.push(graded);
+      }
+
+      totalEarned = Math.round(totalEarned * 10) / 10;
+      const score10 = totalMax > 0 ? ((totalEarned / totalMax) * 10).toFixed(1) : '10.0';
+      const scoreDisplay = `${totalEarned}/${totalMax} (${score10}đ)`;
+
+      const studentName = ($('ebookStudentName')?.value || 'Khánh Huyền').trim();
+      const studentClass = ($('ebookStudentClass')?.value || '').trim();
+      const studentDate = $('ebookStudentDate')?.value || todayISO();
+
+      currentEbookGradeResult = {
+        studentName,
+        studentClass,
+        studentDate,
+        scoreEarned: totalEarned,
+        scoreMax: totalMax,
+        score10,
+        scoreDisplay,
+        submittedAt: new Date().toLocaleString('vi-VN'),
+        parts: partResults
+      };
+
+      localStorage.setItem(`ebook_grade_${item.key}`, JSON.stringify(currentEbookGradeResult));
+      localStorage.setItem(`ebook_score_${item.key}`, scoreDisplay);
+
+      const metaCache = getTaskMetaCache();
+      if (metaCache[item.key]) {
+        metaCache[item.key].score = scoreDisplay;
+        saveTaskMetaCache(metaCache);
+      }
+
+      // 1. Cập nhật trạng thái bên Góc Bài Tập -> "Chờ mẹ duyệt"
+      if (sb && item.taskId && !String(item.taskId).startsWith('local_')) {
+        const noteText = `📱 Bài tập tiếng Anh · Điểm: ${scoreDisplay}`;
+        const existingSub = state.submissions.find(s => String(s.task_id) === String(item.taskId));
+        if (existingSub) {
+          await sb.from('task_submissions').update({ status: 'pending', note: noteText }).eq('id', existingSub.id);
+        } else {
+          await sb.from('task_submissions').insert([{ task_id: item.taskId, proof_url: '', note: noteText, status: 'pending' }]);
+        }
+      }
+
+      // 2. Ghi điểm lên cột score và cộng điểm thưởng points trên Google Sheet Gochoctap
+      const scriptUrl = getAppsScriptUrl();
+      if (scriptUrl && item.sheetId) {
+        try {
+          await fetch(scriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'submitScore',
+              taskId: item.sheetId,
+              score: scoreDisplay,
+              points: item.points,
+              addPoints: true
+            })
+          });
+        } catch (postErr) {}
+      }
+
+      // 3. Báo Telegram cho Mẹ
+      sendTelegramAlert(`${item.title} (Bài tập tiếng Anh)`, `Con đã hoàn thành bài! Điểm: ${scoreDisplay}`);
+
+      renderEbookWorkspace();
+      renderEbookListUI();
+      await loadDataFromSupabase();
+
+      if (window.confetti) confetti({ particleCount: 140, spread: 95, origin: { y: 0.5 } });
+      toast(`🎉 Xuất sắc! Tổng điểm của con: ${scoreDisplay}`);
+    } catch (err) {
+      showCustomAlert(err.message, "Lỗi khi chấm điểm", "⚠️");
+    } finally {
+      btns.forEach(b => { b.disabled = false; b.textContent = "🏆 Nộp bài & Chấm điểm"; });
+    }
+  }
+
+  $('btnEbookTopSubmit')?.addEventListener('click', handleFullEbookSubmit);
+  $('btnEbookPageSubmit')?.addEventListener('click', handleFullEbookSubmit);
+
+  // ========================================================
+  // BỘ CÔNG CỤ CHỤP ẢNH FACEBOOK & XUẤT FILE (PNG, PDF A4, PRINT, DOC)
+  // ========================================================
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 6) {
+    const words = String(text || '').split(/\s+/);
+    let line = '';
+    let lineCount = 0;
+    for (let n = 0; n < words.length; n++) {
+      const testLine = line + words[n] + ' ';
+      if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+        ctx.fillText(line.trim(), x, y);
+        line = words[n] + ' ';
+        y += lineHeight;
+        lineCount++;
+        if (lineCount >= maxLines) {
+          ctx.fillText('...', x, y);
+          return y + lineHeight;
+        }
+      } else {
+        line = testLine;
+      }
+    }
+    if (line.trim()) {
+      ctx.fillText(line.trim(), x, y);
+      y += lineHeight;
+    }
+    return y;
+  }
+
+  // 1. Chụp Ảnh Phiếu Kết Quả (Đăng Facebook - Retina 2x)
+  function buildEbookFacebookCardDataUrl() {
+    const item = getEbookTasksList().find(x => x.key === currentSelectedEbookId);
+    const grade = currentEbookGradeResult;
+    if (!item || !grade) return '';
+
+    const parts = grade.parts || [];
+    const writingPart = parts.find(p => p.writingText && p.writingText.trim());
+    const studentName = grade.studentName || $('ebookStudentName')?.value || 'Khánh Huyền';
+    const studentClass = grade.studentClass || $('ebookStudentClass')?.value || '';
+    const dateShow = grade.studentDate ? fmtDate(grade.studentDate) : grade.submittedAt;
+
+    const ratio = grade.scoreMax > 0 ? (grade.scoreEarned / grade.scoreMax) : 1;
+    const rankLabel = ratio >= 0.85 ? '🏆 XUẤT SẮC (EXCELLENT)' : (ratio >= 0.7 ? '🌟 GIỎI (GREAT JOB)' : '💪 CỐ GẮNG (KEEP GOING)');
+
+    const scale = 2; // Retina 2x
+    const W = 900;
+    const H = 560 + parts.length * 46 + (writingPart ? 185 : 0);
+    const canvas = document.createElement('canvas');
+    canvas.width = W * scale;
+    canvas.height = H * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+
+    // Nền gradient pastel
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#f0f7ff');
+    bg.addColorStop(0.5, '#fff5f8');
+    bg.addColorStop(1, '#fffdf5');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Khung viền kép
+    ctx.strokeStyle = '#6366f1';
+    ctx.lineWidth = 5;
+    ctx.strokeRect(20, 20, W - 40, H - 40);
+    ctx.strokeStyle = '#f472b6';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(28, 28, W - 56, H - 56);
+
+    // Header
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#4338ca';
+    ctx.font = 'bold 28px Quicksand, sans-serif';
+    ctx.fillText('🎓 PHIẾU KẾT QUẢ BÀI TẬP TIẾNG ANH 🎓', W / 2, 74);
+
+    ctx.fillStyle = '#be185d';
+    ctx.font = 'bold 21px Quicksand, sans-serif';
+    ctx.fillText(item.title, W / 2, 110);
+
+    ctx.fillStyle = '#334155';
+    ctx.font = 'bold 17px Quicksand, sans-serif';
+    const infoLine = `Học sinh: ${studentName}${studentClass ? ' · Lớp: ' + studentClass : ''} · Ngày: ${dateShow}`;
+    ctx.fillText(infoLine, W / 2, 142);
+
+    // Box điểm tổng kết
+    ctx.fillStyle = '#ecfdf5';
+    ctx.fillRect(110, 165, W - 220, 115);
+    ctx.strokeStyle = '#10b981';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(110, 165, W - 220, 115);
+
+    ctx.fillStyle = '#047857';
+    ctx.font = 'bold 36px Quicksand, sans-serif';
+    ctx.fillText(`ĐIỂM TỔNG: ${grade.scoreDisplay}`, W / 2, 214);
+
+    ctx.fillStyle = '#b45309';
+    ctx.font = 'bold 19px Quicksand, sans-serif';
+    ctx.fillText(`${rankLabel} · ⭐ +${item.points} sao thưởng`, W / 2, 254);
+
+    // Bảng điểm chi tiết từng phần
+    let y = 320;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#1e293b';
+    ctx.font = 'bold 19px Quicksand, sans-serif';
+    ctx.fillText('📊 Bảng điểm chi tiết từng phần:', 65, y);
+    y += 14;
+
+    parts.forEach(p => {
+      y += 42;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(65, y - 28, W - 130, 36);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(65, y - 28, W - 130, 36);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = 'bold 16.5px Quicksand, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(String(p.title).slice(0, 56), 82, y - 5);
+
+      ctx.fillStyle = '#047857';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${p.earned} / ${p.max} điểm`, W - 82, y - 5);
+    });
+
+    if (writingPart) {
+      y += 48;
+      ctx.fillStyle = '#fff8fa';
+      ctx.fillRect(65, y - 22, W - 130, 145);
+      ctx.strokeStyle = '#f9a8d4';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(65, y - 22, W - 130, 145);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#be185d';
+      ctx.font = 'bold 17px Quicksand, sans-serif';
+      ctx.fillText('✍️ Bài viết tiếng Anh của bé:', 80, y + 2);
+
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'italic 15.5px Quicksand, sans-serif';
+      wrapCanvasText(ctx, `"${writingPart.writingText.trim()}"`, 80, y + 28, W - 160, 22, 4);
+    }
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#64748b';
+    ctx.font = 'bold 15px Quicksand, sans-serif';
+    ctx.fillText('Góc Học Tập Của Khánh Huyền · khanhhuyen0907.github.io/goc-hoc-tap-pro', W / 2, H - 40);
+
+    return canvas.toDataURL('image/png');
+  }
+
+  // 2. Chụp Toàn Bộ Bài Làm (Full PNG - Retina 2x)
+  function buildEbookFullWorksheetDataUrl() {
+    const item = getEbookTasksList().find(x => x.key === currentSelectedEbookId);
+    if (!item || !currentEbookSchema) return '';
+
+    const parts = currentEbookSchema.parts || [];
+    const studentName = ($('ebookStudentName')?.value || 'Khánh Huyền').trim();
+    const studentClass = ($('ebookStudentClass')?.value || '').trim();
+    const studentDate = $('ebookStudentDate')?.value ? fmtDate($('ebookStudentDate').value) : todayISO();
+    const totalMax = computeTotalMaxPoints(currentEbookSchema);
+    const scoreStr = currentEbookGradeResult ? currentEbookGradeResult.scoreDisplay : `___ / ${totalMax} điểm`;
+
+    // Tính chiều cao động
+    let estRows = 0;
+    parts.forEach(p => {
+      estRows += 3;
+      if (p.type === 'writing') estRows += 6;
+      else estRows += (p.items || []).length * 2.2;
+    });
+
+    const scale = 2;
+    const W = 940;
+    const H = Math.max(700, 240 + Math.round(estRows * 30));
+    const canvas = document.createElement('canvas');
+    canvas.width = W * scale;
+    canvas.height = H * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(16, 16, W - 32, H - 32);
+
+    // Header
+    ctx.fillStyle = '#eff6ff';
+    ctx.fillRect(18, 18, W - 36, 125);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#1d4ed8';
+    ctx.font = 'bold 24px Quicksand, sans-serif';
+    ctx.fillText(`📘 BÀI LÀM CHI TIẾT: ${item.title}`, 40, 58);
+
+    ctx.fillStyle = '#334155';
+    ctx.font = 'bold 16px Quicksand, sans-serif';
+    ctx.fillText(`Học sinh: ${studentName}${studentClass ? ' · Lớp: ' + studentClass : ''} · Ngày: ${studentDate}`, 40, 90);
+
+    ctx.fillStyle = '#047857';
+    ctx.font = 'bold 18px Quicksand, sans-serif';
+    ctx.fillText(`Kết quả: ${scoreStr}`, 40, 122);
+
+    let y = 175;
+    parts.forEach((p, pIdx) => {
+      const pg = currentEbookPartGrades[pIdx] || null;
+      const pMax = Number(p.points) || (p.items ? p.items.length : 5);
+
+      ctx.fillStyle = '#fdf2f8';
+      ctx.fillRect(36, y - 22, W - 72, 34);
+      ctx.fillStyle = '#be185d';
+      ctx.font = 'bold 17px Quicksand, sans-serif';
+      ctx.fillText(`${p.title || 'Part ' + (pIdx + 1)} (${pg ? pg.earned + '/' + pMax : pMax + 'đ'})`, 48, y);
+      y += 28;
+
+      if (p.type === 'writing') {
+        const wText = currentEbookUserAnswers[`p${pIdx}_writing`] || '(Chưa viết bài)';
+        ctx.fillStyle = '#1e293b';
+        ctx.font = '15px Quicksand, sans-serif';
+        y = wrapCanvasText(ctx, `Bài viết: ${wText}`, 52, y, W - 104, 22, 6);
+        if (pg && pg.writingFeedback) {
+          ctx.fillStyle = '#047857';
+          ctx.font = 'italic 14px Quicksand, sans-serif';
+          y = wrapCanvasText(ctx, `Nhận xét AI: ${pg.writingFeedback}`, 52, y + 4, W - 104, 20, 3);
+        }
+        y += 14;
+      } else {
+        (p.items || []).forEach((qItem, iIdx) => {
+          const uVal = String(currentEbookUserAnswers[`p${pIdx}_q${iIdx}`] || '—').trim();
+          const qRes = pg && pg.items ? pg.items[iIdx] : null;
+          const mark = qRes ? (qRes.correct ? '✓' : '✗') : '•';
+          ctx.fillStyle = qRes ? (qRes.correct ? '#047857' : '#be123c') : '#334155';
+          ctx.font = 'bold 14.5px Quicksand, sans-serif';
+          const line = `${mark} ${qItem.num || (iIdx + 1)}. ${String(qItem.prompt || '').slice(0, 62)}  →  Bé chọn: [${uVal}]${qRes && !qRes.correct ? ' (Đáp án: ' + qItem.answer + ')' : ''}`;
+          ctx.fillText(line, 52, y);
+          y += 26;
+        });
+        y += 12;
+      }
+    });
+
+    return canvas.toDataURL('image/png');
+  }
+
+  function openEbookShareModal() {
+    lastGeneratedFbCardDataUrl = buildEbookFacebookCardDataUrl();
+    if (!lastGeneratedFbCardDataUrl) return toast("Con hãy bấm '🏆 Nộp bài & Chấm điểm' trước để tạo phiếu kết quả nhé!");
+    lastGeneratedCardFilename = `phieu-ket-qua-tieng-anh-${todayISO()}.png`;
+    $('ebookShareDialogTitle').textContent = '📸 Phiếu Kết Quả Bài Tập Tiếng Anh (Đăng Facebook)';
+    $('ebookSharePreviewImg').src = lastGeneratedFbCardDataUrl;
+    $('ebookShareDialog').showModal();
+  }
+
+  $('btnEbookCaptureResult')?.addEventListener('click', openEbookShareModal);
+
+  $('btnEbookFullPng')?.addEventListener('click', () => {
+    if (!currentEbookSchema) return;
+    lastGeneratedFbCardDataUrl = buildEbookFullWorksheetDataUrl();
+    lastGeneratedCardFilename = `toan-bo-bai-lam-${todayISO()}.png`;
+    $('ebookShareDialogTitle').textContent = '🖼️ Toàn Bộ Bài Làm Chi Tiết (Full PNG)';
+    $('ebookSharePreviewImg').src = lastGeneratedFbCardDataUrl;
+    $('ebookShareDialog').showModal();
+  });
+
+  // 3 & 4. Xuất File PDF (Khổ A4) & In Bài Làm
+  function buildPrintableWorksheetHtml() {
+    const item = getEbookTasksList().find(x => x.key === currentSelectedEbookId);
+    if (!item || !currentEbookSchema) return '';
+    const studentName = ($('ebookStudentName')?.value || 'Khánh Huyền').trim();
+    const studentClass = ($('ebookStudentClass')?.value || '').trim();
+    const studentDate = $('ebookStudentDate')?.value ? fmtDate($('ebookStudentDate').value) : todayISO();
+    const totalMax = computeTotalMaxPoints(currentEbookSchema);
+    const scoreStr = currentEbookGradeResult ? currentEbookGradeResult.scoreDisplay : `___ / ${totalMax} điểm`;
+
+    const partsHtml = (currentEbookSchema.parts || []).map((p, pIdx) => {
+      const pg = currentEbookPartGrades[pIdx] || null;
+      const pMax = Number(p.points) || (p.items ? p.items.length : 5);
+      let inner = '';
+      if (p.passage) {
+        inner += `<div style="background:#f8fafc; border-left:3px solid #0284c7; padding:8px 12px; margin:8px 0; font-size:13.5px; line-height:1.6;">${escapeHTML(p.passage)}</div>`;
+      }
+      if (p.type === 'writing') {
+        const wText = currentEbookUserAnswers[`p${pIdx}_writing`] || '(Chưa làm)';
+        inner += `<div style="border:1px solid #cbd5e1; padding:10px; border-radius:8px; margin-top:6px; white-space:pre-line;"><b>Bài viết của bé:</b>\n${escapeHTML(wText)}</div>`;
+        if (pg && pg.writingFeedback) {
+          inner += `<div style="color:#047857; font-size:12.5px; margin-top:6px;"><b>Nhận xét AI:</b> ${escapeHTML(pg.writingFeedback)}</div>`;
+        }
+      } else {
+        inner += `<table style="width:100%; border-collapse:collapse; margin-top:6px; font-size:13px;">` +
+          (p.items || []).map((qItem, iIdx) => {
+            const uVal = String(currentEbookUserAnswers[`p${pIdx}_q${iIdx}`] || '—').trim();
+            const qRes = pg && pg.items ? pg.items[iIdx] : null;
+            const statusTxt = qRes ? (qRes.correct ? '<span style="color:#047857;font-weight:bold;">✓ Đúng</span>' : `<span style="color:#be123c;font-weight:bold;">✗ Sai (ĐA: ${escapeHTML(qItem.answer)})</span>`) : '';
+            return `<tr style="border-bottom:1px solid #e2e8f0;">
+              <td style="padding:5px 6px; width:55%;"><b>${qItem.num || (iIdx + 1)}.</b> ${escapeHTML(qItem.prompt)}</td>
+              <td style="padding:5px 6px; width:25%;"><b>${escapeHTML(uVal)}</b></td>
+              <td style="padding:5px 6px; width:20%;">${statusTxt}</td>
+            </tr>`;
+          }).join('') + `</table>`;
+      }
+      return `<div style="margin-bottom:16px; page-break-inside:avoid;">
+        <div style="background:#fdf2f8; padding:6px 10px; font-weight:bold; color:#9d174d; border-radius:6px;">${escapeHTML(p.title || 'Part ' + (pIdx + 1))} (${pg ? pg.earned + '/' + pMax : pMax + ' điểm'})</div>
+        ${inner}
+      </div>`;
+    }).join('');
+
+    return `
+      <div style="font-family: Arial, sans-serif; color:#1e293b; max-width:780px; margin:0 auto;">
+        <h2 style="margin:0 0 4px; color:#1d4ed8;">${escapeHTML(item.title)}</h2>
+        <div style="font-size:13.5px; margin-bottom:12px;">
+          <b>Học sinh:</b> ${escapeHTML(studentName)} &nbsp;|&nbsp;
+          <b>Lớp:</b> ${escapeHTML(studentClass || '...')} &nbsp;|&nbsp;
+          <b>Ngày làm:</b> ${escapeHTML(studentDate)} &nbsp;|&nbsp;
+          <b style="color:#047857;">Điểm: ${escapeHTML(scoreStr)}</b>
+        </div>
+        <hr style="border:0; border-top:2px solid #cbd5e1; margin-bottom:14px;">
+        ${partsHtml}
+      </div>
+    `;
+  }
+
+  function triggerPrintA4() {
+    if (!currentEbookSchema) return;
+    const area = $('ebookPrintArea');
+    area.innerHTML = buildPrintableWorksheetHtml();
+    area.style.display = 'block';
+    window.print();
+    setTimeout(() => { area.style.display = 'none'; }, 500);
+  }
+
+  $('btnEbookExportPdf')?.addEventListener('click', () => {
+    toast("📄 Chọn 'Lưu dưới dạng PDF (Save as PDF)' trong hộp thoại in A4 nhé!");
+    triggerPrintA4();
+  });
+  $('btnEbookPrint')?.addEventListener('click', triggerPrintA4);
+
+  // 5. Xuất File Báo Cáo Word (.doc)
+  $('btnEbookExportDoc')?.addEventListener('click', () => {
+    if (!currentEbookSchema) return;
+    const item = getEbookTasksList().find(x => x.key === currentSelectedEbookId);
+    const bodyHtml = buildPrintableWorksheetHtml();
+    const docContent = `
+      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head><meta charset='utf-8'><title>${escapeHTML(item ? item.title : 'Bao cao bai lam')}</title></head>
+      <body>${bodyHtml}</body></html>
+    `;
+    const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `bao-cao-tieng-anh-${todayISO()}.doc`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast("📝 Đã xuất file báo cáo Word (.doc)!");
+  });
+
+  $('btnDownloadEbookCard')?.addEventListener('click', () => {
+    if (!lastGeneratedFbCardDataUrl) return;
+    const a = document.createElement('a');
+    a.download = lastGeneratedCardFilename;
+    a.href = lastGeneratedFbCardDataUrl;
+    a.click();
+    toast("⬇️ Đã tải ảnh về máy!");
+  });
+
+  $('btnCopyEbookCard')?.addEventListener('click', async () => {
+    if (!lastGeneratedFbCardDataUrl) return;
+    try {
+      const res = await fetch(lastGeneratedFbCardDataUrl);
+      const blob = await res.blob();
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      toast("📋 Đã copy ảnh! Mẹ mở Facebook nhấn Ctrl + V để dán thẳng nhé!");
+    } catch (e) {
+      toast("Trình duyệt chưa hỗ trợ copy ảnh trực tiếp, Mẹ bấm Tải Ảnh PNG nhé!");
+    }
+  });
+
+  if ($('tabHomeworkBtn')) $('tabHomeworkBtn').onclick = () => switchMainTab('homework');
+  if ($('tabEssayBtn')) $('tabEssayBtn').onclick = () => switchMainTab('essay');
+  if ($('tabEbookBtn')) $('tabEbookBtn').onclick = () => switchMainTab('ebook');
+
   updateSheetLinkUI();
-  loadDataFromSupabase();
+  loadDataFromSupabase().then(() => {
+    syncGoogleSheetsToSupabase(true);
+  });
   loadEssayTabFromSheet();
 })();
 </script>
