@@ -966,6 +966,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
           <a id="btnEbookViewPdf" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-small" style="display:none;">📄 Xem PDF gốc</a>
           <button type="button" class="btn btn-soft btn-small" id="btnEbookTogglePdfPreview" style="display:none;">👁️ Khung PDF</button>
           <button type="button" class="btn btn-soft btn-small" id="btnEbookRegenerate" style="display:none; color:#1a73e8;">🤖 AI tạo lại đề</button>
+          <button type="button" class="btn btn-soft btn-small" id="btnEbookShowExactPdf" style="display:none; color:#047857; border-color:#a7f3d0; background:#ecfdf5;">📄 Hiện đúng file PDF</button>
         </div>
       </div>
 
@@ -3636,7 +3637,7 @@ QUY TẮC BẮT BUỘC:
    - "word_bank": Nhìn tranh / đọc câu / đọc đoạn văn và chọn từ từ hộp từ gợi ý.
      + "wordBank": mảng các từ gợi ý trong hộp (bao gồm cả từ thừa nếu có), ví dụ ["penguin", "fish", "seal", "basement"].
      + "passage": (tùy chọn) đoạn văn có đánh số chỗ trống (1) ___, (2) ___ nếu là bài điền từ vào đoạn văn.
-     + "items": mảng { "num": 1, "emoji": "🐟", "prompt": "Mô tả tranh hoặc câu hỏi", "answer": "fish", "explanation": "giải thích ngắn" }. (Trường "emoji" chọn 1 biểu tượng minh họa trực quan khớp với tranh/từ vựng nếu là bài nhìn tranh!).
+     + "items": mảng { "num": 1, "emoji": "🐟", "prompt": "", "answer": "fish", "explanation": "giải thích ngắn" }. (Với bài nhìn tranh chọn từ, để "prompt" rỗng "" và chọn 1 emoji khớp tranh: cá="🐟", hải cẩu="🦭", lốc xoáy="🌪️", mây mưa="⛈️", gầm bàn/trú ẩn="🪑", tảng băng="🧊", chim cánh cụt="🐧").
    - "true_false": Đúng hoặc Sai (T / F).
      + "items": mảng { "num": 1, "prompt": "Câu nhận định tiếng Anh", "answer": "T" hoặc "F", "explanation": "giải thích ngắn từ đáp án" }.
    - "matching": Nối từ/câu với nghĩa tiếng Anh.
@@ -3784,6 +3785,7 @@ CẤU TRÚC JSON ĐẦU RA:
       $('btnEbookViewPdf').style.display = 'inline-flex';
       $('btnEbookViewPdf').href = embedUrl.replace('/preview', '/view');
       $('btnEbookTogglePdfPreview').style.display = 'inline-flex';
+      if ($('btnEbookShowExactPdf')) $('btnEbookShowExactPdf').style.display = 'inline-flex';
       $('ebookPdfIframe').src = embedUrl;
     } else {
       $('btnEbookViewPdf').style.display = 'none';
@@ -4027,13 +4029,12 @@ CẤU TRÚC JSON ĐẦU RA:
           const cardClass = qRes ? (qRes.correct ? 'correct' : 'wrong') : '';
           return `
             <div class="ebook-pic-card ${cardClass}" data-drop-target="${ansKey}">
-              <div class="row-between" style="width:100%;">
+              <div class="row-between" style="width:100%; min-height:20px;">
                 <span class="ebook-pic-num">${item.num || (iIdx + 1)}</span>
                 ${speakBtnHtml(item.answer || item.prompt || '')}
               </div>
               <div class="ebook-pic-visual">${escapeHTML(item.emoji || '🖼️')}</div>
-              ${item.prompt ? `<div style="font-size:11.5px; color:#64748b; margin-bottom:4px; line-height:1.25;">${escapeHTML(item.prompt)}</div>` : ''}
-              <input type="text" class="ebook-fill-line" data-ebook-ans="${ansKey}" value="${escapeHTML(val)}" placeholder="Kéo hoặc gõ...">
+              <input type="text" class="ebook-fill-line" data-ebook-ans="${ansKey}" value="${escapeHTML(val)}" placeholder="">
               ${qRes && !qRes.correct ? `<div style="font-size:11px; font-weight:800; color:#be123c; margin-top:4px;">ĐA: ${escapeHTML(item.answer)}</div>` : (qRes && qRes.correct ? `<div style="font-size:11px; font-weight:800; color:#047857; margin-top:4px;">✓ Đúng</div>` : '')}
             </div>
           `;
@@ -4477,6 +4478,14 @@ ${escapeHTML(wRes)}</div>` : ''}
     if (currentEbookSchema && currentEbookPageIdx < (currentEbookSchema.parts || []).length - 1) {
       currentEbookPageIdx++;
       renderEbookWorkspace();
+    }
+  });
+
+  $('btnEbookShowExactPdf')?.addEventListener('click', () => {
+    const d = $('ebookPdfDrawer');
+    if (d) {
+      d.style.display = 'block';
+      d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   });
 
