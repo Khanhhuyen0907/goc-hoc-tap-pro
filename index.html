@@ -3921,11 +3921,11 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     let mindmaps = (media && Array.isArray(media.mindmaps)) ? [...media.mindmaps] : [];
     let videos = (media && Array.isArray(media.videos)) ? [...media.videos] : [];
 
-    const checkStr = `${targetItem?.title || ''} ${targetItem?.key || ''} ${currentEbookSchema?.title || ''}`;
+    const checkStr = `${targetItem?.title || ''}`;
     const weekMatch = checkStr.match(/(?:week|tuần)\s*0?(\d+)/i);
     const weekNum = weekMatch ? Number(weekMatch[1]) : 1;
     const weekPad = String(weekNum).padStart(2, '0');
-    const isWeek01 = weekNum === 1 || /binocs/i.test(checkStr);
+    const isWeek01 = /^01\s*[\-–—]\s*dr\s*binocs/i.test(checkStr.trim());
 
     const defaultWeek01FolderUrl = 'https://drive.google.com/drive/folders/1ZLlLGck3hO1NVk1HlHcGDHWIbbIsLfSG';
     const itemDetailUrl = String(targetItem?.detail || '').trim();
@@ -4312,7 +4312,7 @@ CẤU TRÚC JSON ĐẦU RA:
     `;
 
     function buildFallbackBinocsSchema(targetItem) {
-      const isWeek01 = /week\s*0?1|tuần\s*0?1|binocs/i.test(String(targetItem.title || '') + ' ' + String(targetItem.key || ''));
+      const isWeek01 = /^01\s*[\-–—]\s*dr\s*binocs|^week\s*0?1$/i.test(String(targetItem.title || '').trim());
       if (isWeek01) {
         return {
           brandTitle: 'Binocs Cùng Linh',
@@ -4560,17 +4560,25 @@ CẤU TRÚC JSON ĐẦU RA:
     const totalMax = computeTotalMaxPoints(currentEbookSchema);
 
     const activeItem = getEbookTasksList().find(x => x.key === currentSelectedEbookId);
-    const rawTitle = String(currentEbookSchema.title || (activeItem && activeItem.title) || '').trim();
-    const isBinocs = /binocs|week\s*0?\d|tuần\s*0?\d/i.test(`${rawTitle} ${currentEbookSchema.brandTitle || ''}`);
+    const itemTitle = String((activeItem && activeItem.title) || '').trim();
+    const schemaTitle = String((currentEbookSchema && currentEbookSchema.title) || '').trim();
+    const chosenTitle = itemTitle || schemaTitle || 'Bài Tập Điện Tử';
 
-    const dynamicHeading = currentEbookSchema.brandTitle
-      || (isBinocs ? 'Binocs Cùng Linh' : (rawTitle || 'Sách Bài Tập Điện Tử'));
-    const dynamicSub = currentEbookSchema.subtitle
-      || (isBinocs ? 'TeamXomLa-English · Watch · Read · Speak · Write' : `${(activeItem && activeItem.subject) || 'Tiếng Anh'} · ${rawTitle || 'Bài tập tương tác'}`);
+    // Nếu tên bài bắt đầu bằng "Tuần X - ..." hoặc "Tên bài - Link...", lấy tên bài làm tiêu đề chính
+    const dashParts = chosenTitle.split(/\s+[\-–—:]\s+/);
+    const primaryHeading = (currentEbookSchema && currentEbookSchema.brandTitle && !currentEbookSchema.isFallback)
+      ? currentEbookSchema.brandTitle
+      : chosenTitle;
 
-    const weekMatch = rawTitle.match(/(?:week|tuần|unit|bài|lesson|part)\s*0?\d+/i);
-    const dynamicBadge = currentEbookSchema.badge
-      || (weekMatch ? weekMatch[0].toUpperCase() : (rawTitle ? rawTitle.slice(0, 18).toUpperCase() : 'BÀI TẬP'));
+    const dynamicSub = (currentEbookSchema && currentEbookSchema.subtitle && !currentEbookSchema.isFallback)
+      ? currentEbookSchema.subtitle
+      : `${(activeItem && activeItem.subject) || 'Tiếng Anh'} · ${chosenTitle}`;
+
+    const weekMatch = chosenTitle.match(/(?:week|tuần|unit|bài|lesson|part)\s*0?\d+/i);
+    const tailPart = dashParts.length > 1 ? dashParts[dashParts.length - 1].trim() : '';
+    const dynamicBadge = (currentEbookSchema && currentEbookSchema.badge && !currentEbookSchema.isFallback)
+      ? currentEbookSchema.badge
+      : (weekMatch ? weekMatch[0].toUpperCase() : ((tailPart || chosenTitle).slice(0, 20).toUpperCase()));
 
     $('ebookBookHeading').textContent = dynamicHeading;
     $('ebookSubTitleText').textContent = dynamicSub;
@@ -5782,12 +5790,19 @@ Trả về JSON duy nhất: { "score": <số từ 0 đến ${maxP}>, "feedback":
     const scoreStr = currentEbookGradeResult
       ? `${currentEbookGradeResult.scoreEarned} / ${totalMax}`
       : (gradedParts.length > 0 ? `${Math.round(partialSum * 10) / 10} / ${totalMax}` : `___ / ${totalMax}`);
-    const rawTitle = String(currentEbookSchema.title || item.title || '').trim();
-    const isBinocsPrint = /binocs|week\s*0?\d|tuần\s*0?\d/i.test(`${rawTitle} ${currentEbookSchema.brandTitle || ''}`);
-    const printHeading = currentEbookSchema.brandTitle || (isBinocsPrint ? 'Binocs Cùng Linh' : (rawTitle || 'Sách Bài Tập Điện Tử'));
-    const printSub = currentEbookSchema.subtitle || (isBinocsPrint ? 'TeamXomLa-English · Watch · Read · Speak · Write' : `${item.subject || 'Tiếng Anh'} · ${rawTitle}`);
-    const weekMatch = rawTitle.match(/(?:week|tuần|unit|bài|lesson|part)\s*0?\d+/i);
-    const weekBadgeText = currentEbookSchema.badge || (weekMatch ? weekMatch[0].toUpperCase() : (rawTitle ? rawTitle.slice(0, 18).toUpperCase() : 'BÀI TẬP'));
+    const chosenPrintTitle = String((item && item.title) || (currentEbookSchema && currentEbookSchema.title) || 'Bài Tập Điện Tử').trim();
+    const printHeading = (currentEbookSchema && currentEbookSchema.brandTitle && !currentEbookSchema.isFallback)
+      ? currentEbookSchema.brandTitle
+      : chosenPrintTitle;
+    const printSub = (currentEbookSchema && currentEbookSchema.subtitle && !currentEbookSchema.isFallback)
+      ? currentEbookSchema.subtitle
+      : `${(item && item.subject) || 'Tiếng Anh'} · ${chosenPrintTitle}`;
+    const weekMatch = chosenPrintTitle.match(/(?:week|tuần|unit|bài|lesson|part)\s*0?\d+/i);
+    const printParts = chosenPrintTitle.split(/\s+[\-–—:]\s+/);
+    const printTail = printParts.length > 1 ? printParts[printParts.length - 1].trim() : '';
+    const weekBadgeText = (currentEbookSchema && currentEbookSchema.badge && !currentEbookSchema.isFallback)
+      ? currentEbookSchema.badge
+      : (weekMatch ? weekMatch[0].toUpperCase() : ((printTail || chosenPrintTitle).slice(0, 20).toUpperCase()));
     const customLogo = getSavedEbookLogoDataUrl();
     const liveSvg = $('ebookDefaultLogoSvg');
     const logoHtml = customLogo
