@@ -4026,12 +4026,17 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
       `;
     }
 
-    if (videos.length > 0) {
+    const filteredVideoChips = videos.filter(v => {
+      const t = String(v && v.title || '').trim();
+      return !/^binocs\s*cùng\s*linh\s*[·\-–—]?\s*(tuần|week)\s*\d+/i.test(t);
+    });
+
+    if (filteredVideoChips.length > 0) {
       cardsHtml += `
         <div class="ebook-media-card">
           <div class="ebook-media-card-title">🎬 Video bài giảng tuần</div>
           <div>
-            ${videos.map(v => `
+            ${filteredVideoChips.map(v => `
               <a href="${escapeHTML(v.url || '#')}" target="_blank" rel="noopener noreferrer" class="ebook-video-chip">▶️ ${escapeHTML(v.title)}</a>
             `).join('')}
           </div>
@@ -4043,7 +4048,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     box.innerHTML = `
       <div class="ebook-media-hub">
         <div class="row-between" style="flex-wrap:wrap; gap:6px;">
-          <span style="font-weight:900; font-size:13.5px; color:#15803d;">🎒 Học liệu đi kèm (Audio · Mindmap · Video)</span>
+          <span style="font-weight:900; font-size:13.5px; color:#15803d;">🎒 Học liệu đi kèm từ (Audio · Mindmap · Video)</span>
           <a href="${escapeHTML(driveFolderUrl)}" target="_blank" rel="noopener noreferrer" class="small-note" style="font-weight:800; color:#0284c7; text-decoration:none;">📂 Thư mục bài học Drive ↗</a>
         </div>
         <div class="ebook-media-grid">${cardsHtml}</div>
