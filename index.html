@@ -18,6 +18,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <style>
 :root{
@@ -55,17 +57,17 @@ h1{margin:4px 0 8px;font-size:clamp(24px,3.8vw,34px);color:#9f4963;font-weight:8
 .stat .hint{font-size:11.5px;color:var(--muted);margin-top:3px}
 
 /* ĐIỀU HƯỚNG TABS CHÍNH & LAYOUT */
-.main-tabs { display: flex; gap: 12px; margin: 10px 0 20px; }
+.main-tabs { display: flex; gap: 12px; margin: 10px 0 20px; flex-wrap: wrap; }
 .main-tab-btn { background: #fff0f4; border: 2px solid #f4cad7; color: #a64e68; font-weight: 800; padding: 10px 22px; border-radius: 14px; font-size: 15px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 8px; }
 .main-tab-btn:hover { background: #ffe3eb; }
 .main-tab-btn.active { background: #e97998; color: #fff; border-color: #e97998; box-shadow: 0 4px 12px rgba(233,121,152,0.25); }
 
 .view-homework { display: grid; grid-template-columns: minmax(400px, 1fr) 340px; gap: 18px; align-items: start; }
 
-/* CSS TAB BÀI TẬP ĐIỆN TỬ (NÂNG CẤP CHUẨN BINOCS.HTML: SVG SẮC NÉT, DROPDOWN, NỐI 2 CỘT, ĐẾM TỪ KHÓA TRỰC TIẾP) */
+/* CSS TAB BÀI TẬP ĐIỆN TỬ (SÁCH ĐIỆN TỬ TIẾNG ANH LẬT TRANG & CHỤP FACEBOOK) */
 .view-ebook { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: start; }
 .ebook-list-container { display: flex; flex-direction: column; gap: 8px; max-height: 760px; overflow-y: auto; padding-right: 4px; }
-.ebook-item-card { background: #fff; border: 1.5px solid #f4cad7; border-radius: 14px; padding: 12px; cursor: pointer; transition: 0.2s; position: relative; }
+.ebook-item-card { background: #fff; border: 1px solid #f4cad7; border-radius: 13px; padding: 12px; cursor: pointer; transition: 0.2s; position: relative; }
 .ebook-item-card:hover { background: #fff0f4; border-color: #e97998; }
 .ebook-item-card.active { background: #fff2f6; border-color: #e97998; box-shadow: 0 4px 14px rgba(233,121,152,0.22); }
 
@@ -80,229 +82,380 @@ h1{margin:4px 0 8px;font-size:clamp(24px,3.8vw,34px);color:#9f4963;font-weight:8
 .ebook-video-chip { display: inline-flex; align-items: center; gap: 5px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-weight: 800; font-size: 12px; padding: 5px 10px; border-radius: 9px; text-decoration: none; cursor: pointer; margin: 2px 4px 2px 0; transition: 0.15s; }
 .ebook-video-chip:hover { background: #fee2e2; }
 
-/* Header Sách Điện Tử chuẩn Binocs Cùng Linh */
+/* Giao diện chuẩn Binocs Cùng Linh · TeamXomLa-English */
 .binocs-sheet-header {
-  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 65%, #f0fdf4 100%);
-  border: 1.5px solid #bae6fd;
-  border-bottom: 3px solid #0284c7;
-  padding: 15px 18px 13px;
-  border-radius: 18px 18px 0 0;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 1.5px solid #e0f2fe;
+  border-bottom: 0;
+  padding: 16px 20px 14px;
+  border-radius: 20px 20px 0 0;
 }
-.binocs-brand-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.binocs-brand-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 .binocs-logo-badge {
-  width: 48px; height: 48px; border-radius: 16px;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
   background: linear-gradient(135deg, #0ea5e9, #4f46e5);
   color: #ffffff;
-  display: inline-flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 14px rgba(2,132,199,0.25); flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 6px 14px rgba(14, 165, 233, 0.25);
+  flex-shrink: 0;
 }
 .binocs-week-pill {
-  background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
-  font-weight: 900; font-size: 12px; padding: 5px 14px; border-radius: 999px;
-  letter-spacing: .04em; text-transform: uppercase;
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 900;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
 }
 .binocs-meta-line {
-  display: grid; grid-template-columns: 1.2fr 0.8fr 1fr; gap: 12px;
-  margin-top: 12px; padding-top: 10px; border-top: 1px solid #e0f2fe;
-  font-size: 13.5px; font-weight: 700; color: #334155;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
 }
 .binocs-meta-field {
-  display: flex; align-items: center; gap: 6px;
-  background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 6px 11px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
 }
 .binocs-meta-field input {
-  border: 0 !important; background: transparent !important; padding: 2px 4px !important;
-  font-weight: 800; font-size: 13.5px; color: #0f172a; width: 100%; outline: none !important;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 2px !important;
+  font-weight: 700;
+  font-size: 13px;
+  color: #0f172a;
+  width: 100%;
+  outline: none !important;
 }
 .binocs-status-strip {
-  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-  background: #f8fafc; border: 1.5px solid #e2e8f0; border-top: 0;
-  border-radius: 0 0 18px 18px; padding: 10px 16px; margin-bottom: 12px;
-}
-.ebook-pill-saved { background: #e0f2fe; color: #0369a1; font-weight: 800; font-size: 12px; padding: 4px 11px; border-radius: 999px; }
-.ebook-pill-score { background: #fef3c7; color: #92400e; font-weight: 900; font-size: 13px; padding: 5px 13px; border-radius: 999px; border: 1px solid #fcd34d; }
-.ebook-pill-score.graded { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
-.ebook-prog-track { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-.ebook-prog-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #6366f1, #10b981); border-radius: 999px; transition: width 0.3s ease; }
-
-/* Page Frame & Page Animation */
-@keyframes ebookPageTurn {
-  from { opacity: 0; transform: translateY(8px) scale(0.995); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-.ebook-page-fade { animation: ebookPageTurn 0.26s ease-out; }
-.ebook-page-frame {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   background: #ffffff;
+  border: 1.5px solid #e0f2fe;
+  border-top: 1px solid #f1f5f9;
+  border-radius: 0 0 20px 20px;
+  padding: 10px 18px;
+  margin-bottom: 14px;
+}
+.binocs-part-tabs {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  margin-bottom: 10px;
+}
+.binocs-part-tab {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
   border: 1.5px solid #e2e8f0;
-  border-radius: 22px;
-  padding: 18px 20px;
-  box-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.10);
+  background: #f8fafc;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.15s;
 }
-.ebook-page-topbar {
-  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-  background: linear-gradient(90deg, #f0f9ff, #eef2ff, #fffbeb);
-  padding: 12px 16px; margin: -18px -20px 16px;
-  border-radius: 20px 20px 0 0; border-bottom: 1.5px solid #e2e8f0;
+.binocs-part-tab:hover { background: #f1f5f9; }
+.binocs-part-tab.active {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
 }
-.ebook-page-badge { background: #0284c7; color: #fff; font-weight: 900; font-size: 12px; padding: 4px 13px; border-radius: 999px; letter-spacing: .04em; text-transform: uppercase; }
-.ebook-page-dots { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-.ebook-page-dot {
-  border: 1.5px solid #cbd5e1; background: #f8fafc; color: #475569;
-  font-weight: 800; font-size: 12px; padding: 6px 12px; border-radius: 12px;
-  cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s;
+.binocs-part-tab.done:not(.active) {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
 }
-.ebook-page-dot:hover { background: #f1f5f9; }
-.ebook-page-dot.active { background: #0284c7; color: #fff; border-color: #0284c7; box-shadow: 0 3px 10px rgba(2,132,199,0.25); }
-.ebook-page-dot.graded { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
-.ebook-page-dot.active.graded { background: #0284c7; color: #fff; border-color: #0284c7; }
-.ebook-page-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px; padding-top: 14px; border-top: 1.5px solid #f1f5f9; }
+.binocs-wb-box {
+  background: rgba(240, 249, 255, 0.85);
+  border: 1.5px solid #bae6fd;
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+.binocs-wb-title {
+  font-size: 11.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #0369a1;
+  margin-bottom: 10px;
+}
+.binocs-wb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.binocs-chip {
+  padding: 7px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  border: 2px solid #bae6fd;
+  background: #ffffff;
+  color: #334155;
+  cursor: grab;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.15s;
+}
+.binocs-chip:hover { border-color: #38bdf8; background: #f0f9ff; }
+.binocs-chip.selected { background: #0284c7; color: #ffffff; border-color: #0369a1; transform: scale(1.04); box-shadow: 0 4px 12px rgba(2,132,199,0.25); }
+.binocs-chip.used { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.binocs-chip.example { background: #f1f5f9; color: #94a3b8; border-color: #e2e8f0; text-decoration: line-through; cursor: not-allowed; }
 
-/* Part Card & Word Bank Chips */
-.ebook-pdf-card { background: #ffffff; border-radius: 14px; }
-.ebook-part-pill { display: inline-flex; align-items: center; color: #ffffff; font-weight: 900; font-size: 12.5px; padding: 4px 12px; border-radius: 9px; letter-spacing: .02em; }
-.ebook-part-pill.c1 { background: #0284c7; }
-.ebook-part-pill.c2 { background: #0d9488; }
-.ebook-part-pill.c3 { background: #4f46e5; }
-.ebook-part-pill.c4 { background: #059669; }
-.ebook-part-pill.c5 { background: #be185d; }
-.ebook-part-pill.c6 { background: #d97706; }
+.binocs-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 14px;
+}
+.binocs-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: 0.15s;
+}
+.binocs-card.example { border-color: #fde68a; background: rgba(255, 251, 235, 0.55); }
+.binocs-card.correct { border-color: #34d399; background: rgba(236, 253, 245, 0.55); }
+.binocs-card.wrong { border-color: #fb7185; background: rgba(255, 241, 242, 0.55); }
+.binocs-card.drag-over { border-color: #0284c7 !important; background: #e0f2fe !important; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.25); }
+.binocs-card-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.binocs-num-pill {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 8px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.binocs-num-pill.example { background: #fde68a; color: #92400e; }
+.binocs-svg-wrap {
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0 8px;
+  cursor: pointer;
+}
+.binocs-svg-wrap svg { width: 84px; height: 84px; }
+.binocs-card-input {
+  width: 100%;
+  text-align: center;
+  padding: 6px 8px !important;
+  border-radius: 11px !important;
+  border: 2px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+}
+.binocs-card-input:focus { border-color: #0284c7 !important; background: #ffffff !important; }
+.binocs-card-input.example { background: rgba(254, 243, 199, 0.85) !important; border-color: #fcd34d !important; color: #78350f !important; }
+.binocs-card-select {
+  width: 100%;
+  margin-top: 6px;
+  text-align: center;
+  padding: 4px 6px !important;
+  border-radius: 9px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #ffffff !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  color: #475569 !important;
+}
+.binocs-tf-cell-box {
+  width: 44px;
+  height: 32px;
+  border-radius: 7px;
+  border: 2px solid #94a3b8;
+  background: #ffffff;
+  color: #1e293b;
+  font-weight: 900;
+  font-size: 13.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.12s;
+}
+.binocs-tf-cell-box.example-fixed {
+  border-color: #16a34a;
+  color: #15803d;
+  background: #f0fdf4;
+  cursor: default;
+}
+.binocs-tf-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 6px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.binocs-tf-row:last-child { border-bottom: 0; }
+.binocs-inline-blank {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0 4px;
+  vertical-align: baseline;
+}
+.binocs-inline-input {
+  width: 125px !important;
+  padding: 2px 8px !important;
+  text-align: center;
+  border-radius: 9px !important;
+  border: 2px solid #818cf8 !important;
+  background: #ffffff !important;
+  font-weight: 800 !important;
+  font-size: 13.5px !important;
+  color: #3730a3 !important;
+}
+.binocs-inline-input.drag-over {
+  border-color: #0284c7 !important;
+  background: #e0f2fe !important;
+  box-shadow: 0 0 0 3px rgba(2,132,199,0.22);
+}
+.binocs-inline-input.correct {
+  border-color: #10b981 !important;
+  background: #ecfdf5 !important;
+  color: #047857 !important;
+}
+.binocs-inline-input.wrong {
+  border-color: #f43f5e !important;
+  background: #fff1f2 !important;
+  color: #be123c !important;
+}
+.binocs-match-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 14px;
+  align-items: start;
+}
+.binocs-match-item {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid #e2e8f0;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.binocs-match-item:hover { border-color: #38bdf8; }
+.binocs-match-item.selected { border-color: #0284c7; background: #e0f2fe; box-shadow: 0 0 0 2px rgba(2,132,199,0.2); }
+.binocs-match-item.correct { border-color: #34d399; background: #ecfdf5; }
+.binocs-match-item.wrong { border-color: #fb7185; background: #fff1f2; }
+.binocs-match-right {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: 0.15s;
+}
+.binocs-match-right.targetable {
+  border-color: #38bdf8;
+  background: #f0f9ff;
+  cursor: pointer;
+}
+.binocs-match-right.targetable:hover { background: #e0f2fe; }
+@media(max-width:768px){
+  .binocs-meta-line { grid-template-columns: 1fr; gap: 8px; }
+  .binocs-match-grid { grid-template-columns: 1fr; }
+}
 
-.ebook-word-box-pdf {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-  background: #f0f9ff; border: 1.5px solid #bae6fd;
-  border-radius: 16px; padding: 12px 14px; margin: 10px 0 16px;
-}
-.ebook-word-box-pdf.indigo-theme { background: #eef2ff; border-color: #c7d2fe; }
-.ebook-word-box-pdf.amber-theme { background: #fffbeb; border-color: #fde68a; }
+.ebook-pill-saved { background: #e3f2ff; color: #1558b0; font-weight: 800; font-size: 12px; padding: 4px 11px; border-radius: 999px; }
+.ebook-pill-score { background: #fff3c9; color: #8a6a16; font-weight: 900; font-size: 13px; padding: 5px 13px; border-radius: 999px; border: 1px solid #f3d98b; }
+.ebook-prog-track { height: 8px; background: #e9eef5; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+.ebook-prog-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #8b5cf6, #10b981); border-radius: 999px; transition: width 0.3s ease; }
 
-.ebook-drag-word {
-  background: #ffffff; border: 2px solid #bae6fd; color: #334155;
-  font-weight: 800; font-size: 13.5px; padding: 6px 13px; border-radius: 12px;
-  cursor: pointer; user-select: none; display: inline-flex; align-items: center; gap: 6px;
-  box-shadow: 0 2px 4px rgba(15,23,42,0.04); transition: all 0.16s ease;
+.ebook-tf-box-btn {
+  width: 44px;
+  height: 34px;
+  border-radius: 8px;
+  border: 2px solid #94a3b8;
+  background: #ffffff;
+  color: #1e293b;
+  font-weight: 900;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.12s;
 }
-.ebook-drag-word:hover { border-color: #0284c7; background: #f0f9ff; transform: translateY(-1px); }
-.ebook-drag-word.selected-chip {
-  background: #0284c7 !important; color: #ffffff !important; border-color: #0369a1 !important;
-  box-shadow: 0 4px 12px rgba(2,132,199,0.3); transform: scale(1.05);
-}
-.ebook-drag-word.used { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
-.ebook-drag-word.example-locked {
-  background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8;
-  text-decoration: line-through; cursor: not-allowed; opacity: 0.75;
-}
+.ebook-tf-box-btn.active-t { background: #10b981; border-color: #059669; color: #ffffff; }
+.ebook-tf-box-btn.active-f { background: #e11d48; border-color: #be123c; color: #ffffff; }
 
-/* Part 1 Picture Cards with Crisp SVG & Quick Dropdown */
-.ebook-pic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 8px; }
-.ebook-pic-card {
-  background: #ffffff; border: 2px solid #e2e8f0; border-radius: 18px;
-  padding: 12px 10px; display: flex; flex-direction: column; align-items: center; text-align: center;
-  box-shadow: 0 2px 8px rgba(15,23,42,0.04); transition: all 0.15s ease;
-}
-.ebook-pic-card.example-card { border-color: #fcd34d; background: rgba(254, 243, 199, 0.35); }
-.ebook-pic-card.drag-over { border-color: #0284c7 !important; background: #e0f2fe !important; box-shadow: 0 0 0 3px rgba(2,132,199,0.25); }
-.ebook-pic-card.correct { border-color: #34d399; background: rgba(236, 253, 245, 0.55); }
-.ebook-pic-card.wrong { border-color: #fb7185; background: rgba(255, 241, 242, 0.55); }
-.ebook-pic-num { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 8px; background: #e0f2fe; color: #0369a1; }
-.ebook-pic-num.ex { background: #fde68a; color: #78350f; }
-.ebook-pic-visual { width: 92px; height: 92px; display: flex; align-items: center; justify-content: center; margin: 6px 0; cursor: pointer; }
-.ebook-pic-visual svg { width: 88px; height: 88px; display: block; }
-.ebook-fill-line {
-  width: 100%; border: 2px solid #cbd5e1 !important; border-radius: 11px !important;
-  background: #f8fafc !important; text-align: center; font-weight: 800; font-size: 13.5px;
-  color: #0f172a; padding: 6px 8px !important; transition: 0.15s;
-}
-.ebook-fill-line:focus { border-color: #0284c7 !important; background: #ffffff !important; }
-.ebook-fill-line.chip-ready { border-color: #38bdf8 !important; background: #f0f9ff !important; cursor: pointer; }
-.ebook-quick-select {
-  width: 100%; margin-top: 6px; padding: 4px 6px !important; border-radius: 9px !important;
-  border: 1px solid #cbd5e1 !important; background: #ffffff !important;
-  font-size: 12px !important; font-weight: 700 !important; color: #475569 !important; text-align: center;
-}
+.ebook-page-frame { background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%); border: 2px solid #f2d7df; border-radius: 20px; padding: 18px 20px; box-shadow: 0 8px 24px rgba(195,105,133,.08); }
+.ebook-page-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1.5px dashed #f2d7df; }
+.ebook-page-badge { background: #0284c7; color: #fff; font-weight: 900; font-size: 12px; padding: 5px 14px; border-radius: 999px; letter-spacing: .04em; }
+.ebook-page-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1.5px dashed #f2d7df; }
 
-/* Cloze Passage (Part 3) Inline Blanks */
-.ebook-cloze-box {
-  background: rgba(254, 243, 199, 0.35); border: 2px solid #fde68a; border-radius: 18px;
-  padding: 18px 20px; line-height: 2.35; font-size: 15.5px; font-weight: 600; color: #1e293b;
-}
-.ebook-cloze-blank {
-  display: inline-block; width: 122px; padding: 2px 8px !important; margin: 0 3px;
-  border: 2px solid #a5b4fc !important; border-radius: 9px !important;
-  background: #ffffff !important; color: #3730a3; font-weight: 800; font-size: 14.5px;
-  text-align: center; vertical-align: baseline;
-}
-.ebook-cloze-blank.chip-ready { border-color: #6366f1 !important; background: #eef2ff !important; cursor: pointer; box-shadow: 0 0 0 2px rgba(99,102,241,0.2); }
-.ebook-cloze-blank.ok { border-color: #10b981 !important; background: #ecfdf5 !important; color: #047857; }
-.ebook-cloze-blank.err { border-color: #f43f5e !important; background: #fff1f2 !important; color: #be123c; }
-
-/* Two-Column Visual Matching (Part 4) */
-.ebook-match-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 16px; align-items: start; }
-.ebook-match-col { display: flex; flex-direction: column; gap: 9px; }
-.ebook-match-left-card {
-  padding: 11px 13px; border-radius: 14px; border: 2px solid #e2e8f0; background: #ffffff;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  cursor: pointer; transition: 0.15s;
-}
-.ebook-match-left-card:hover { border-color: #7dd3fc; }
-.ebook-match-left-card.example { border-color: #fde68a; background: rgba(254, 243, 199, 0.45); cursor: default; }
-.ebook-match-left-card.selected { border-color: #0284c7; background: #f0f9ff; box-shadow: 0 0 0 3px rgba(2,132,199,0.2); }
-.ebook-match-left-card.correct { border-color: #34d399; background: rgba(236, 253, 245, 0.55); }
-.ebook-match-left-card.wrong { border-color: #fb7185; background: rgba(255, 241, 242, 0.55); }
-.ebook-match-right-card {
-  padding: 11px 13px; border-radius: 14px; border: 2px solid #e2e8f0; background: #f8fafc;
-  display: flex; align-items: flex-start; gap: 10px; transition: 0.15s;
-}
-.ebook-match-right-card.example { border-color: #fde68a; background: rgba(254, 243, 199, 0.45); }
-.ebook-match-right-card.targetable { border-color: #7dd3fc; background: #f0f9ff; cursor: pointer; }
-.ebook-match-right-card.targetable:hover { background: #e0f2fe; border-color: #0284c7; }
-.ebook-match-right-card.assigned { border-color: #a5b4fc; background: #eef2ff; }
-.ebook-match-letter-badge {
-  width: 28px; height: 28px; border-radius: 9px; background: #e0e7ff; color: #3730a3;
-  font-weight: 900; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.ebook-match-select {
-  width: auto !important; min-width: 58px; padding: 5px 8px !important;
-  border-radius: 10px !important; border: 2px solid #cbd5e1 !important;
-  background: #f8fafc !important; font-weight: 900; font-size: 13.5px; color: #0369a1;
-}
-
-/* Reading Split Pane (Part 5) */
-.ebook-reading-split { display: grid; grid-template-columns: 5fr 7fr; gap: 18px; align-items: start; }
-.ebook-reading-box {
-  background: linear-gradient(135deg, #f0f9ff, #ecfeff); border: 2px solid #bae6fd;
-  border-radius: 20px; padding: 18px 20px; position: sticky; top: 16px;
-}
-
-/* True/False & Multiple Choice & Writing Keywords */
+/* Question Components & English TTS */
 .ebook-speak-btn { border: 1px solid #bae6fd; background: #f0f9ff; color: #0369a1; border-radius: 999px; padding: 2px 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; transition: 0.15s; vertical-align: middle; }
 .ebook-speak-btn:hover { background: #0284c7; color: #fff; }
 .ebook-passage { background: #f8fcfb; border-left: 4px solid #4c9475; padding: 13px 16px; border-radius: 10px; line-height: 1.8; font-size: 14.5px; color: #3c4a45; margin-bottom: 14px; white-space: pre-line; }
-.ebook-q-row { background: #fff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 13px 15px; margin-bottom: 10px; transition: 0.2s; }
-.ebook-q-row.correct { border-color: #34d399; background: rgba(236, 253, 245, 0.45); }
-.ebook-q-row.wrong { border-color: #fb7185; background: rgba(255, 241, 242, 0.45); }
+.ebook-q-row { background: #fff; border: 1.5px solid #f2d7df; border-radius: 13px; padding: 12px 14px; margin-bottom: 10px; transition: 0.2s; }
+.ebook-q-row.correct { border-color: #4c9475; background: #f1fbf7; }
+.ebook-q-row.wrong { border-color: #e95f83; background: #fff2f5; }
+.ebook-q-row.drag-over { border-color: #0284c7 !important; background: #e0f2fe !important; }
 .ebook-tf-group { display: inline-flex; gap: 8px; }
-.ebook-tf-box-btn { width: 54px; height: 36px; border-radius: 11px; border: 2px solid #cbd5e1; background: #f8fafc; color: #475569; font-weight: 900; font-size: 14px; cursor: pointer; transition: 0.12s; }
-.ebook-tf-box-btn.active-t { background: #10b981; border-color: #059669; color: #ffffff; box-shadow: 0 2px 6px rgba(16,185,129,0.25); }
-.ebook-tf-box-btn.active-f { background: #f43f5e; border-color: #e11d48; color: #ffffff; box-shadow: 0 2px 6px rgba(244,63,94,0.25); }
-.ebook-mc-options { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
-.ebook-mc-opt { border: 2px solid #e2e8f0; background: #ffffff; border-radius: 12px; padding: 9px 13px; cursor: pointer; font-weight: 700; font-size: 13.5px; text-align: left; display: flex; align-items: center; gap: 10px; transition: 0.15s; color: #334155; }
-.ebook-mc-opt:hover { border-color: #7dd3fc; background: #f0f9ff; }
-.ebook-mc-opt.selected { border-color: #0284c7; background: #e0f2fe; color: #0c4a6e; box-shadow: 0 0 0 2px rgba(2,132,199,0.2); }
-.ebook-mc-opt.mc-correct { border-color: #10b981; background: #d1fae5; color: #064e3b; font-weight: 900; }
-.ebook-mc-opt.mc-wrong { border-color: #f43f5e; background: #ffe4e6; color: #881337; }
-.ebook-mc-circle { width: 24px; height: 24px; border-radius: 50%; background: #f1f5f9; color: #475569; font-weight: 900; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.ebook-mc-opt.selected .ebook-mc-circle { background: #0284c7; color: #fff; }
-
-.ebook-kw-chip {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 12px;
-  font-size: 13px; font-weight: 800; background: #ffffff; border: 2px solid #e2e8f0; color: #475569;
-  cursor: pointer; transition: all 0.15s ease; user-select: none;
-}
-.ebook-kw-chip:hover { border-color: #38bdf8; }
-.ebook-kw-chip.hit { background: #10b981; border-color: #059669; color: #ffffff; box-shadow: 0 2px 6px rgba(16,185,129,0.25); }
-.ebook-fb-feedback { margin-top: 9px; font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 10px; }
-.ebook-fb-feedback.ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
-.ebook-fb-feedback.err { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+.ebook-mc-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }
+.ebook-mc-opt { border: 1.5px solid #f2d7df; background: #fffafb; border-radius: 10px; padding: 8px 12px; cursor: pointer; font-weight: 700; font-size: 13.5px; text-align: left; display: flex; align-items: center; gap: 8px; transition: 0.15s; }
+.ebook-mc-opt:hover { border-color: #e97998; background: #fff0f4; }
+.ebook-mc-opt.selected { border-color: #0284c7; background: #e0f2fe; color: #0369a1; }
+.ebook-kw-chip { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: #fff0f4; border: 1px solid #f4cad7; color: #a64e68; margin: 2px 4px 2px 0; }
+.ebook-kw-chip.hit { background: #dff5ef; border-color: #4c9475; color: #2e6950; }
+.ebook-fb-feedback { margin-top: 8px; font-size: 12.5px; font-weight: 700; padding: 7px 11px; border-radius: 8px; }
+.ebook-fb-feedback.ok { background: #e1f5ec; color: #2e6950; }
+.ebook-fb-feedback.err { background: #ffe4e8; color: #b64b63; }
 
 /* Share & Export Box (Facebook, Full PNG, PDF A4, Print, Word .doc) */
 .ebook-export-box { background: linear-gradient(135deg, #f8fbff, #fff8fb); border: 1.5px solid #dbe7ff; border-radius: 18px; padding: 16px 18px; margin-top: 18px; }
@@ -321,9 +474,6 @@ h1{margin:4px 0 8px;font-size:clamp(24px,3.8vw,34px);color:#9f4963;font-weight:8
 
 @media(max-width:950px){
   .view-ebook { grid-template-columns: 1fr; }
-  .binocs-meta-line { grid-template-columns: 1fr; gap: 8px; }
-  .ebook-match-grid, .ebook-reading-split { grid-template-columns: 1fr; }
-  .ebook-reading-box { position: static; }
   .ebook-export-grid { grid-template-columns: 1fr; }
 }
 @media print {
@@ -495,9 +645,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
 #wheelCanvas { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 8px 24px rgba(233,121,152,0.3); border: 4px solid #fff; }
 .wheel-pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 24px solid #e95f83; z-index: 10; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
 
-/* ==================================================== */
-/*  BÚP BÊ THỜI TRANG THỎ CÔNG CHÚA */
-/* ==================================================== */
+/* BÚP BÊ THỜI TRANG THỎ CÔNG CHÚA */
 .pet-widget {
   background: linear-gradient(135deg, #fff0f5, #fffafd);
   border: 2px solid #f6a9bd; border-radius: 22px; padding: 15px;
@@ -781,7 +929,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     </aside>
   </div>
 
-  <!-- VIEW 2: GÓC TẬP LÀM VĂN (3 CỘT NÂNG CẤP) -->
+  <!-- VIEW 2: GÓC TẬP LÀM VĂN (3 CỘT NÂNG CP) -->
   <div class="view-essay" id="viewEssay" style="display: none;">
     <!-- CỘT 1: DANH SÁCH BÀI TẬP VĂN -->
     <section class="panel" style="display: flex; flex-direction: column; height: 100%;">
@@ -792,12 +940,9 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
         </div>
       </div>
       <div class="panel-body" style="padding: 12px; flex: 1;">
-        
-        <!-- Ô TÌM KIẾM -->
         <div style="margin-bottom: 12px;">
           <input type="text" id="searchEssayInput" placeholder=" Gõ số bài hoặc tên bài (VD: 30)..." style="width: 100%; border: 1px solid #f4cad7; border-radius: 10px; padding: 9px 12px; font-size: 13px; font-weight: 700; color: #a64e68; background: #fffdfd; outline: none;">
         </div>
-
         <div id="essayListContainer" class="essay-list-container">
           <div class="empty">Đang tải danh sách bài tập...</div>
         </div>
@@ -823,7 +968,6 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     <section class="panel" style="display: flex; flex-direction: column; height: 100%;">
       <div class="panel-head" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
         <h2 style="margin: 0;"> Góc Tập Làm Văn</h2>
-        <!-- TABS MỚI THAY THẾ TAB 1 & TAB 2 -->
         <div class="flex" style="gap: 5px;">
           <button class="btn btn-soft btn-small" id="btnTabDraft" style="background:#e97998; color:#fff; border-color:#e97998; font-weight:800;">Soạn thảo</button>
           <button class="btn btn-soft btn-small" id="btnTabComplete" style="font-weight:800;">Bài văn hoàn chỉnh</button>
@@ -831,8 +975,6 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
         <button class="btn btn-primary btn-small" id="btnAiCheckEssay" style="background:#4c9475; box-shadow:0 4px 10px rgba(76,148,117,0.3);"> Nhờ Thỏ AI Sửa Bài</button>
       </div>
       <div class="panel-body" style="padding: 12px; flex: 1; display: flex; flex-direction: column;">
-        
-        <!-- TAB 1: SOẠN THẢO (CHIA 3 PHẦN: MỞ BÀI, THÂN BÀI, KẾT BÀI) -->
         <div id="draftContainer" style="display: flex; flex-direction: column; gap: 12px; flex: 1;">
           <div>
             <label style="color: #9f4963; font-weight: 800; margin-bottom: 4px;"> Mở bài:</label>
@@ -848,7 +990,6 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
           </div>
         </div>
         
-        <!-- TAB 2: BÀI VĂN HOÀN CHỈNH (TỰ ĐỘNG ĐỒNG BỘ & CHO PHÉP SỬA TRỰC TIẾP) -->
         <div id="completeContainer" style="display: none; flex-direction: column; flex: 1;">
           <div class="small-note" style="margin-bottom: 6px; color: #36795f; font-weight: 700;"> Nội dung đã được tự động ghép nối mượt mà từ ô soạn thảo, con có thể đọc hoặc chỉnh sửa trực tiếp tại đây:</div>
           <textarea id="essayCompleteEditor" spellcheck="false" placeholder="Bài văn hoàn chỉnh sẽ hiển thị tự động ở đây..." style="width:100%; flex: 1; min-height: 420px; border:1px solid #f4cad7; border-radius:12px; resize:none; padding: 16px; font-size: 15px; line-height: 1.7; outline:none; background: #fffafb;color: #000"></textarea>
@@ -872,7 +1013,6 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
       </div>
     </section>
   </div>
-
 
   <!-- VIEW 3: BÀI TẬP ĐIỆN TỬ TIẾNG ANH (SÁCH ĐIỆN TỬ LẬT TRANG & CHỤP FACEBOOK) -->
   <div class="view-ebook" id="viewEbook" style="display: none;">
@@ -926,27 +1066,26 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
           <div style="margin-bottom: 14px;">
             <div class="binocs-sheet-header">
               <div class="binocs-brand-row">
-                <div class="flex" style="gap:10px;">
-                  <span class="binocs-logo-badge"><svg viewBox="0 0 64 64" width="30" height="30" fill="none"><rect x="12" y="10" width="40" height="44" rx="6" fill="#ffffff"/><path d="M20 10v44" stroke="#0284c7" stroke-width="3"/><rect x="26" y="20" width="18" height="4" rx="2" fill="#38bdf8"/><rect x="26" y="29" width="14" height="4" rx="2" fill="#818cf8"/><circle cx="44" cy="44" r="9" fill="#f59e0b"/><path d="M40 44l3 3 5-6" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="flex" style="gap:12px;">
+                  <span class="binocs-logo-badge">📘</span>
                   <div>
-                    <div id="ebookBookHeading" style="font-size:21px; font-weight:900; color:#15803d; line-height:1.15;">Binocs Cùng Linh</div>
-                    <div id="ebookSubTitleText" style="font-size:12.5px; font-weight:700; color:#64748b; margin-top:2px;">TeamXomLa-English · Watch · Read · Speak · Write</div>
+                    <div class="flex" style="gap:8px; margin-bottom:2px;">
+                      <span class="binocs-week-pill" id="binocsWeekBadge">TEAMXOMLA-ENGLISH · WEEK 01</span>
+                      <span id="ebookSubTitleText" style="font-size:12px; font-weight:800; color:#0284c7;">Watch · Read · Speak · Write</span>
+                    </div>
+                    <div id="ebookBookHeading" style="font-size:18px; font-weight:900; color:#0f172a; line-height:1.2;">Binocs Cùng Linh — Sách Bài Tập Điện Tử</div>
                   </div>
                 </div>
-                <span class="binocs-week-pill" id="binocsWeekBadge">WEEK 01</span>
               </div>
 
               <div class="binocs-meta-line">
                 <div class="binocs-meta-field">
-                  <span>Name:</span>
-                  <input type="text" id="ebookStudentName" value="Khánh Huyền" placeholder="Họ và tên bé...">
+                  <input type="text" id="ebookStudentName" value="Khánh Huyền" placeholder="Họ và tên bé (Name)...">
                 </div>
                 <div class="binocs-meta-field">
-                  <span>Class:</span>
-                  <input type="text" id="ebookStudentClass" placeholder="Lớp...">
+                  <input type="text" id="ebookStudentClass" placeholder="Lớp (Class)...">
                 </div>
                 <div class="binocs-meta-field">
-                  <span>Date:</span>
                   <input type="date" id="ebookStudentDate">
                 </div>
               </div>
@@ -954,13 +1093,13 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
 
             <div class="binocs-status-strip">
               <div class="flex" style="gap:8px;">
-                <span style="font-weight:800; font-size:12.5px; color:#334155;" id="ebookProgressLabel">Tiến độ: 0/0 phần</span>
+                <span style="font-weight:800; font-size:12.5px; color:#475569;" id="ebookProgressLabel">Tiến độ hoàn thành: 0/6 phần</span>
                 <span class="ebook-pill-saved" id="ebookAutoSaveBadge">💾 Đã lưu tự động</span>
               </div>
               <div class="flex" style="gap:8px;">
-                <span class="ebook-pill-score" id="ebookTotalScoreBadge">Điểm tổng: ___ / 0 điểm</span>
-                <button type="button" class="btn btn-green btn-small" id="btnEbookTopSubmit" style="font-weight:900;">🏆 Nộp bài & Chấm điểm</button>
-                <button type="button" class="btn btn-soft btn-small" id="btnEbookTopReset" style="color:#b64b63;">🔄 Làm lại</button>
+                <span class="ebook-pill-score" id="ebookTotalScoreBadge">Điểm tổng: ___ / 35 điểm</span>
+                <button type="button" class="btn btn-green btn-small" id="btnEbookTopSubmit" style="font-weight:900;">🏆 Nộp bài &amp; Chấm điểm</button>
+                <button type="button" class="btn btn-soft btn-small" id="btnEbookTopReset" style="color:#e11d48;">🔄 Làm lại</button>
               </div>
             </div>
             <div class="ebook-prog-track" style="margin-top:6px;"><div class="ebook-prog-fill" id="ebookProgFill" style="width:0%;"></div></div>
@@ -973,7 +1112,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
           <div id="ebookScoreBanner" style="display:none; margin-bottom: 16px; padding: 15px 18px; border-radius: 16px; border: 2px solid #4c9475; background: linear-gradient(135deg, #e5f7f2, #fff);"></div>
 
           <!-- CHỌN NHANH TRANG (PART 1..N) -->
-          <div class="ebook-page-dots" id="ebookPageDots"></div>
+          <div class="binocs-part-tabs" id="ebookPageDots"></div>
 
           <!-- KHUNG TRANG SÁCH ĐIỆN TỬ HIỆN TẠI (PAGE X / N) -->
           <div class="ebook-page-frame">
@@ -1139,7 +1278,6 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     </div>
     <div class="flex" style="gap: 6px; margin-top: 8px;">
       <label class="ai-btn-circle" title="Tải ảnh bài tập / sách">
-        
         <input type="file" id="aiFileInput" accept="image/*" style="display:none;">
       </label>
       <button type="button" class="ai-btn-circle" id="aiBtnMic" title="Bấm để nói bằng giọng nói"></button>
@@ -1368,7 +1506,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     <div class="field"><label for="rewardName">Tên phần quà *</label><input id="rewardName" type="text" required placeholder="Ví dụ: Xem phim hoạt hình"></div>
     <div class="field"><label for="rewardDesc">Mô tả quà</label><input id="rewardDesc" type="text" placeholder="Thưởng vào cuối tuần"></div>
     <div class="field"><label for="rewardCost">Số sao cần đổi *</label><input id="rewardCost" type="number" min="1" max="1000" value="10" required></div>
-    <div class="flex" style="justify-content:flex-end"><button type="button" class="btn btn-soft" data-close="rewardDialog">Hủy</button><button class="btn btn-primary" type="submit">Lưu quà</button></div>
+    <div class="flex" style="justify-content:flex-end"><button type="button" class="btn btn-soft" data-close="rewardDialog">Hủy</button><button type="submit" class="btn btn-primary">Lưu quà</button></div>
   </form>
 </dialog>
 
@@ -1384,7 +1522,6 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
   <div class="modal-head"><h2> Tổng kết tuần</h2><button class="close" data-close="reportDialog">×</button></div>
   <div class="modal-body" id="reportContent"></div>
 </dialog>
-
 
 <!-- DIALOG XEM SƠ ĐỒ TƯ DUY (MINDMAP) -->
 <dialog id="ebookMindmapDialog" style="width: min(880px, calc(100% - 20px));">
@@ -1581,7 +1718,6 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     container.innerHTML = essayListData.map((item, idx) => {
       const isSelected = item.id === currentSelectedEssayId;
       const weekLabel = item.week || `Bài ${idx + 1}`;
-      
       const dateDisplay = item.ngayCanLam ? ` - ${item.ngayCanLam}` : '';
       const displayTitle = `${escapeHTML(weekLabel)}${escapeHTML(dateDisplay)}`;
 
@@ -1691,7 +1827,6 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
   $('essayIntro').addEventListener('input', updateCompleteEssaySync);
   $('essayBody').addEventListener('input', updateCompleteEssaySync);
   $('essayConclusion').addEventListener('input', updateCompleteEssaySync);
-
   $('btnSyncEssaySheet').onclick = () => loadEssayTabFromSheet(true);
 
   const btnTabDraft = $('btnTabDraft');
@@ -1715,9 +1850,6 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     };
   }
 
-  // ========================================================
-  // ĐIỀU CHỈNH 1 & 2: HÀM LƯU BÀI & DUYỆT BÀI ĐỘC LẬP
-  // ========================================================
   async function saveEssayToSupabase(status, showToastMsg = 'Đã lưu nháp!') {
     if (!currentSelectedEssayId) return;
     const item = essayListData.find(x => x.id === currentSelectedEssayId);
@@ -1740,7 +1872,6 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     localStorage.setItem(`essay_complete_${currentSelectedEssayId}`, completeVal);
     localStorage.setItem(`essay_status_${currentSelectedEssayId}`, status);
 
-    // CHÚ Ý: Việc lưu bài chỉ cập nhật nội dung văn bản & trạng thái, TUYỆT ĐỐI KHÔNG CỘNG TIỀN TẠI ĐÂY.
     if (sb) {
       try {
         await sb.from('essay_submissions').upsert({
@@ -1750,7 +1881,6 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
           updated_at: new Date().toISOString()
         }, { onConflict: 'essay_id' });
 
-        // Đồng bộ trạng thái sang Góc Bài Tập nếu bài đã được gắn vào bảng tasks
         if (item.sheetTaskId) {
           const matchedTask = state.tasks.find(t => String(t.sheet_id) === String(item.sheetTaskId));
           if (matchedTask) {
@@ -1804,10 +1934,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
 
     const ok = await showCustomConfirm("Mẹ đồng ý duyệt bài và tặng sao + tiền cho con chứ?", "Duyệt bài ", "");
     if (ok) {
-      // 1. Cập nhật trạng thái thành 'Đã duyệt' và lưu nội dung
       await saveEssayToSupabase('Đã duyệt', false);
-
-      // 2. Việc duyệt bài chỉ được thực hiện ĐÚNG MỘT LẦN DUY NHẤT cho mỗi bài tập
       const rewardKey = `essay_rewarded_${currentSelectedEssayId}`;
       const isAlreadyRewarded = localStorage.getItem(rewardKey) === 'true';
 
@@ -1831,9 +1958,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     }
   };
 
-  // ========================================================
-  //  THỎ AI CHUYÊN GIA ĐÁNH GIÁ VĂN HỌC
-  // ========================================================
+  // THỎ AI CHUYÊN GIA ĐÁNH GIÁ VĂN HỌC
   async function callGeminiForEssay(contentsPayload, systemPrompt) {
     let saved = localStorage.getItem('GEMINI_WORKING_MODEL') || 'gemini-2.5-flash';
     let modelsToTry = [saved, ...['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-3.1-pro-preview'].filter(m => m !== saved)];
@@ -1885,9 +2010,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
       4. Gợi ý chỉnh sửa trọng tâm.
       5. Điểm mạnh & Điểm yếu cốt lõi, cùng bài tập rèn luyện tiếp theo.`;
 
-      const prompt = `Bài làm của học sinh lớp 4:
-      "${text}"`;
-      
+      const prompt = `Bài làm của học sinh lớp 4:\n"${text}"`;
       const data = await callGeminiForEssay([{ role: 'user', parts: [{ text: prompt }] }], systemPrompt);
       if (data.candidates && data.candidates[0] && data.candidates[0].content) {
         const allParts = data.candidates[0].content.parts;
@@ -1899,7 +2022,6 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
         toast(" Thỏ AI đã hoàn thành đánh giá chuyên sâu bài văn!");
       }
     } catch (e) {
-      console.error("Chi tiết lỗi:", e);
       showCustomAlert(e.message || 'Có lỗi xảy ra, mẹ kiểm tra lại API Key nhé!', 'Lỗi Kết Nối Thỏ AI ', '');
     } finally {
       $('btnAiCheckEssay').disabled = false;
@@ -1907,9 +2029,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     }
   };
 
-  // ========================================================
   // BÚP BÊ VÀ PET LOGIC
-  // ========================================================
   const PET_TIERS = [
     { maxLv: 5,  name: 'Thỏ Mầm Non' },
     { maxLv: 10, name: 'Thỏ Học Sinh Chăm' },
@@ -2698,8 +2818,8 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     localStorage.setItem('TELE_CHAT_ID', $('cfgTeleChatId').value.trim());
 
     localStorage.removeItem('CUSTOM_ESSAY_SHEET_URL');
-  if ((localStorage.getItem('GEMINI_WORKING_MODEL') || '').includes('1.5')) localStorage.removeItem('GEMINI_WORKING_MODEL');
-  updateSheetLinkUI();
+    if ((localStorage.getItem('GEMINI_WORKING_MODEL') || '').includes('1.5')) localStorage.removeItem('GEMINI_WORKING_MODEL');
+    updateSheetLinkUI();
     $('configDialog').close();
     toast("Đã lưu cài đặt thành công! ");
 
@@ -2716,7 +2836,6 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
       const metaCache = getTaskMetaCache();
       const tasksToUpsert = [];
 
-      // Ưu tiên đọc từ Apps Script Web App nếu đã cấu hình
       if (scriptUrl && scriptUrl.startsWith('http')) {
         const res = await fetch(scriptUrl);
         const items = await res.json();
@@ -2757,7 +2876,6 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
         }
       }
 
-      // Đọc trực tiếp từ Google Sheet Gochoctap qua JSONP (nếu chưa có Apps Script URL)
       if (Object.keys(metaCache).length === 0 || (!scriptUrl && tasksToUpsert.length === 0)) {
         const sheetId = (rawUrl.match(/\/d\/([a-zA-Z0-9-_]+)/) || [])[1];
         const gid = (rawUrl.match(/gid=([0-9]+)/) || [])[1] || '0';
@@ -2766,7 +2884,6 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
         const cols = (json && json.table && json.table.cols) ? json.table.cols : [];
         const rows = (json && json.table && json.table.rows) ? json.table.rows : [];
 
-        // A: taskId | B: title | C: subject | D: date | E: due | F: detail | G: Đáp án / Key | H: points | I: score | J: Năm | K: Tab
         let idxId = 0, idxTitle = 1, idxSub = 2, idxDate = 3, idxDue = 4, idxDetail = 5, idxKey = 6, idxPts = 7, idxScore = 8, idxYear = 9, idxTab = 10;
         cols.forEach((col, idx) => {
           const lbl = String(col.label || '').toLowerCase().trim();
@@ -3305,91 +3422,44 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
   $('filterSubject').onchange = e => { filterSubject = e.target.value; renderTasks(); };
   document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $(b.dataset.close).close());
 
-
   // ========================================================
-  // MODULE BÀI TẬP ĐIỆN TỬ TIẾNG ANH (CHUẨN BINOCS.HTML: SVG SẮC NÉT, DROPDOWN, NỐI 2 CỘT, ĐẾM TỪ KHÓA)
+  // MODULE BÀI TẬP ĐIỆN TỬ TIẾNG ANH (SÁCH LẬT TRANG & CHỤP FACEBOOK)
   // ========================================================
   let currentSelectedEbookId = null;
   let currentEbookSchema = null;
   let currentEbookUserAnswers = {};
   let currentEbookGradeResult = null;
   let currentEbookPageIdx = 0;
-  let currentEbookPartGrades = {}; // { [pIdx]: partGradeObj }
-  let selectedEbookChip = null;     // { pIdx, word }
-  let selectedMatchLeft = null;     // { pIdx, iIdx }
+  let currentEbookPartGrades = {};
   let lastGeneratedFbCardDataUrl = '';
   let lastGeneratedCardFilename = 'ket-qua-tieng-anh.png';
+  let draggedEbookWord = '';
+  let selectedEbookWordChip = null; // { pIdx, word }
+  let selectedEbookMatchLeft = null; // { pIdx, iIdx }
 
-  // Bộ thư viện hình vẽ SVG sắc nét thay thế hoàn toàn emoji (tránh lỗi ô vuông trên Windows/PC)
-  const EBOOK_SVG_LIBRARY = {
-    penguin: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="22" ry="28" fill="#1e293b"/><ellipse cx="52" cy="60" rx="14" ry="20" fill="#f8fafc"/><circle cx="50" cy="26" r="15" fill="#1e293b"/><circle cx="54" cy="24" r="2.2" fill="#fff"/><polygon points="62,27 73,30 62,33" fill="#f59e0b"/><ellipse cx="42" cy="85" rx="8" ry="4" fill="#f59e0b"/><ellipse cx="58" cy="85" rx="8" ry="4" fill="#f59e0b"/></svg>`,
-    fish: `<svg viewBox="0 0 100 100"><ellipse cx="46" cy="50" rx="26" ry="15" fill="#0284c7"/><polygon points="70,50 88,36 88,64" fill="#0ea5e9"/><circle cx="30" cy="46" r="3" fill="#fff"/><circle cx="30" cy="46" r="1.5" fill="#0f172a"/><path d="M44 37 Q52 50 44 63" fill="none" stroke="#38bdf8" stroke-width="2.5"/></svg>`,
-    seal: `<svg viewBox="0 0 100 100"><path d="M22 68 Q34 42 58 46 Q76 48 84 66 L72 72 Q62 58 46 62 L30 74 Z" fill="#64748b"/><circle cx="68" cy="47" r="10" fill="#64748b"/><circle cx="71" cy="45" r="2" fill="#0f172a"/><line x1="75" y1="49" x2="88" y2="47" stroke="#1e293b" stroke-width="1.8"/><line x1="75" y1="51" x2="88" y2="53" stroke="#1e293b" stroke-width="1.8"/></svg>`,
-    tornado: `<svg viewBox="0 0 100 100"><path d="M22 24 Q50 18 78 24 Q74 34 50 36 Q26 34 22 24 Z" fill="#94a3b8"/><path d="M28 40 Q50 36 72 40 Q68 49 50 51 Q32 49 28 40 Z" fill="#64748b"/><path d="M36 55 Q50 52 64 55 Q60 64 50 66 Q40 64 36 55 Z" fill="#475569"/><path d="M44 70 Q50 68 56 70 L52 84 L48 84 Z" fill="#334155"/></svg>`,
-    cloud: `<svg viewBox="0 0 100 100"><path d="M28 66 H72 A14 14 0 0 0 74 38 A20 20 0 0 0 36 34 A15 15 0 0 0 28 66 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/><line x1="38" y1="72" x2="34" y2="83" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/><line x1="52" y1="72" x2="48" y2="83" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/><line x1="66" y1="72" x2="62" y2="83" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/></svg>`,
-    table: `<svg viewBox="0 0 100 100"><rect x="16" y="38" width="68" height="8" rx="3" fill="#b45309"/><rect x="22" y="46" width="6" height="32" fill="#92400e"/><rect x="72" y="46" width="6" height="32" fill="#92400e"/><circle cx="50" cy="56" r="7" fill="#fbcfe8"/><path d="M41 76 Q50 64 59 76 Z" fill="#ec4899"/></svg>`,
-    desk: `<svg viewBox="0 0 100 100"><rect x="16" y="38" width="68" height="8" rx="3" fill="#b45309"/><rect x="22" y="46" width="6" height="32" fill="#92400e"/><rect x="72" y="46" width="6" height="32" fill="#92400e"/><rect x="54" y="46" width="18" height="16" fill="#d97706"/></svg>`,
-    iceberg: `<svg viewBox="0 0 100 100"><polygon points="50,18 28,50 72,50" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><polygon points="28,50 72,50 64,82 36,82" fill="#7dd3fc" stroke="#0284c7" stroke-width="2"/><line x1="12" y1="50" x2="88" y2="50" stroke="#0369a1" stroke-width="2.5" stroke-dasharray="4 3"/></svg>`,
-    basement: `<svg viewBox="0 0 100 100"><polygon points="50,14 16,42 84,42" fill="#f87171"/><rect x="24" y="42" width="52" height="22" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><rect x="20" y="64" width="60" height="22" fill="#475569" stroke="#1e293b" stroke-width="2"/><rect x="42" y="69" width="16" height="12" rx="2" fill="#fde047"/></svg>`,
-    sun: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="#facc15" stroke="#eab308" stroke-width="3"/><g stroke="#f59e0b" stroke-width="4" stroke-linecap="round"><line x1="50" y1="14" x2="50" y2="23"/><line x1="50" y1="77" x2="50" y2="86"/><line x1="14" y1="50" x2="23" y2="50"/><line x1="77" y1="50" x2="86" y2="50"/><line x1="25" y1="25" x2="31" y2="31"/><line x1="69" y1="69" x2="75" y2="75"/><line x1="75" y1="25" x2="69" y2="31"/><line x1="31" y1="69" x2="25" y2="75"/></g></svg>`,
-    wind: `<svg viewBox="0 0 100 100"><path d="M18 38 H66 A10 10 0 1 0 58 26" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/><path d="M14 54 H78 A10 10 0 1 1 70 66" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/><path d="M24 70 H54" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/></svg>`,
-    rain: `<svg viewBox="0 0 100 100"><path d="M26 54 H72 A13 13 0 0 0 74 28 A18 18 0 0 0 38 24 A14 14 0 0 0 26 54 Z" fill="#94a3b8"/><line x1="34" y1="62" x2="28" y2="80" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/><line x1="50" y1="62" x2="44" y2="80" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/><line x1="66" y1="62" x2="60" y2="80" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/></svg>`,
-    snow: `<svg viewBox="0 0 100 100"><g stroke="#38bdf8" stroke-width="4" stroke-linecap="round"><line x1="50" y1="16" x2="50" y2="84"/><line x1="20" y1="33" x2="80" y2="67"/><line x1="80" y1="33" x2="20" y2="67"/></g><circle cx="50" cy="50" r="7" fill="#bae6fd"/></svg>`,
-    book: `<svg viewBox="0 0 100 100"><path d="M16 26 Q34 20 50 28 Q66 20 84 26 V76 Q66 68 50 76 Q34 68 16 76 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/><line x1="50" y1="28" x2="50" y2="76" stroke="#ca8a04" stroke-width="3"/></svg>`,
-    apple: `<svg viewBox="0 0 100 100"><path d="M50 32 C34 26 22 40 26 60 C30 78 44 84 50 78 C56 84 70 78 74 60 C78 40 66 26 50 32 Z" fill="#ef4444"/><path d="M50 32 Q52 18 62 16" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="24" rx="8" ry="4" fill="#22c55e" transform="rotate(-20 60 24)"/></svg>`,
-    whale: `<svg viewBox="0 0 100 100"><path d="M18 56 Q20 34 52 36 Q74 38 78 56 Q78 70 50 70 Q22 70 18 56 Z" fill="#1e3a8a"/><path d="M26 62 Q48 68 72 60" fill="none" stroke="#f8fafc" stroke-width="5"/><polygon points="76,54 90,42 86,56 90,68" fill="#1e3a8a"/><circle cx="32" cy="50" r="2.5" fill="#fff"/></svg>`,
-    dolphin: `<svg viewBox="0 0 100 100"><path d="M20 64 Q36 30 68 38 Q80 42 86 50 L74 52 Q66 48 54 54 L46 68 L42 56 Q30 60 20 64 Z" fill="#0ea5e9"/><circle cx="68" cy="43" r="2" fill="#0f172a"/></svg>`,
-    shark: `<svg viewBox="0 0 100 100"><path d="M16 54 Q40 36 74 48 L88 38 L82 54 L88 68 L74 58 Q42 68 16 54 Z" fill="#475569"/><polygon points="46,42 54,24 60,44" fill="#334155"/><circle cx="28" cy="51" r="2" fill="#fff"/></svg>`,
-    bird: `<svg viewBox="0 0 100 100"><ellipse cx="48" cy="54" rx="20" ry="15" fill="#f59e0b"/><circle cx="62" cy="42" r="11" fill="#fbbf24"/><polygon points="72,41 82,44 72,47" fill="#ea580c"/><circle cx="65" cy="40" r="2" fill="#0f172a"/><path d="M36 52 Q46 42 54 54" fill="#d97706"/></svg>`,
-    tree: `<svg viewBox="0 0 100 100"><rect x="44" y="58" width="12" height="26" rx="2" fill="#92400e"/><circle cx="50" cy="42" r="22" fill="#22c55e"/><circle cx="36" cy="48" r="14" fill="#16a34a"/><circle cx="64" cy="48" r="14" fill="#16a34a"/></svg>`,
-    house: `<svg viewBox="0 0 100 100"><polygon points="50,18 18,46 82,46" fill="#dc2626"/><rect x="26" y="46" width="48" height="36" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><rect x="44" y="60" width="12" height="22" fill="#92400e"/><rect x="32" y="54" width="9" height="9" fill="#38bdf8"/></svg>`
-  };
-
-  function getPictureSvgHtml(item) {
-    if (item && typeof item.svg === 'string' && item.svg.trim().startsWith('<svg')) {
-      return item.svg;
-    }
-    const rawKey = String((item && (item.answer || item.svgKey || item.prompt)) || '').toLowerCase().trim();
-    const emojiStr = String((item && item.emoji) || '');
-
-    if (rawKey.includes('penguin') || emojiStr.includes('🐧')) return EBOOK_SVG_LIBRARY.penguin;
-    if (rawKey.includes('fish') || emojiStr.includes('🐟') || emojiStr.includes('🐠')) return EBOOK_SVG_LIBRARY.fish;
-    if (rawKey.includes('seal') || emojiStr.includes('🦭')) return EBOOK_SVG_LIBRARY.seal;
-    if (rawKey.includes('tornado') || rawKey.includes('twister') || emojiStr.includes('🌪')) return EBOOK_SVG_LIBRARY.tornado;
-    if (rawKey.includes('cloud') || rawKey.includes('storm') || emojiStr.includes('☁') || emojiStr.includes('⛈')) return EBOOK_SVG_LIBRARY.cloud;
-    if (rawKey.includes('table') || emojiStr.includes('🪑')) return EBOOK_SVG_LIBRARY.table;
-    if (rawKey.includes('desk')) return EBOOK_SVG_LIBRARY.desk;
-    if (rawKey.includes('iceberg') || rawKey.includes('ice') || emojiStr.includes('🧊')) return EBOOK_SVG_LIBRARY.iceberg;
-    if (rawKey.includes('basement') || rawKey.includes('cellar')) return EBOOK_SVG_LIBRARY.basement;
-    if (rawKey.includes('sun') || emojiStr.includes('☀')) return EBOOK_SVG_LIBRARY.sun;
-    if (rawKey.includes('wind') || emojiStr.includes('💨')) return EBOOK_SVG_LIBRARY.wind;
-    if (rawKey.includes('rain') || emojiStr.includes('🌧')) return EBOOK_SVG_LIBRARY.rain;
-    if (rawKey.includes('snow') || emojiStr.includes('❄')) return EBOOK_SVG_LIBRARY.snow;
-    if (rawKey.includes('book') || emojiStr.includes('📘') || emojiStr.includes('📖')) return EBOOK_SVG_LIBRARY.book;
-    if (rawKey.includes('apple') || emojiStr.includes('🍎')) return EBOOK_SVG_LIBRARY.apple;
-    if (rawKey.includes('whale') || rawKey.includes('orca') || emojiStr.includes('🐋')) return EBOOK_SVG_LIBRARY.whale;
-    if (rawKey.includes('dolphin') || emojiStr.includes('🐬')) return EBOOK_SVG_LIBRARY.dolphin;
-    if (rawKey.includes('shark') || emojiStr.includes('🦈')) return EBOOK_SVG_LIBRARY.shark;
-    if (rawKey.includes('bird') || emojiStr.includes('🐦')) return EBOOK_SVG_LIBRARY.bird;
-    if (rawKey.includes('tree') || emojiStr.includes('🌳')) return EBOOK_SVG_LIBRARY.tree;
-    if (rawKey.includes('house') || rawKey.includes('home') || emojiStr.includes('🏠')) return EBOOK_SVG_LIBRARY.house;
-
-    const label = escapeHTML((item && (item.prompt || item.answer)) || 'Picture').slice(0, 14);
-    return `<svg viewBox="0 0 100 100"><rect x="12" y="16" width="76" height="68" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/><circle cx="34" cy="38" r="8" fill="#facc15"/><polygon points="20,74 44,48 62,66 72,56 82,74" fill="#38bdf8"/><text x="50" y="32" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">${label}</text></svg>`;
-  }
-
-  // Phát âm tiếng Anh (Web Speech API)
-  function speakEnglishText(text) {
-    if (!text || !('speechSynthesis' in window)) {
-      return toast("Trình duyệt chưa hỗ trợ đọc phát âm tiếng Anh.");
-    }
-    try {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(String(text).replace(/_+/g, ' blank '));
-      utter.lang = 'en-US';
-      utter.rate = 0.9;
-      window.speechSynthesis.speak(utter);
-    } catch (e) {}
+  function analyzeEbookWritingLocally(part, text) {
+    const clean = String(text || '').trim();
+    const lower = clean.toLowerCase();
+    const kws = Array.isArray(part.keywords) && part.keywords.length > 0
+      ? part.keywords
+      : ['basement', 'table', 'knees', 'arms', 'head', 'stay inside'];
+    const usedKeywords = kws.filter(kw => {
+      const esc = String(kw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`\\b${esc}\\b`, 'i').test(lower);
+    });
+    const sentences = clean.length === 0 ? [] : clean.split(/[.!?]+/).map(s => s.trim()).filter(s => s.split(/\s+/).length >= 2);
+    const sentenceCount = sentences.length;
+    const ptsSentences = (sentenceCount >= 3 && sentenceCount <= 5) ? 1 : 0;
+    let ptsKeywords = 0;
+    if (usedKeywords.length >= 4) ptsKeywords = 2;
+    else if (usedKeywords.length >= 2) ptsKeywords = 1;
+    const imperatives = /\b(go|get|hide|stay|cover|crouch|run|move|put|keep|don't|do not|protect|find|sit|wait|bend|hold|listen)\b/i;
+    const ptsImperative = imperatives.test(clean) ? 1 : 0;
+    const startsCap = /^[A-Z]/.test(clean);
+    const endsPunct = /[.!?]$/.test(clean);
+    const ptsPunct = (clean.length > 15 && startsCap && endsPunct) ? 1 : 0;
+    const total = ptsSentences + ptsKeywords + ptsImperative + ptsPunct;
+    return { total, sentenceCount, usedKeywords, ptsSentences, ptsKeywords, ptsImperative, ptsPunct };
   }
 
   function speakBtnHtml(text, label = '') {
@@ -3418,6 +3488,10 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
       if (tabEbookBtn) tabEbookBtn.classList.add('active');
       if (viewEbook) viewEbook.style.display = 'grid';
       renderEbookListUI();
+      const ebookItems = getEbookTasksList();
+      if (ebookItems.length > 0 && (!currentSelectedEbookId || !ebookItems.some(x => x.key === currentSelectedEbookId))) {
+        selectEbookItem(ebookItems[0].key);
+      }
     } else {
       if (tabHomeworkBtn) tabHomeworkBtn.classList.add('active');
       if (viewHomework) viewHomework.style.display = 'grid';
@@ -3629,19 +3703,18 @@ Hãy đọc kỹ file PDF ĐỀ BÀI (và file PDF ĐÁP ÁN / KEY nếu đượ
 
 QUY TẮC BẮT BUỘC:
 1. Chỉ trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc trong markdown \`\`\`json, không thêm lời giải thích ngoài JSON).
-2. Giữ nguyên đầy đủ tất cả các phần (Part 1, Part 2, Part 3...) và tất cả các câu hỏi. Nếu phiếu có câu ví dụ mẫu (0), hãy đưa vào trường "example": { "num": 0, "svgKey": "penguin", "prompt": "...", "answer": "..." } (nếu là matching thì "answer": "a") và đưa các câu hỏi tính điểm (1, 2, 3...) vào mảng "items".
+2. Giữ nguyên đầy đủ tất cả các phần (Part 1, Part 2, Part 3...) và tất cả các câu hỏi. Nếu phiếu có câu ví dụ mẫu (0), hãy đưa vào trường "example": { "num": 0, "emoji": "...", "prompt": "...", "answer": "..." } (nếu là matching thì "answer": "a. ...") và đưa các câu hỏi tính điểm (1, 2, 3...) vào mảng "items".
 3. Sử dụng đúng 6 loại bài tập ("type") sau:
-   - "word_bank": Nhìn tranh / đọc đoạn văn điền từ từ hộp từ gợi ý.
-     + "wordBank": mảng các từ gợi ý trong hộp (bao gồm cả từ mẫu và từ thừa nếu có), ví dụ ["penguin", "fish", "seal", "tornado", "table", "cloud", "iceberg", "basement"].
-     + "passage": (tùy chọn) đoạn văn hoàn chỉnh chứa các chỗ trống được đánh dấu chính xác dạng (1) ___, (2) ___, (3) ___ nếu là bài điền từ vào đoạn văn (như Part 3). Nếu đoạn văn có từ mẫu (0), viết rõ từ mẫu kèm (0), ví dụ: "supercells (0)".
-     + "items": mảng { "num": 1, "svgKey": "fish", "prompt": "", "answer": "fish", "explanation": "giải thích ngắn" }. Với bài nhìn tranh chọn từ, để "prompt" rỗng "" và chọn "svgKey" khớp nghĩa từ danh sách: ["penguin","fish","seal","tornado","cloud","table","desk","iceberg","basement","sun","wind","rain","snow","book","apple","whale","dolphin","shark","bird","tree","house"].
+   - "word_bank": Nhìn tranh / đọc câu / đọc đoạn văn và chọn từ từ hộp từ gợi ý.
+     + "wordBank": mảng các từ gợi ý trong hộp (bao gồm cả từ thừa nếu có), ví dụ ["penguin", "fish", "seal", "basement"].
+     + "passage": (tùy chọn) đoạn văn có đánh số chỗ trống (1) ___, (2) ___ nếu là bài điền từ vào đoạn văn.
+     + "items": mảng { "num": 1, "emoji": "🐟", "prompt": "", "answer": "fish", "explanation": "giải thích ngắn" }. (Với bài nhìn tranh chọn từ, để "prompt" rỗng "" và chọn 1 emoji khớp tranh: cá="🐟", hải cẩu="🦭", lốc xoáy="🌪️", mây mưa="⛈️", gầm bàn/trú ẩn="🪑", tảng băng="🧊", chim cánh cụt="🐧").
    - "true_false": Đúng hoặc Sai (T / F).
      + "items": mảng { "num": 1, "prompt": "Câu nhận định tiếng Anh", "answer": "T" hoặc "F", "explanation": "giải thích ngắn từ đáp án" }.
-   - "matching": Nối từ/câu cột trái (1, 2, 3...) với nghĩa tiếng Anh cột phải (a, b, c...).
-     + "options": mảng các lựa chọn bên cột phải, bao gồm cả câu mẫu nếu có, ví dụ ["a. the very cold land around the South Pole", "b. a flat 'wing' that a penguin uses to swim", "c. a very big and powerful thunderstorm", ...].
+   - "matching": Nối từ/câu với nghĩa tiếng Anh.
+     + "options": mảng các lựa chọn bên cột phải, ví dụ ["b. a flat 'wing' that a penguin uses to swim", "c. a very big and powerful thunderstorm", ...].
      + "items": mảng { "num": 1, "prompt": "twister", "answer": "d", "explanation": "another name for a tornado" } (answer chỉ ghi chữ cái đầu như "b", "c", "d"...).
    - "multiple_choice": Trắc nghiệm chọn A, B, C hoặc D.
-     + "passageTitle": (tùy chọn) tiêu đề bài đọc nếu có.
      + "passage": (tùy chọn) đoạn văn đọc hiểu tiếng Anh nếu phần đó có bài đọc.
      + "items": mảng { "num": 1, "prompt": "Câu hỏi tiếng Anh", "choices": ["A. ...", "B. ...", "C. ..."], "answer": "B", "explanation": "giải thích" } (answer chỉ ghi chữ cái in hoa "A", "B", "C" hoặc "D").
    - "ordering": Sắp xếp thứ tự câu/bước (1, 2, 3, 4...).
@@ -3649,9 +3722,8 @@ QUY TẮC BẮT BUỘC:
    - "writing": Phần viết đoạn văn tiếng Anh.
      + "prompt": Đề bài yêu cầu viết.
      + "keywords": mảng các từ khóa gợi ý, ví dụ ["basement", "table", "knees", "arms", "head", "stay inside"].
-     + "sampleAnswer": bài mẫu tham khảo 3-5 câu tiếng Anh chuẩn xác.
      + "maxPoints": số điểm tối đa của phần viết (ví dụ 5).
-     + "rubric": thang điểm & tiêu chí chấm bài.
+     + "rubric": thang điểm & bài mẫu từ file đáp án để AI chấm bài.
 
 CẤU TRÚC JSON ĐẦU RA:
 {
@@ -3662,14 +3734,13 @@ CẤU TRÚC JSON ĐẦU RA:
     {
       "partNumber": 1,
       "title": "Part 1 · Look and read · Write the word",
-      "instruction": "Choose a word from the box and write it under the picture. There is one example.",
+      "instruction": "Choose a word from the box and write it for each item.",
       "type": "word_bank",
       "points": 6,
       "wordBank": ["..."],
-      "example": { "num": 0, "svgKey": "penguin", "answer": "penguin" },
       "passage": "",
       "items": [
-        { "num": 1, "svgKey": "fish", "prompt": "", "answer": "fish", "explanation": "..." }
+        { "num": 1, "emoji": "🐟", "prompt": "...", "answer": "...", "explanation": "..." }
       ]
     }
   ]
@@ -3771,8 +3842,6 @@ CẤU TRÚC JSON ĐẦU RA:
   async function selectEbookItem(key, forceRegenerate = false) {
     currentSelectedEbookId = key;
     currentEbookPageIdx = 0;
-    selectedEbookChip = null;
-    selectedMatchLeft = null;
     renderEbookListUI();
 
     const item = getEbookTasksList().find(x => x.key === key);
@@ -3843,8 +3912,144 @@ CẤU TRÚC JSON ĐẦU RA:
       </div>
     `;
 
+    function buildFallbackBinocsSchema(targetItem) {
+      const isWeek01 = /week\s*0?1|tuần\s*0?1|binocs/i.test(String(targetItem.title || '') + ' ' + String(targetItem.key || ''));
+      if (isWeek01) {
+        return {
+          brandTitle: 'Binocs Cùng Linh',
+          title: targetItem.title || 'Week 01',
+          subtitle: 'Watch · Read · Speak · Write',
+          totalPoints: 35,
+          parts: [
+            {
+              partNumber: 1,
+              title: 'Part 1 · Look and read · Write the word',
+              instruction: 'Look and read. Choose a word from the box and write it under the picture. There is one example.',
+              type: 'word_bank',
+              points: 6,
+              wordBank: ['penguin', 'fish', 'seal', 'tornado', 'table', 'cloud', 'iceberg', 'basement'],
+              example: { num: 0, emoji: '🐧', prompt: 'penguin', answer: 'penguin' },
+              items: [
+                { num: 1, emoji: '🐟', prompt: '', answer: 'fish', explanation: 'fish' },
+                { num: 2, emoji: '🦭', prompt: '', answer: 'seal', explanation: 'seal' },
+                { num: 3, emoji: '🌪️', prompt: '', answer: 'tornado', explanation: 'tornado' },
+                { num: 4, emoji: '⛈️', prompt: '', answer: 'cloud', explanation: 'cloud' },
+                { num: 5, emoji: '🪑', prompt: '', answer: 'table', explanation: 'table' },
+                { num: 6, emoji: '🧊', prompt: '', answer: 'iceberg', explanation: 'iceberg' }
+              ]
+            },
+            {
+              partNumber: 2,
+              title: 'Part 2 · Video 1 – What if Penguins Could Fly? (T / F)',
+              instruction: 'Read the sentences about What if Penguins Could Fly? Choose T (True) or F (False).',
+              type: 'true_false',
+              points: 6,
+              example: { num: 0, prompt: 'Penguins cannot fly in the sky.', answer: 'T' },
+              items: [
+                { num: 1, prompt: 'Penguins have heavy, solid bones like humans.', answer: 'F', explanation: 'Penguins have solid, heavy bones to help them dive.' },
+                { num: 2, prompt: 'A layer of fat helps keep penguins warm in cold water.', answer: 'T', explanation: 'Blubber (fat) and waterproof feathers keep them warm.' },
+                { num: 3, prompt: 'If penguins could fly, they would be slower swimmers.', answer: 'T', explanation: 'Wings shaped for flying are less efficient underwater.' },
+                { num: 4, prompt: 'Penguins only live in hot deserts.', answer: 'F', explanation: 'Penguins live in cold regions like Antarctica.' },
+                { num: 5, prompt: 'Penguins use their flippers to move through water.', answer: 'T', explanation: 'Flippers act like paddles underwater.' },
+                { num: 6, prompt: 'All penguins are tiny insects.', answer: 'F', explanation: 'Penguins are sea birds.' }
+              ]
+            },
+            {
+              partNumber: 3,
+              title: 'Part 3 · Video 2 – What is a Tornado?',
+              instruction: 'Read the text about tornadoes. Choose the right words and write them on the lines.',
+              type: 'word_bank',
+              points: 6,
+              wordBank: ['supercells', 'warm', 'heavier', 'lighter', 'spin', 'vortex', 'touchdown', 'minutes', 'days'],
+              example: { num: 0, prompt: 'supercells', answer: 'supercells' },
+              passage: 'Tornadoes usually form under huge thunderstorms called supercells (0). They start when cold, dry air meets (1) ____, wet air. The cold air is (2) ____, so it slides under the warm air and pushes it up very fast. The moving air begins to (3) ____ like a big tube. Then strong winds push the spinning air up and it turns into a (4) ____. When the pointed end of the tornado reaches the ground, we call it a (5) ____. Most tornadoes last less than ten (6) ____, but some can last for hours!',
+              items: [
+                { num: 1, prompt: 'meets (1) wet air', answer: 'warm', explanation: 'Cold dry air meets warm, wet air.' },
+                { num: 2, prompt: 'cold air is (2)', answer: 'heavier', explanation: 'Cold air is heavier than warm air.' },
+                { num: 3, prompt: 'begins to (3)', answer: 'spin', explanation: 'Air begins to spin into a rotating column.' },
+                { num: 4, prompt: 'turns into a (4)', answer: 'vortex', explanation: 'The spinning column of air is a vortex.' },
+                { num: 5, prompt: 'call it a (5)', answer: 'touchdown', explanation: 'When it touches the ground, it is a touchdown.' },
+                { num: 6, prompt: 'less than ten (6)', answer: 'minutes', explanation: 'Many tornadoes last only a few minutes.' }
+              ]
+            },
+            {
+              partNumber: 4,
+              title: 'Part 4 · Match the words with their meanings',
+              instruction: 'Match the words (1–6) with their meanings (b–g).',
+              type: 'matching',
+              points: 6,
+              example: { num: 0, prompt: 'Antarctica', answer: 'a' },
+              options: [
+                'a. the very cold land around the South Pole',
+                "b. a flat 'wing' that a penguin uses to swim",
+                'c. a very big and powerful thunderstorm',
+                'd. another name for a tornado',
+                'e. a spotted sea animal that can hunt penguins',
+                'f. a whirling mass of air or water',
+                'g. when a tornado reaches the ground'
+              ],
+              items: [
+                { num: 1, prompt: 'twister', answer: 'd', explanation: 'another name for a tornado' },
+                { num: 2, prompt: 'supercell', answer: 'c', explanation: 'a very big and powerful thunderstorm' },
+                { num: 3, prompt: 'vortex', answer: 'f', explanation: 'a whirling mass of air or water' },
+                { num: 4, prompt: 'touchdown', answer: 'g', explanation: 'when a tornado reaches the ground' },
+                { num: 5, prompt: 'flipper', answer: 'b', explanation: "a flat 'wing' that a penguin uses to swim" },
+                { num: 6, prompt: 'leopard seal', answer: 'e', explanation: 'a spotted sea animal that can hunt penguins' }
+              ]
+            },
+            {
+              partNumber: 5,
+              title: 'Part 5 · Reading – Amazing Penguins',
+              instruction: 'Read the text about penguins. For each question, choose the correct answer: A, B or C.',
+              type: 'multiple_choice',
+              points: 6,
+              passage: 'Penguins are wonderful birds that live mostly in the Southern Hemisphere. Unlike most other birds, penguins cannot fly, but they are amazing swimmers. Their bodies are smooth and streamlined so they can glide easily through icy water. Thick feathers and a layer of fat keep them warm even when the ocean is freezing cold. Penguins eat fish, krill, and squid. When they are in the water, they must watch out for predators like leopard seals and orcas.',
+              items: [
+                { num: 1, prompt: 'Where do penguins mostly live?', choices: ['A. In the Northern Hemisphere', 'B. In the Southern Hemisphere', 'C. In high mountains'], answer: 'B', explanation: 'Penguins live mostly in the Southern Hemisphere.' },
+                { num: 2, prompt: 'What can penguins do very well?', choices: ['A. Fly high', 'B. Climb trees', 'C. Swim'], answer: 'C', explanation: 'They are amazing swimmers.' },
+                { num: 3, prompt: 'Why can penguins move smoothly in icy water?', choices: ['A. Their bodies are smooth and streamlined', 'B. They have long legs', 'C. They wear shells'], answer: 'A', explanation: 'Smooth and streamlined bodies help them glide.' },
+                { num: 4, prompt: 'What keeps penguins warm in freezing water?', choices: ['A. Warm hats', 'B. Thick feathers and fat', 'C. Big rocks'], answer: 'B', explanation: 'Thick feathers and fat keep them warm.' },
+                { num: 5, prompt: 'What do penguins eat?', choices: ['A. Fish, krill, and squid', 'B. Apples and bananas', 'C. Grass and leaves'], answer: 'A', explanation: 'They eat fish, krill, and squid.' },
+                { num: 6, prompt: 'Which animal can be a danger to penguins in the water?', choices: ['A. Leopard seals', 'B. Butterflies', 'C. Rabbits'], answer: 'A', explanation: 'Leopard seals and orcas are predators in the water.' }
+              ]
+            },
+            {
+              partNumber: 6,
+              title: 'Part 6 · Writing – Tornado safety',
+              instruction: 'A tornado is coming to your town! Write 3–5 sentences to tell your friend what to do.',
+              type: 'writing',
+              points: 5,
+              maxPoints: 5,
+              prompt: 'A tornado is coming to your town! Write 3–5 sentences to tell your friend what to do.',
+              keywords: ['basement', 'table', 'knees', 'arms', 'head', 'stay inside'],
+              rubric: 'A tornado is coming! Go to the basement or stay inside a safe room. Get under a strong table. Cover your head and neck with your arms and protect your knees.'
+            }
+          ]
+        };
+      }
+      return {
+        brandTitle: 'Binocs Cùng Linh',
+        title: targetItem.title || 'English E-Workbook',
+        subtitle: 'Watch · Read · Speak · Write',
+        totalPoints: 5,
+        parts: [
+          {
+            partNumber: 1,
+            title: `Part 1 · ${targetItem.title || 'Practice'}`,
+            instruction: 'Complete the exercise below.',
+            type: 'writing',
+            points: 5,
+            maxPoints: 5,
+            prompt: `Write a short English note about: ${targetItem.title || 'this lesson'}.`,
+            keywords: ['read', 'write', 'learn', 'practice'],
+            rubric: targetItem.answerKey || 'Write clear English sentences.'
+          }
+        ]
+      };
+    }
+
     try {
-      if (!item.detail) throw new Error("Bài tập này chưa có link file PDF đề bài ở cột F.");
+      if (!item.detail) throw new Error("NO_DETAIL_URL");
       const bundle = await fetchLessonBundleViaAppsScript(item.detail, item.answerKey);
       currentEbookMediaBundle = {
         audios: bundle.audios || [],
@@ -3863,58 +4068,26 @@ CẤU TRÚC JSON ĐẦU RA:
       renderEbookListUI();
       toast("🎉 Đã dựng xong Sách Bài Tập Điện Tử!");
     } catch (err) {
-      const isNoScript = err.message === "NO_SCRIPT_URL";
+      const fallbackSchema = buildFallbackBinocsSchema(item);
+      fallbackSchema.isFallback = true;
+      localStorage.setItem(`ebook_schema_${key}`, JSON.stringify(fallbackSchema));
+      currentEbookSchema = fallbackSchema;
+      const reasonText = err && err.message === 'NO_DETAIL_URL'
+        ? 'Bài tập này chưa gắn link PDF trên Google Sheet'
+        : (err && err.message === 'NO_SCRIPT_URL'
+          ? 'Chưa cấu hình Link Web App Apps Script'
+          : 'Chưa tải được file PDF từ Google Drive');
       $('ebookStatusArea').innerHTML = `
-        <div style="padding: 24px 20px; background:#fff8fa; border:1.5px solid #f4cad7; border-radius:16px;">
-          <h3 style="margin:0 0 8px; color:#c95c78;">${isNoScript ? '⚙️ Cần kết nối Link Web App Apps Script (hoặc chọn PDF từ máy)' : '⚠️ Chưa tự động tải được PDF từ Drive'}</h3>
-          <p class="small-note" style="margin:0 0 14px; line-height:1.6;">
-            ${isNoScript
-              ? 'Để web tự động đọc PDF từ link Google Drive và tự ghi điểm về Sheet, Mẹ chỉ cần dán <b>Link Web App Apps Script</b> vào mục <b>⚙️ Cài đặt</b>.<br>Hoặc bé có thể chọn nhanh file PDF đề bài (và file Key) từ máy tính bên dưới để AI dựng sách điện tử ngay:'
-              : `Chi tiết: <b>${escapeHTML(err.message)}</b><br>Bé có thể chọn trực tiếp file PDF đề bài (và file Key nếu có) từ máy tính bên dưới để AI dựng bài ngay:`}
-          </p>
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:12px;">
-            <div>
-              <label>1. File PDF Đề bài Tiếng Anh *</label>
-              <input type="file" id="manualEbookWsFile" accept="application/pdf">
-            </div>
-            <div>
-              <label>2. File PDF Đáp án Key (nếu có)</label>
-              <input type="file" id="manualEbookKeyFile" accept="application/pdf">
-            </div>
-          </div>
-          <div class="flex" style="gap:8px;">
-            <button type="button" class="btn btn-primary" id="btnRunManualPdfToEbook">✨ AI Tạo Sách Điện Tử Ngay</button>
-            <button type="button" class="btn btn-soft" onclick="document.getElementById('btnConfigSheet').click()">⚙️ Mở Cài đặt dán Link Web App</button>
-          </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:#fffbeb; border:1.5px solid #fcd34d; border-radius:12px; padding:9px 14px; margin-bottom:12px; font-size:12.5px; color:#92400e;">
+          <span>ℹ️ <b>Đang dùng bộ đề mẫu dự phòng</b> (${escapeHTML(reasonText)}). Bé vẫn làm bài và chấm điểm bình thường nhé!</span>
+          <button type="button" class="btn btn-soft btn-small" style="padding:3px 10px; font-size:11.5px;" onclick="this.parentElement.remove()">Ẩn</button>
         </div>
       `;
-
-      $('btnRunManualPdfToEbook').onclick = async () => {
-        const wsFile = $('manualEbookWsFile')?.files?.[0];
-        const keyFile = $('manualEbookKeyFile')?.files?.[0];
-        if (!wsFile) return toast("Vui lòng chọn file PDF đề bài trước nhé!");
-        $('btnRunManualPdfToEbook').disabled = true;
-        $('btnRunManualPdfToEbook').textContent = "🤖 AI đang dựng sách...";
-        try {
-          const wsB64 = await fileToBase64(wsFile);
-          const keyB64 = keyFile ? await fileToBase64(keyFile) : null;
-          const schema = await parsePdfToInteractiveEbook(item, wsB64, keyB64);
-          localStorage.setItem(`ebook_schema_${key}`, JSON.stringify(schema));
-          currentEbookSchema = schema;
-          $('ebookStatusArea').innerHTML = '';
-          $('ebookWorkspace').style.display = 'block';
-          renderEbookWorkspace();
-          renderEbookListUI();
-          toast("🎉 Đã tạo xong Sách Bài Tập Điện Tử!");
-        } catch (e2) {
-          showCustomAlert(e2.message, "Lỗi tạo sách điện tử", "⚠️");
-        } finally {
-          if ($('btnRunManualPdfToEbook')) {
-            $('btnRunManualPdfToEbook').disabled = false;
-            $('btnRunManualPdfToEbook').textContent = "✨ AI Tạo Sách Điện Tử Ngay";
-          }
-        }
-      };
+      $('ebookWorkspace').style.display = 'block';
+      renderEbookMediaHub(currentEbookMediaBundle);
+      renderEbookWorkspace();
+      renderEbookListUI();
+      toast(`ℹ️ ${reasonText} — đã mở bộ đề mẫu dự phòng!`);
     }
   }
 
@@ -3925,7 +4098,7 @@ CẤU TRÚC JSON ĐẦU RA:
 
   function isPartCompleted(part, pIdx) {
     if (part.type === 'writing') {
-      return String(currentEbookUserAnswers[`p${pIdx}_writing`] || '').trim().length > 10;
+      return String(currentEbookUserAnswers[`p${pIdx}_writing`] || '').trim().length > 0;
     }
     const items = Array.isArray(part.items) ? part.items : [];
     if (items.length === 0) return false;
@@ -3939,93 +4112,82 @@ CẤU TRÚC JSON ĐẦU RA:
     const completedParts = parts.filter((p, idx) => isPartCompleted(p, idx)).length;
     const totalMax = computeTotalMaxPoints(currentEbookSchema);
 
-    $('ebookBookHeading').textContent = currentEbookSchema.brandTitle || 'Binocs Cùng Linh — Sách Bài Tập Điện Tử';
-    $('ebookSubTitleText').textContent = currentEbookSchema.subtitle || 'TeamXomLa-English · Watch · Read · Speak · Write';
-    const weekMatch = (currentEbookSchema.title || '').match(/(week\s*\d+|tuần\s*\d+)/i);
+    const rawTitle = currentEbookSchema.title || 'Week 01';
+    const weekMatch = rawTitle.match(/(week\s*\d+|tuần\s*\d+)/i);
+    const weekTag = weekMatch ? weekMatch[0].toUpperCase() : 'WEEK 01';
+    $('ebookBookHeading').textContent = `${currentEbookSchema.brandTitle || 'Binocs Cùng Linh'} — Sách Bài Tập Điện Tử (${weekTag})`;
+    $('ebookSubTitleText').textContent = currentEbookSchema.subtitle || 'Watch · Read · Speak · Write';
     if ($('binocsWeekBadge')) {
-      $('binocsWeekBadge').textContent = weekMatch ? weekMatch[0].toUpperCase() : (currentEbookSchema.title || 'WEEK 01');
+      $('binocsWeekBadge').textContent = `TEAMXOMLA-ENGLISH · ${weekTag}`;
     }
     $('ebookProgressLabel').textContent = `Tiến độ hoàn thành: ${completedParts}/${totalParts} phần`;
-    const pct = totalParts > 0 ? Math.max(8, Math.round((completedParts / totalParts) * 100)) : 0;
+    const pct = totalParts > 0 ? Math.round((completedParts / totalParts) * 100) : 0;
     $('ebookProgFill').style.width = `${pct}%`;
 
-    const scoreBadge = $('ebookTotalScoreBadge');
     if (currentEbookGradeResult) {
-      scoreBadge.textContent = `Điểm tổng: ${currentEbookGradeResult.scoreEarned} / ${totalMax} điểm`;
-      scoreBadge.classList.add('graded');
+      $('ebookTotalScoreBadge').textContent = `Điểm tổng: ${currentEbookGradeResult.scoreEarned} / ${totalMax} điểm`;
     } else {
       const partialSum = Object.values(currentEbookPartGrades).reduce((s, pg) => s + (Number(pg.earned) || 0), 0);
       const hasAnyPartial = Object.keys(currentEbookPartGrades).length > 0;
-      scoreBadge.textContent = hasAnyPartial
+      $('ebookTotalScoreBadge').textContent = hasAnyPartial
         ? `Điểm tạm tính: ${Math.round(partialSum * 10) / 10} / ${totalMax} điểm`
         : `Điểm tổng: ___ / ${totalMax} điểm`;
-      scoreBadge.classList.remove('graded');
     }
   }
 
-  // Đếm từ khóa & số câu trực tiếp trong Part 6 (chuẩn binocs.html)
-  function analyzeEbookWriting(text, keywords) {
-    const clean = String(text || '').trim();
-    const lower = clean.toLowerCase();
-    const kws = Array.isArray(keywords) ? keywords : [];
-    const usedKeywords = kws.filter(kw => {
-      const escaped = String(kw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return new RegExp('\\b' + escaped + '\\b', 'i').test(lower) || lower.includes(String(kw).toLowerCase());
-    });
-    const sentences = clean.length === 0 ? [] : clean.split(/[.!?]+/).map(s => s.trim()).filter(s => s.split(/\s+/).length >= 2);
-    return {
-      sentenceCount: sentences.length,
-      usedKeywords,
-      totalKeywords: kws.length
-    };
+  function getBinocsPictureSvg(wordOrEmoji) {
+    const k = String(wordOrEmoji || '').toLowerCase().trim();
+    if (k.includes('penguin') || k === '🐧') {
+      return `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="22" ry="28" fill="#1e293b"/><ellipse cx="52" cy="60" rx="14" ry="20" fill="#f8fafc"/><circle cx="50" cy="26" r="15" fill="#1e293b"/><circle cx="54" cy="24" r="2.2" fill="#fff"/><polygon points="62,27 73,30 62,33" fill="#f59e0b"/><ellipse cx="42" cy="85" rx="8" ry="4" fill="#f59e0b"/><ellipse cx="58" cy="85" rx="8" ry="4" fill="#f59e0b"/></svg>`;
+    }
+    if (k.includes('fish') || k === '🐟') {
+      return `<svg viewBox="0 0 100 100"><ellipse cx="46" cy="50" rx="26" ry="15" fill="#0284c7"/><polygon points="70,50 88,36 88,64" fill="#0ea5e9"/><circle cx="30" cy="46" r="3" fill="#fff"/><circle cx="30" cy="46" r="1.5" fill="#0f172a"/></svg>`;
+    }
+    if (k.includes('seal') || k === '🦭') {
+      return `<svg viewBox="0 0 100 100"><path d="M22 68 Q34 42 58 46 Q76 48 84 66 L72 72 Q62 58 46 62 L30 74 Z" fill="#64748b"/><circle cx="68" cy="47" r="10" fill="#64748b"/><circle cx="71" cy="45" r="2" fill="#0f172a"/></svg>`;
+    }
+    if (k.includes('tornado') || k === '🌪️') {
+      return `<svg viewBox="0 0 100 100"><path d="M22 24 Q50 18 78 24 Q74 34 50 36 Q26 34 22 24 Z" fill="#94a3b8"/><path d="M28 40 Q50 36 72 40 Q68 49 50 51 Q32 49 28 40 Z" fill="#64748b"/><path d="M36 55 Q50 52 64 55 Q60 64 50 66 Q40 64 36 55 Z" fill="#475569"/><path d="M44 70 Q50 68 56 70 L52 84 L48 84 Z" fill="#334155"/></svg>`;
+    }
+    if (k.includes('cloud') || k === '⛈️') {
+      return `<svg viewBox="0 0 100 100"><path d="M28 66 H72 A14 14 0 0 0 74 38 A20 20 0 0 0 36 34 A15 15 0 0 0 28 66 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/></svg>`;
+    }
+    if (k.includes('table') || k === '🪑') {
+      return `<svg viewBox="0 0 100 100"><rect x="16" y="38" width="68" height="8" rx="3" fill="#b45309"/><rect x="22" y="46" width="6" height="32" fill="#92400e"/><rect x="72" y="46" width="6" height="32" fill="#92400e"/></svg>`;
+    }
+    if (k.includes('iceberg') || k === '🧊') {
+      return `<svg viewBox="0 0 100 100"><polygon points="50,18 28,50 72,50" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><polygon points="28,50 72,50 64,82 36,82" fill="#7dd3fc" stroke="#0284c7" stroke-width="2"/></svg>`;
+    }
+    return `<span style="font-size:36px;">${escapeHTML(wordOrEmoji || '🖼️')}</span>`;
   }
 
-  // Dựng đoạn văn điền khuyết trực tiếp (Cloze Passage - Part 3 chuẩn binocs.html)
-  function buildInlineClozePassageHtml(part, pIdx, partGrade) {
-    let raw = escapeHTML(part.passage || '');
-    const items = Array.isArray(part.items) ? part.items : [];
-    const chipSelected = selectedEbookChip && selectedEbookChip.pIdx === pIdx;
-
-    // Đánh dấu nổi bật từ mẫu (0) nếu có trong đoạn văn
-    raw = raw.replace(/\b([a-zA-Z0-9_-]+\s*\(0\))/g, '<span style="display:inline-block;padding:1px 9px;margin:0 2px;border-radius:8px;background:#fde68a;color:#78350f;font-weight:900;font-size:14px;">$1</span>');
-
-    items.forEach((item, iIdx) => {
-      const qNum = item.num || (iIdx + 1);
-      const ansKey = `p${pIdx}_q${iIdx}`;
-      const val = escapeHTML(currentEbookUserAnswers[ansKey] || '');
-      const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
-      const stateCls = qRes ? (qRes.correct ? 'ok' : 'err') : (chipSelected ? 'chip-ready' : '');
-
-      const slotHtml = `<span class="inline-flex items-center" style="display:inline-flex;align-items:center;gap:3px;margin:0 2px;" data-drop-target="${ansKey}">` +
-        `<span style="font-size:12px;font-weight:900;color:#4f46e5;">(${qNum})</span>` +
-        `<input type="text" class="ebook-cloze-blank ${stateCls}" data-ebook-ans="${ansKey}" data-click-fill="${ansKey}" value="${val}" placeholder="Kéo/gõ...">` +
-        `</span>`;
-
-      const pattern = new RegExp('\\(' + qNum + '\\)\\s*[_…\\.\\-]{2,}|\\(' + qNum + '\\)', 'g');
-      raw = raw.replace(pattern, slotHtml);
-    });
-
-    return raw;
+  function speakEnglishText(text) {
+    if (!text || !('speechSynthesis' in window)) {
+      return toast("Trình duyệt chưa hỗ trợ đọc phát âm tiếng Anh.");
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(String(text).replace(/_+/g, ' blank '));
+      utter.lang = 'en-US';
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {}
   }
 
   function renderSinglePartHtml(part, pIdx, partGrade) {
     const partPoints = Number(part.points) || (part.items ? part.items.length : 5);
-    const pillClass = 'c' + ((pIdx % 6) + 1);
-    const partBadgeLabel = `Part ${part.partNumber || (pIdx + 1)}`;
-    const subTitleClean = String(part.title || '').replace(/^part\s*\d+\s*[·\-–—:]?\s*/i, '').trim();
-    const scorePillText = partGrade ? `${partGrade.earned} / ${partPoints}` : `___ / ${partPoints}`;
-
-    let bodyHtml = `
-      <div class="ebook-pdf-card">
-        <div class="row-between" style="margin-bottom: 8px; flex-wrap:wrap; gap:8px;">
-          <div class="flex" style="gap:8px;">
-            <span class="ebook-part-pill ${pillClass}">${escapeHTML(partBadgeLabel)}</span>
-            ${subTitleClean ? `<span style="font-weight:900; font-size:16px; color:#0f172a;">${escapeHTML(subTitleClean)}</span>` : ''}
+    let bodyHtml = '';
+    if (part.passage && part.type !== 'word_bank') {
+      bodyHtml += `
+        <div class="ebook-passage">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:12px; font-weight:800; color:#2e6950;">📖 Reading Passage</span>
+            ${speakBtnHtml(part.passage, 'Nghe đọc cả đoạn')}
           </div>
-          <span style="font-weight:900; font-size:13px; color:#047857; background:#ecfdf5; border:1px solid #a7f3d0; padding:4px 11px; border-radius:999px;">${escapeHTML(scorePillText)} điểm</span>
+          <div>${escapeHTML(part.passage)}</div>
         </div>
-        ${part.instruction ? `<div style="font-weight:700; font-size:14px; color:#475569; margin-bottom:12px;">${escapeHTML(part.instruction)} ${speakBtnHtml(part.instruction)}</div>` : ''}
-    `;
+      `;
+    }
 
     if (part.type === 'word_bank') {
       const words = Array.isArray(part.wordBank) ? part.wordBank : [];
@@ -4034,111 +4196,131 @@ CẤU TRÚC JSON ĐẦU RA:
         ...(exAns ? [exAns] : []),
         ...(part.items || []).map((_, iIdx) => String(currentEbookUserAnswers[`p${pIdx}_q${iIdx}`] || '').trim().toLowerCase()).filter(Boolean)
       ]);
-      const isIndigo = !!part.passage;
+      const selectableWords = words.filter(w => String(w).trim().toLowerCase() !== exAns);
 
       if (words.length > 0) {
         bodyHtml += `
-          <div class="ebook-word-box-pdf ${isIndigo ? 'indigo-theme' : ''}">
-            <div style="width:100%; font-size:11.5px; font-weight:900; text-transform:uppercase; letter-spacing:.04em; color:${isIndigo ? '#4338ca' : '#0369a1'}; margin-bottom:2px;">
-              📦 Word Bank — Bấm chọn từ (hoặc kéo thả / chọn nhanh ở từng ô):
+          <div class="binocs-wb-box">
+            <div class="binocs-wb-title">📦 WORD BANK (KÉO THẢ VÀO Ô HOẶC BẤM CHỌN TỪ)</div>
+            <div class="binocs-wb-chips">
+              ${words.map(w => {
+                const isEx = exAns && String(w).trim().toLowerCase() === exAns;
+                const isUsed = usedSet.has(String(w).trim().toLowerCase());
+                const isSel = selectedEbookWordChip && selectedEbookWordChip.pIdx === pIdx && selectedEbookWordChip.word === w;
+                return `
+                  <span class="binocs-chip ${isEx ? 'example' : (isSel ? 'selected' : (isUsed ? 'used' : ''))}" draggable="${!isEx}" data-drag-word="${escapeHTML(w)}" data-wb-word="${isEx ? '' : escapeHTML(w)}" data-wb-part="${pIdx}">
+                    <span>${escapeHTML(w)}</span>
+                    <span data-speak-en="${escapeHTML(w)}" title="Nghe phát âm" style="font-size:11px; opacity:0.8;">🔊</span>
+                  </span>
+                `;
+              }).join('')}
             </div>
-            ${words.map(w => {
-              const wLower = String(w).trim().toLowerCase();
-              const isExWord = exAns && wLower === exAns;
-              const isSelectedChip = selectedEbookChip && selectedEbookChip.pIdx === pIdx && selectedEbookChip.word === w;
-              const isUsed = usedSet.has(wLower);
-              const cls = isExWord ? 'example-locked' : (isSelectedChip ? 'selected-chip' : (isUsed ? 'used' : ''));
-              return `
-                <span class="ebook-drag-word ${cls}" draggable="${!isExWord}" data-drag-word="${escapeHTML(w)}" ${isExWord ? '' : `data-select-chip="${escapeHTML(w)}" data-chip-part="${pIdx}"`}>
-                  <span>${escapeHTML(w)}</span>
-                  <span data-speak-en="${escapeHTML(w)}" title="Nghe phát âm" style="font-size:11px; opacity:0.85;">🔊</span>
-                </span>
-              `;
-            }).join('')}
           </div>
         `;
       }
 
-      // Trường hợp A: Bài điền từ vào đoạn văn (như Part 3 What is a Tornado?)
-      if (part.passage) {
-        const inlineHtml = buildInlineClozePassageHtml(part, pIdx, partGrade);
+      const hasInlinePassage = part.passage && /\(\d+\)\s*_+|_{3,}/.test(part.passage);
+      const hasPictureCards = !hasInlinePassage && ((part.items || []).some(it => !!it.emoji || !it.prompt) || (part.example && (part.example.emoji || part.example.answer)));
+
+      if (hasInlinePassage) {
+        let slotCounter = 0;
+        const renderedPassage = escapeHTML(part.passage).replace(/\((\d+)\)\s*_+|_{3,}/g, (_, numStr) => {
+          const iIdx = slotCounter++;
+          const item = (part.items || [])[iIdx];
+          if (!item) return `(${numStr || (iIdx + 1)}) ____`;
+          const ansKey = `p${pIdx}_q${iIdx}`;
+          const val = currentEbookUserAnswers[ansKey] || '';
+          const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
+          const cls = qRes ? (qRes.correct ? 'correct' : 'wrong') : '';
+          const displayNum = item.num || numStr || (iIdx + 1);
+          return `<span class="binocs-inline-blank"><strong style="color:#4f46e5;font-size:12px;">(${displayNum})</strong><input type="text" class="binocs-inline-input ${cls}" data-drop-target="${ansKey}" data-click-fill="${ansKey}" data-ebook-ans="${ansKey}" value="${escapeHTML(val)}" placeholder="Kéo/gõ..." /></span>`;
+        });
+
         bodyHtml += `
-          <div class="ebook-cloze-box">
+          <div style="background:#fffbeb; border:2px solid #fde68a; border-radius:18px; padding:18px 20px; line-height:2.2; font-size:15px; font-weight:600; color:#1e293b;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <span style="font-size:12px; font-weight:800; color:#92400e;">🌪️ Bấm vào chip từ phía trên rồi chạm vào chỗ trống (1)–(${(part.items || []).length}), hoặc kéo thả / gõ trực tiếp:</span>
+              <span style="font-size:12px; font-weight:900; color:#92400e;">🌪️ KÉO THẢ HOẶC GÕ TỪ VÀO TỪNG CHỖ TRỐNG:</span>
               ${speakBtnHtml(part.passage, 'Nghe đọc cả đoạn')}
             </div>
-            <div>${inlineHtml}</div>
+            <div>${renderedPassage}</div>
           </div>
         `;
         if (partGrade && Array.isArray(partGrade.items)) {
           bodyHtml += `
-            <div style="margin-top:14px; padding:14px 16px; border-radius:16px; background:#f8fafc; border:1.5px solid #e2e8f0;">
-              <div style="font-weight:900; font-size:13.5px; color:#1e293b; margin-bottom:6px;">📌 Chi tiết đáp án:</div>
-              ${partGrade.items.map(qRes => `
-                <div style="font-size:13px; font-weight:700; margin:4px 0; color:${qRes.correct ? '#047857' : '#be123c'};">
-                  ${qRes.correct ? '✅' : '❌'} Câu (${qRes.num}): <b>${escapeHTML(qRes.answer)}</b>${qRes.explanation ? ` — ${escapeHTML(qRes.explanation)}` : ''}
-                </div>
-              `).join('')}
+            <div style="margin-top:12px; padding:12px 14px; border-radius:14px; background:#f8fafc; border:1.5px solid #e2e8f0;">
+              <div style="font-size:12.5px; font-weight:900; color:#334155; margin-bottom:6px;">📌 Chi tiết đáp án:</div>
+              ${partGrade.items.map((qr, idx) => {
+                const it = part.items[idx] || {};
+                return `<div style="font-size:12.5px; font-weight:700; color:${qr.correct ? '#047857' : '#be123c'}; margin:3px 0;">
+                  ${qr.correct ? '✅' : '❌'} Câu (${qr.num}): <strong>${escapeHtml(it.answer || '')}</strong>${it.explanation ? ` — ${escapeHtml(it.explanation)}` : ''}
+                </div>`;
+              }).join('')}
             </div>
           `;
         }
-      } else {
-        // Trường hợp B: Bài nhìn thẻ tranh SVG + Dropdown chọn nhanh + Ô gõ/chạm điền (như Part 1)
-        const selectableWords = words.filter(w => !exAns || String(w).trim().toLowerCase() !== exAns);
-        const chipSelected = selectedEbookChip && selectedEbookChip.pIdx === pIdx;
-
+      } else if (hasPictureCards) {
         const exCard = part.example ? `
-          <div class="ebook-pic-card example-card">
-            <div class="row-between" style="width:100%; margin-bottom:2px;">
-              <span class="ebook-pic-num ex">0 (Mẫu)</span>
+          <div class="binocs-card example">
+            <div class="binocs-card-top">
+              <span class="binocs-num-pill example">0 (Mẫu)</span>
               ${speakBtnHtml(part.example.answer || '')}
             </div>
-            <div class="ebook-pic-visual">${getPictureSvgHtml(part.example)}</div>
-            <input type="text" value="${escapeHTML(part.example.answer || '')}" disabled
-              class="ebook-fill-line" style="background:#fef3c7 !important; border-color:#fcd34d !important; color:#78350f;">
+            <div class="binocs-svg-wrap">${getBinocsPictureSvg(part.example.answer || part.example.emoji)}</div>
+            <input type="text" value="${escapeHTML(part.example.answer || '')}" disabled class="binocs-card-input example" />
           </div>
         ` : '';
 
-        bodyHtml += `<div class="ebook-pic-grid">${exCard}` + (part.items || []).map((item, iIdx) => {
+        bodyHtml += `<div class="binocs-cards-grid">${exCard}` + (part.items || []).map((item, iIdx) => {
           const ansKey = `p${pIdx}_q${iIdx}`;
           const val = currentEbookUserAnswers[ansKey] || '';
           const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
           const cardClass = qRes ? (qRes.correct ? 'correct' : 'wrong') : '';
+          const svgGraphic = getBinocsPictureSvg(item.answer || item.emoji || '');
           return `
-            <div class="ebook-pic-card ${cardClass}" data-drop-target="${ansKey}">
-              <div class="row-between" style="width:100%; margin-bottom:2px;">
-                <span class="ebook-pic-num">Câu ${item.num || (iIdx + 1)}</span>
-                ${qRes ? `<span style="font-size:11.5px; font-weight:900; color:${qRes.correct ? '#059669' : '#e11d48'};">${qRes.correct ? '✅ +1đ' : '❌ 0đ'}</span>` : speakBtnHtml(item.answer || item.prompt || '')}
+            <div class="binocs-card ${cardClass}" data-drop-target="${ansKey}">
+              <div class="binocs-card-top">
+                <span class="binocs-num-pill">Câu ${item.num || (iIdx + 1)}</span>
+                ${qRes ? (qRes.correct ? '<span style="font-size:11.5px;font-weight:900;color:#059669;">✅ +1đ</span>' : '<span style="font-size:11.5px;font-weight:900;color:#e11d48;">❌ 0đ</span>') : speakBtnHtml(item.answer || '')}
               </div>
-              <div class="ebook-pic-visual" data-click-fill="${ansKey}" title="Chạm để điền từ đang chọn">${getPictureSvgHtml(item)}</div>
-              <input type="text" class="ebook-fill-line ${chipSelected ? 'chip-ready' : ''}" data-ebook-ans="${ansKey}" data-click-fill="${ansKey}" value="${escapeHTML(val)}" placeholder="Kéo thả hoặc gõ...">
+              <div class="binocs-svg-wrap" data-click-fill="${ansKey}">${svgGraphic}</div>
+              <input type="text" class="binocs-card-input" data-click-fill="${ansKey}" data-ebook-ans="${ansKey}" value="${escapeHTML(val)}" placeholder="Kéo thả hoặc gõ..." />
               ${selectableWords.length > 0 ? `
-                <select class="ebook-quick-select" data-ebook-ans="${ansKey}">
+                <select class="binocs-card-select" data-ebook-ans="${ansKey}">
                   <option value="">▾ Chọn nhanh từ...</option>
-                  ${selectableWords.map(w => `<option value="${escapeHTML(w)}" ${val.trim().toLowerCase() === String(w).trim().toLowerCase() ? 'selected' : ''}>${escapeHTML(w)}</option>`).join('')}
+                  ${selectableWords.map(w => `<option value="${escapeHTML(w)}" ${String(val).trim().toLowerCase() === String(w).trim().toLowerCase() ? 'selected' : ''}>${escapeHTML(w)}</option>`).join('')}
                 </select>
               ` : ''}
-              ${qRes && !qRes.correct ? `<div style="font-size:11.5px; font-weight:800; color:#be123c; margin-top:5px;">Đáp án đúng: <u>${escapeHTML(item.answer)}</u></div>` : ''}
+              ${qRes && !qRes.correct ? `<div style="margin-top:5px; font-size:11.5px; font-weight:800; color:#e11d48;">Đáp án đúng: <u>${escapeHTML(item.answer)}</u></div>` : ''}
             </div>
           `;
         }).join('') + `</div>`;
+      } else {
+        bodyHtml += (part.items || []).map((item, iIdx) => {
+          const ansKey = `p${pIdx}_q${iIdx}`;
+          const val = currentEbookUserAnswers[ansKey] || '';
+          const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
+          const rowClass = qRes ? (qRes.correct ? 'correct' : 'wrong') : '';
+          return `
+            <div class="ebook-q-row ${rowClass}" data-drop-target="${ansKey}">
+              <div class="row-between" style="flex-wrap:wrap; gap:8px;">
+                <div style="font-weight:700; font-size:14px; flex:1; min-width:220px;">
+                  <b>(${item.num || (iIdx + 1)})</b> ${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}
+                </div>
+                <input type="text" class="binocs-card-input" data-click-fill="${ansKey}" data-ebook-ans="${ansKey}" value="${escapeHTML(val)}" placeholder="Kéo/gõ..." style="max-width:190px;">
+              </div>
+              ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✓ Chính xác!' : `✗ Chưa đúng · Đáp án: <b>${escapeHTML(item.answer)}</b>`}${item.explanation ? ` — ${escapeHTML(item.explanation)}` : ''}</div>` : ''}
+            </div>
+          `;
+        }).join('');
       }
     } else if (part.type === 'true_false') {
       if (part.example) {
-        const exAns = String(part.example.answer || 'T').toUpperCase();
         bodyHtml += `
-          <div class="ebook-q-row" style="border-color:#fde68a; background:rgba(254,243,199,0.4);">
-            <div class="row-between" style="flex-wrap:wrap; gap:8px;">
-              <div style="font-weight:700; font-size:14.5px; flex:1;">
-                <span class="ebook-pic-num ex" style="margin-right:6px;">0</span> ${escapeHTML(part.example.prompt || '')}
-                <span style="font-size:12px; font-weight:800; color:#b45309; margin-left:4px;">(Mẫu)</span>
-              </div>
-              <div class="ebook-tf-group">
-                <button type="button" disabled class="ebook-tf-box-btn ${exAns === 'T' ? 'active-t' : ''}">T</button>
-                <button type="button" disabled class="ebook-tf-box-btn ${exAns === 'F' ? 'active-f' : ''}">F</button>
-              </div>
+          <div class="binocs-tf-row" style="background:#fffbeb; border:1.5px solid #fde68a; border-radius:14px; padding:10px 14px; margin-bottom:8px;">
+            <div style="font-weight:800; font-size:14px; flex:1;">
+              <span class="binocs-num-pill example" style="margin-right:8px;">0 (Mẫu)</span> ${escapeHTML(part.example.prompt || '')}
             </div>
+            <span class="binocs-tf-cell-box example-fixed">${escapeHTML(String(part.example.answer || 'T').toUpperCase())}</span>
           </div>
         `;
       }
@@ -4150,93 +4332,79 @@ CẤU TRÚC JSON ĐẦU RA:
         return `
           <div class="ebook-q-row ${rowClass}">
             <div class="row-between" style="flex-wrap:wrap; gap:8px;">
-              <div style="font-weight:700; font-size:14.5px; flex:1;">
-                <span class="ebook-pic-num" style="margin-right:6px;">${item.num || (iIdx + 1)}</span> ${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}
+              <div style="font-weight:700; font-size:14px; flex:1;">
+                <span class="binocs-num-pill" style="margin-right:8px;">${item.num || (iIdx + 1)}</span> ${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}
               </div>
               <div class="ebook-tf-group">
                 <button type="button" class="ebook-tf-box-btn ${val === 'T' ? 'active-t' : ''}" data-tf-ans="${ansKey}" data-tf-val="T">T</button>
                 <button type="button" class="ebook-tf-box-btn ${val === 'F' ? 'active-f' : ''}" data-tf-ans="${ansKey}" data-tf-val="F">F</button>
               </div>
             </div>
-            ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✅ Chính xác! (+1 điểm)' : `❌ Chưa đúng (Đáp án: <b>${escapeHTML(item.answer)}</b>).`}${item.explanation ? ` ${escapeHTML(item.explanation)}` : ''}</div>` : ''}
+            ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✓ Chính xác!' : `✗ Chưa đúng · Đáp án: <b>${escapeHTML(item.answer)}</b>`}${item.explanation ? ` — ${escapeHTML(item.explanation)}` : ''}</div>` : ''}
           </div>
         `;
       }).join('');
     } else if (part.type === 'matching') {
-      // Nối từ 2 cột trực quan (chuẩn binocs.html: bấm từ bên trái -> bấm nghĩa bên phải, hoặc chọn dropdown)
       const opts = Array.isArray(part.options) ? part.options : [];
-      const parsedRight = opts.map((op, idx) => {
-        const m = String(op).trim().match(/^([a-zA-Z])\s*[.):\-–]\s*(.*)$/);
-        const letter = m ? m[1].toLowerCase() : String.fromCharCode(97 + idx);
-        const meaning = m ? m[2] : String(op);
-        const isEx = part.example && String(part.example.answer || '').trim().toLowerCase().charAt(0) === letter;
-        return { letter, meaning, isExample: isEx };
-      });
-      const selectableLetters = parsedRight.filter(r => !r.isExample).map(r => r.letter);
-      const activeLeft = selectedMatchLeft && selectedMatchLeft.pIdx === pIdx ? selectedMatchLeft.iIdx : null;
-      const assignedLetters = new Set(
-        (part.items || []).map((_, idx) => String(currentEbookUserAnswers[`p${pIdx}_q${idx}`] || '').trim().toLowerCase()).filter(Boolean)
-      );
+      const lettersList = opts.map(op => String(op).trim().charAt(0).toLowerCase()).filter(Boolean);
+      const isLeftSelActive = selectedEbookMatchLeft && selectedEbookMatchLeft.pIdx === pIdx;
 
-      let leftColHtml = '';
-      if (part.example) {
-        const exL = String(part.example.answer || 'a').trim().toLowerCase().charAt(0);
-        leftColHtml += `
-          <div class="ebook-match-left-card example">
-            <div class="flex" style="gap:8px;">
-              <span class="ebook-pic-num ex">0</span>
-              <span style="font-weight:800; font-size:14.5px; color:#1e293b;">${escapeHTML(part.example.prompt || '')}</span>
-            </div>
-            <span style="padding:3px 11px; border-radius:9px; background:#fde68a; color:#78350f; font-weight:900; font-size:13.5px;">${escapeHTML(exL)}</span>
+      const exLeftHtml = part.example ? `
+        <div class="binocs-match-item" style="border-color:#fde68a; background:#fffbeb; cursor:default;">
+          <div class="flex" style="gap:8px;">
+            <span class="binocs-num-pill example">0</span>
+            <strong style="font-size:14px;">${escapeHTML(part.example.prompt || '')}</strong>
           </div>
-        `;
-      }
-      leftColHtml += (part.items || []).map((item, iIdx) => {
+          <span class="binocs-num-pill example">${escapeHTML(String(part.example.answer || 'a').charAt(0).toLowerCase())}</span>
+        </div>
+      ` : '';
+
+      const leftColHtml = exLeftHtml + (part.items || []).map((item, iIdx) => {
         const ansKey = `p${pIdx}_q${iIdx}`;
-        const chosen = String(currentEbookUserAnswers[ansKey] || '').trim().toLowerCase();
+        const val = String(currentEbookUserAnswers[ansKey] || '').toLowerCase();
         const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
-        const isSel = activeLeft === iIdx;
-        const cls = isSel ? 'selected' : (qRes ? (qRes.correct ? 'correct' : 'wrong') : '');
+        const isSel = isLeftSelActive && selectedEbookMatchLeft.iIdx === iIdx;
+        const stCls = isSel ? 'selected' : (qRes ? (qRes.correct ? 'correct' : 'wrong') : '');
         return `
-          <div class="ebook-match-left-card ${cls}" data-match-left-part="${pIdx}" data-match-left-idx="${iIdx}">
+          <div class="binocs-match-item ${stCls}" data-match-left="${pIdx}:${iIdx}">
             <div class="flex" style="gap:8px;">
-              <span class="ebook-pic-num">${item.num || (iIdx + 1)}</span>
-              <span style="font-weight:800; font-size:14.5px; color:#1e293b;">${escapeHTML(item.prompt)}</span>
+              <span class="binocs-num-pill">${item.num || (iIdx + 1)}</span>
+              <strong style="font-size:14px;">${escapeHTML(item.prompt)}</strong>
               ${speakBtnHtml(item.prompt)}
             </div>
-            <div class="flex" style="gap:6px;" onclick="event.stopPropagation()">
-              <select class="ebook-match-select" data-ebook-ans="${ansKey}">
+            <div class="flex" style="gap:5px;" onclick="event.stopPropagation()">
+              <select data-ebook-ans="${ansKey}" style="width:68px; padding:4px 6px; font-weight:900; text-align:center; color:#0369a1;">
                 <option value="">--</option>
-                ${selectableLetters.map(l => `<option value="${l}" ${chosen === l ? 'selected' : ''}>${l}</option>`).join('')}
+                ${lettersList.map(l => `<option value="${escapeHTML(l)}" ${val === l ? 'selected' : ''}>${escapeHTML(l)}</option>`).join('')}
               </select>
-              ${qRes ? (qRes.correct ? '<span>✅</span>' : `<span style="font-size:12px; font-weight:900; color:#e11d48;">(${escapeHTML(item.answer)})</span>`) : ''}
+              ${qRes ? (qRes.correct ? '<span>✅</span>' : `<span style="font-size:11.5px;font-weight:900;color:#be123c;">(${escapeHTML(item.answer)})</span>`) : ''}
             </div>
           </div>
         `;
       }).join('');
 
-      const rightColHtml = parsedRight.map(r => {
-        const isTarget = !r.isExample && activeLeft !== null;
-        const isAssigned = !r.isExample && assignedLetters.has(r.letter);
-        const cls = r.isExample ? 'example' : (isTarget ? 'targetable' : (isAssigned ? 'assigned' : ''));
+      const rightColHtml = opts.map(op => {
+        const trimmed = String(op).trim();
+        const letter = trimmed.charAt(0).toLowerCase();
+        const textBody = trimmed.replace(/^[a-zA-Z][\.\)\-:]\s*/, '');
+        const isEx = part.example && String(part.example.answer || '').trim().toLowerCase().startsWith(letter);
         return `
-          <div class="ebook-match-right-card ${cls}" ${!r.isExample ? `data-match-right-part="${pIdx}" data-match-right-letter="${r.letter}"` : ''}>
-            <span class="ebook-match-letter-badge" style="${r.isExample ? 'background:#fde68a;color:#78350f;' : ''}">${escapeHTML(r.letter)}</span>
-            <span style="font-size:14px; font-weight:700; color:#334155; line-height:1.45;">${escapeHTML(r.meaning)}</span>
+          <div class="binocs-match-right ${!isEx && isLeftSelActive ? 'targetable' : ''}" ${!isEx && isLeftSelActive ? `data-match-right="${pIdx}:${escapeHTML(letter)}"` : ''} style="${isEx ? 'border-color:#fde68a; background:#fffbeb;' : ''}">
+            <span class="binocs-num-pill ${isEx ? 'example' : ''}">${escapeHTML(letter)}</span>
+            <span style="font-size:13.5px; font-weight:700; color:#334155;">${escapeHTML(textBody)}</span>
           </div>
         `;
       }).join('');
 
       bodyHtml += `
-        <div style="font-size:12.5px; font-weight:800; color:#0284c7; margin-bottom:10px;">
-          🔗 Bé có thể chọn chữ cái ở ô bên cạnh từ, hoặc bấm vào từ bên trái rồi bấm vào nghĩa bên phải để nối!
-        </div>
-        <div class="ebook-match-grid">
-          <div class="ebook-match-col">${leftColHtml}</div>
-          <div class="ebook-match-col">${rightColHtml}</div>
+        <div class="small-note" style="margin-bottom:10px; font-weight:700; color:#0369a1;">💡 Bé có thể chọn chữ cái ở ô bên cạnh từ, hoặc bấm vào từ bên trái rồi bấm vào nghĩa bên phải để nối!</div>
+        <div class="binocs-match-grid">
+          <div style="display:flex; flex-direction:column; gap:8px;">${leftColHtml}</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">${rightColHtml}</div>
         </div>
       `;
     } else if (part.type === 'ordering') {
+      const totalOrd = (part.items || []).length;
       bodyHtml += (part.items || []).map((item, iIdx) => {
         const ansKey = `p${pIdx}_q${iIdx}`;
         const val = String(currentEbookUserAnswers[ansKey] || '');
@@ -4246,78 +4414,47 @@ CẤU TRÚC JSON ĐẦU RA:
           <div class="ebook-q-row ${rowClass}">
             <div class="row-between" style="flex-wrap:wrap; gap:8px;">
               <div style="font-weight:700; font-size:14px; flex:1;">${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}</div>
-              <input type="text" class="ebook-fill-line" data-ebook-ans="${ansKey}" value="${escapeHTML(val)}" placeholder="Số (1, 2, 3...)" style="max-width:110px;">
+              <select data-ebook-ans="${ansKey}" style="max-width:140px; font-weight:800;">
+                <option value="">-- Thứ tự --</option>
+                ${Array.from({length: totalOrd}, (_, k) => `<option value="${k+1}" ${val === String(k+1) ? 'selected' : ''}>Bước ${k+1}</option>`).join('')}
+              </select>
             </div>
-            ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✅ Đúng thứ tự!' : `❌ Chưa đúng · Thứ tự đúng: <b>${escapeHTML(item.answer)}</b>`}</div>` : ''}
+            ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✓ Đúng thứ tự!' : `✗ Chưa đúng · Thứ tự đúng: <b>${escapeHTML(item.answer)}</b>`}</div>` : ''}
           </div>
         `;
       }).join('');
     } else if (part.type === 'multiple_choice') {
-      const qCardsHtml = (part.items || []).map((item, iIdx) => {
+      bodyHtml += (part.items || []).map((item, iIdx) => {
         const ansKey = `p${pIdx}_q${iIdx}`;
         const val = String(currentEbookUserAnswers[ansKey] || '').toUpperCase();
         const qRes = partGrade && partGrade.items ? partGrade.items[iIdx] : null;
         const rowClass = qRes ? (qRes.correct ? 'correct' : 'wrong') : '';
         const choices = Array.isArray(item.choices) ? item.choices : [];
-        const correctLetter = String(item.answer || '').trim().toUpperCase().charAt(0);
-
         return `
           <div class="ebook-q-row ${rowClass}">
-            <div style="font-weight:800; font-size:14.5px; color:#1e293b;">
-              <span style="color:#0284c7; margin-right:4px;">${item.num || (iIdx + 1)}.</span> ${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}
-            </div>
+            <div style="font-weight:800; font-size:14px;"><span class="binocs-num-pill" style="margin-right:8px;">${item.num || (iIdx + 1)}</span> ${escapeHTML(item.prompt)} ${speakBtnHtml(item.prompt)}</div>
             <div class="ebook-mc-options">
               ${choices.map((ch, cIdx) => {
                 const letter = String(ch).trim().charAt(0).toUpperCase() || ['A','B','C','D'][cIdx];
-                const cleanText = String(ch).replace(/^[A-Da-d]\s*[.):\-–]\s*/, '');
-                let optCls = val === letter ? 'selected' : '';
-                if (qRes) {
-                  if (letter === correctLetter) optCls = 'mc-correct';
-                  else if (val === letter && letter !== correctLetter) optCls = 'mc-wrong';
-                }
-                return `<button type="button" class="ebook-mc-opt ${optCls}" data-mc-ans="${ansKey}" data-mc-val="${letter}">
-                  <span class="ebook-mc-circle">${letter}</span>
-                  <span>${escapeHTML(cleanText)}</span>
-                </button>`;
+                return `<button type="button" class="ebook-mc-opt ${val === letter ? 'selected' : ''}" data-mc-ans="${ansKey}" data-mc-val="${letter}">${escapeHTML(ch)}</button>`;
               }).join('')}
             </div>
-            ${qRes && !qRes.correct ? `<div class="ebook-fb-feedback err">💡 ${escapeHTML(item.explanation || `Đáp án đúng: ${correctLetter}`)}</div>` : ''}
+            ${qRes ? `<div class="ebook-fb-feedback ${qRes.correct ? 'ok' : 'err'}">${qRes.correct ? '✓ Chính xác!' : `✗ Chưa đúng · Đáp án: <b>${escapeHTML(item.answer)}</b>`}${item.explanation ? ` — ${escapeHTML(item.explanation)}` : ''}</div>` : ''}
           </div>
         `;
       }).join('');
-
-      if (part.passage) {
-        bodyHtml += `
-          <div class="ebook-reading-split">
-            <div class="ebook-reading-box">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <span style="font-weight:900; font-size:16px; color:#0c4a6e;">📖 ${escapeHTML(part.passageTitle || 'Reading Passage')}</span>
-                ${speakBtnHtml(part.passage, 'Nghe đọc')}
-              </div>
-              <div style="font-size:14.5px; line-height:1.75; font-weight:600; color:#334155; white-space:pre-line;">${escapeHTML(part.passage)}</div>
-            </div>
-            <div>${qCardsHtml}</div>
-          </div>
-        `;
-      } else {
-        bodyHtml += qCardsHtml;
-      }
     } else if (part.type === 'writing') {
       const ansKey = `p${pIdx}_writing`;
       const val = currentEbookUserAnswers[ansKey] || '';
       const kws = Array.isArray(part.keywords) ? part.keywords : [];
-      const analysis = analyzeEbookWriting(val, kws);
-      const showSample = !!currentEbookUserAnswers[`p${pIdx}_show_sample`];
-
+      const lowerVal = val.toLowerCase();
       const kwHtml = kws.length > 0 ? `
-        <div style="margin-bottom:12px;">
-          <div style="font-size:12px; font-weight:800; color:#64748b; margin-bottom:6px;">
-            Từ gợi ý (tự chuyển màu xanh khi bé gõ đúng, hoặc bấm để chèn nhanh):
-          </div>
-          <div class="flex" style="gap:7px; flex-wrap:wrap;" id="ebookWritingKwBox_${pIdx}">
+        <div class="binocs-wb-box">
+          <div class="binocs-wb-title">🔑 TỪ GỢI Ý (TỰ CHUYỂN XANH KHI DÙNG — BẤM HOẶC KÉO THẢ VÀO BÀI VIẾT)</div>
+          <div class="binocs-wb-chips">
             ${kws.map(k => {
-              const isHit = analysis.usedKeywords.includes(k);
-              return `<span class="ebook-kw-chip ${isHit ? 'hit' : ''}" draggable="true" data-drag-word="${escapeHTML(k)}" data-insert-writing="${ansKey}"><span>${isHit ? '✅' : '⬜'}</span> ${escapeHTML(k)}</span>`;
+              const hit = lowerVal.includes(String(k).toLowerCase());
+              return `<span class="binocs-chip ${hit ? 'used' : ''}" draggable="true" data-drag-word="${escapeHTML(k)}" data-insert-writing="${ansKey}">${hit ? '✅' : '⬜'} ${escapeHTML(k)}</span>`;
             }).join('')}
           </div>
         </div>
@@ -4325,25 +4462,28 @@ CẤU TRÚC JSON ĐẦU RA:
       const wRes = partGrade && partGrade.writingFeedback ? partGrade.writingFeedback : null;
 
       bodyHtml += `
-        <div style="padding:14px 16px; border-radius:16px; background:linear-gradient(90deg, #fffbeb, #fff7ed); border:2px solid #fde68a; margin-bottom:14px;">
-          <div style="font-size:11.5px; font-weight:900; text-transform:uppercase; letter-spacing:.04em; color:#b45309; margin-bottom:3px;">✍️ Writing Prompt</div>
-          <div style="font-weight:800; font-size:15px; color:#1e293b;">${escapeHTML(part.prompt || part.instruction || '')} ${speakBtnHtml(part.prompt || '')}</div>
+        <div class="ebook-q-row" data-drop-writing="${ansKey}">
+          <div style="font-weight:800; font-size:14.5px; margin-bottom:10px; color:#1e293b;">✍️ ${escapeHTML(part.prompt || part.instruction || '')} ${speakBtnHtml(part.prompt || '')}</div>
+          ${kwHtml}
+          <textarea rows="5" data-ebook-writing="${ansKey}" placeholder="Example: A tornado is coming! Go to the basement..." style="width:100%; border:2px solid #bae6fd; border-radius:14px; padding:12px; font-size:14.5px; line-height:1.6;">${escapeHTML(val)}</textarea>
+          ${wRes ? `<div class="ebook-fb-feedback ok" style="margin-top:10px; white-space:pre-line;">🤖 <b>Thỏ AI chấm phần viết (${partGrade.earned}/${partPoints} điểm):</b>\n${escapeHTML(wRes)}</div>` : ''}
+          ${partGrade && partGrade.rubricBreakdown ? `
+            <div style="margin-top:10px; padding:12px; border-radius:12px; background:#f8fafc; border:1.5px solid #e2e8f0; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px; font-size:12.5px; font-weight:700;">
+              <div style="padding:7px 10px; border-radius:9px; background:${partGrade.rubricBreakdown.ptsSentences ? '#ecfdf5' : '#fff1f2'}; color:${partGrade.rubricBreakdown.ptsSentences ? '#047857' : '#be123c'};">
+                ${partGrade.rubricBreakdown.ptsSentences ? '✅ +1đ' : '❌ 0đ'} Số câu (3–5 câu): Hiện có ${partGrade.rubricBreakdown.sentenceCount} câu
+              </div>
+              <div style="padding:7px 10px; border-radius:9px; background:${partGrade.rubricBreakdown.ptsKeywords >= 1 ? '#ecfdf5' : '#fff1f2'}; color:${partGrade.rubricBreakdown.ptsKeywords >= 1 ? '#047857' : '#be123c'};">
+                ${partGrade.rubricBreakdown.ptsKeywords === 2 ? '✅ +2đ' : (partGrade.rubricBreakdown.ptsKeywords === 1 ? '⚠️ +1đ' : '❌ 0đ')} Từ gợi ý: ${partGrade.rubricBreakdown.usedKeywords.length}/${partGrade.rubricBreakdown.kws.length} từ
+              </div>
+              <div style="padding:7px 10px; border-radius:9px; background:${partGrade.rubricBreakdown.ptsImperative ? '#ecfdf5' : '#fff1f2'}; color:${partGrade.rubricBreakdown.ptsImperative ? '#047857' : '#be123c'};">
+                ${partGrade.rubricBreakdown.ptsImperative ? '✅ +1đ' : '❌ 0đ'} Câu mệnh lệnh / chỉ dẫn
+              </div>
+              <div style="padding:7px 10px; border-radius:9px; background:${partGrade.rubricBreakdown.ptsPunct ? '#ecfdf5' : '#fff1f2'}; color:${partGrade.rubricBreakdown.ptsPunct ? '#047857' : '#be123c'};">
+                ${partGrade.rubricBreakdown.ptsPunct ? '✅ +1đ' : '❌ 0đ'} Viết hoa đầu câu &amp; dấu câu
+              </div>
+            </div>
+          ` : ''}
         </div>
-        ${kwHtml}
-        <div data-drop-writing="${ansKey}">
-          <textarea rows="5" data-ebook-writing="${ansKey}" data-writing-part="${pIdx}" placeholder="Con viết 3–5 câu bằng tiếng Anh vào đây nhé..." style="width:100%; border:2px solid #bae6fd; border-radius:16px; padding:14px; font-size:15px; font-weight:600; line-height:1.65; background:rgba(240,249,255,0.35);">${escapeHTML(val)}</textarea>
-        </div>
-        <div class="row-between" style="margin-top:8px; font-size:12.5px; font-weight:700; color:#64748b; flex-wrap:wrap; gap:8px;">
-          <span id="ebookWritingStats_${pIdx}">Số câu hiện tại: ${analysis.sentenceCount} câu · Đã dùng: ${analysis.usedKeywords.length}/${kws.length} từ</span>
-          ${part.sampleAnswer ? `<button type="button" style="border:0; background:transparent; color:#0284c7; font-weight:800; cursor:pointer;" data-toggle-sample="${pIdx}">${showSample ? '🙈 Ẩn bài mẫu' : '💡 Xem bài mẫu tham khảo'}</button>` : ''}
-        </div>
-        ${showSample && part.sampleAnswer ? `
-          <div style="margin-top:10px; padding:12px 14px; border-radius:14px; background:#ecfdf5; border:1px solid #a7f3d0; font-size:13.5px; font-weight:700; color:#065f46;">
-            <div style="font-size:11.5px; text-transform:uppercase; color:#047857; margin-bottom:3px;">🌟 Bài mẫu tham khảo:</div>
-            "${escapeHTML(part.sampleAnswer)}"
-          </div>
-        ` : ''}
-        ${wRes ? `<div class="ebook-fb-feedback ok" style="margin-top:12px; white-space:pre-line;">🤖 <b>Thỏ AI chấm phần viết (${partGrade.earned}/${partPoints} điểm):</b>\n${escapeHTML(wRes)}</div>` : ''}
       `;
     }
 
@@ -4361,7 +4501,6 @@ CẤU TRÚC JSON ĐẦU RA:
 
     updateEbookHeaderStats();
 
-    // Banner kết quả tổng sau khi nộp bài
     const banner = $('ebookScoreBanner');
     if (currentEbookGradeResult) {
       banner.style.display = 'block';
@@ -4380,38 +4519,36 @@ CẤU TRÚC JSON ĐẦU RA:
       banner.style.display = 'none';
     }
 
-    // Thanh chọn nhanh các trang (Part 1 .. Part N)
+    const partIcons = ['🖼️', '🐧', '🌪️', '🔗', '📖', '✍️'];
     const dotsBox = $('ebookPageDots');
     if (dotsBox) {
       dotsBox.innerHTML = parts.map((p, idx) => {
         const isAct = idx === currentEbookPageIdx;
         const isGraded = !!currentEbookPartGrades[idx];
+        const isDone = isPartCompleted(p, idx);
         const pMax = Number(p.points) || (p.items ? p.items.length : 5);
-        const scTxt = isGraded ? ` (${currentEbookPartGrades[idx].earned}/${pMax})` : '';
-        return `<button type="button" class="ebook-page-dot ${isAct ? 'active' : ''} ${isGraded ? 'graded' : ''}" data-goto-page="${idx}">Part ${p.partNumber || (idx + 1)}${scTxt}</button>`;
+        const scoreSuffix = isGraded ? ` (${currentEbookPartGrades[idx].earned}/${pMax})` : '';
+        const icon = partIcons[idx] || '📄';
+        return `<button type="button" class="binocs-part-tab ${isAct ? 'active' : (isDone || isGraded ? 'done' : '')}" data-goto-page="${idx}"><span>${icon}</span><span>Part ${p.partNumber || (idx + 1)}${scoreSuffix}</span></button>`;
       }).join('');
     }
 
-    // Thanh tiêu đề trang hiện tại
     const currentPart = parts[currentEbookPageIdx];
     const currentPartGrade = currentEbookPartGrades[currentEbookPageIdx] || null;
     const partMax = Number(currentPart.points) || (currentPart.items ? currentPart.items.length : 5);
+    const subTitleClean = String(currentPart.title || '').replace(/^part\s*\d+\s*[·\-–—:]?\s*/i, '').trim();
 
     $('ebookPageIndicator').textContent = `PAGE ${currentEbookPageIdx + 1} / ${parts.length}`;
-    $('ebookCurrentPartScoreTag').textContent = currentPartGrade
-      ? `✅ Đạt ${currentPartGrade.earned} / ${partMax} điểm`
-      : '';
+    $('ebookCurrentPartScoreTag').textContent = subTitleClean
+      ? `${subTitleClean}${currentPartGrade ? ` · ✅ ${currentPartGrade.earned}/${partMax} điểm` : ''}`
+      : (currentPartGrade ? `✅ Đạt ${currentPartGrade.earned} / ${partMax} điểm` : '');
 
     $('btnEbookPrevPage').disabled = currentEbookPageIdx === 0;
     $('btnEbookPrevPage').style.opacity = currentEbookPageIdx === 0 ? '0.45' : '1';
     $('btnEbookNextPage').disabled = currentEbookPageIdx === parts.length - 1;
     $('btnEbookNextPage').style.opacity = currentEbookPageIdx === parts.length - 1 ? '0.45' : '1';
 
-    const partsBox = $('ebookPartsContainer');
-    partsBox.classList.remove('ebook-page-fade');
-    void partsBox.offsetWidth;
-    partsBox.classList.add('ebook-page-fade');
-    partsBox.innerHTML = renderSinglePartHtml(currentPart, currentEbookPageIdx, currentPartGrade);
+    $('ebookPartsContainer').innerHTML = renderSinglePartHtml(currentPart, currentEbookPageIdx, currentPartGrade);
   }
 
   function persistEbookDraft() {
@@ -4419,240 +4556,40 @@ CẤU TRÚC JSON ĐẦU RA:
     localStorage.setItem(`ebook_answers_${currentSelectedEbookId}`, JSON.stringify(currentEbookUserAnswers));
     const badge = $('ebookAutoSaveBadge');
     if (badge) {
-      const now = new Date();
-      badge.textContent = `💾 Đã lưu tự động (${now.toTimeString().slice(0, 5)})`;
+      badge.textContent = '💾 Đã lưu tự động';
     }
     updateEbookHeaderStats();
   }
 
   document.addEventListener('change', e => {
-    const sel = e.target.closest('select[data-ebook-ans]');
+    const sel = e.target.closest('[data-ebook-ans]');
     if (sel) {
       currentEbookUserAnswers[sel.dataset.ebookAns] = sel.value;
-      selectedEbookChip = null;
-      selectedMatchLeft = null;
       persistEbookDraft();
       renderEbookWorkspace();
     }
   });
 
   document.addEventListener('input', e => {
-    const inp = e.target.closest('input[data-ebook-ans]');
+    const inp = e.target.closest('[data-ebook-ans]');
     if (inp) {
       currentEbookUserAnswers[inp.dataset.ebookAns] = inp.value;
       persistEbookDraft();
-      return;
     }
     const wInp = e.target.closest('[data-ebook-writing]');
-    if (wInp && currentEbookSchema) {
-      const ansKey = wInp.dataset.ebookWriting;
-      const pIdx = Number(wInp.dataset.writingPart);
-      currentEbookUserAnswers[ansKey] = wInp.value;
+    if (wInp) {
+      currentEbookUserAnswers[wInp.dataset.ebookWriting] = wInp.value;
       persistEbookDraft();
-
-      // Cập nhật trực tiếp chip từ khóa chuyển xanh & đếm số câu mà không làm mất con trỏ gõ
-      const part = currentEbookSchema.parts[pIdx];
-      const kws = part && Array.isArray(part.keywords) ? part.keywords : [];
-      const analysis = analyzeEbookWriting(wInp.value, kws);
-      const kwBox = $(`ebookWritingKwBox_${pIdx}`);
-      if (kwBox) {
-        kwBox.innerHTML = kws.map(k => {
-          const isHit = analysis.usedKeywords.includes(k);
-          return `<span class="ebook-kw-chip ${isHit ? 'hit' : ''}" draggable="true" data-drag-word="${escapeHTML(k)}" data-insert-writing="${ansKey}"><span>${isHit ? '✅' : '⬜'}</span> ${escapeHTML(k)}</span>`;
-        }).join('');
-      }
-      const statsEl = $(`ebookWritingStats_${pIdx}`);
-      if (statsEl) {
-        statsEl.textContent = `Số câu hiện tại: ${analysis.sentenceCount} câu · Đã dùng: ${analysis.usedKeywords.length}/${kws.length} từ`;
+      const card = wInp.closest('.ebook-q-row');
+      if (card) {
+        const lower = wInp.value.toLowerCase();
+        card.querySelectorAll('.binocs-chip').forEach(chip => {
+          const kw = chip.dataset.dragWord || '';
+          if (kw) chip.classList.toggle('used', lower.includes(kw.toLowerCase()));
+        });
       }
     }
   });
-
-  document.addEventListener('click', async e => {
-    // Phát Audio MP3 trực tiếp từ Drive qua Apps Script
-    const loadAudioBtn = e.target.closest('[data-load-audio-idx]');
-    if (loadAudioBtn) {
-      const idx = Number(loadAudioBtn.dataset.loadAudioIdx);
-      const au = currentEbookMediaBundle.audios[idx];
-      if (!au) return;
-      loadAudioBtn.disabled = true;
-      loadAudioBtn.textContent = '⏳ Đang tải âm thanh...';
-      const fileData = await fetchDriveFileBase64ViaAppsScript(au.id);
-      const slot = $(`ebookAudioSlot_${idx}`);
-      if (fileData && fileData.base64 && slot) {
-        const mime = fileData.mimeType || 'audio/mpeg';
-        slot.innerHTML = `<audio controls autoplay src="data:${mime};base64,${fileData.base64}" style="width:100%; height:36px;"></audio>`;
-      } else {
-        loadAudioBtn.disabled = false;
-        loadAudioBtn.textContent = '▶️ Nghe trực tiếp';
-        window.open(au.url, '_blank');
-      }
-      return;
-    }
-
-    // Phóng to ảnh Sơ đồ tư duy (Mindmap)
-    const openMindmap = e.target.closest('[data-open-mindmap-idx]');
-    if (openMindmap) {
-      const idx = Number(openMindmap.dataset.openMindmapIdx);
-      const mm = currentEbookMediaBundle.mindmaps[idx];
-      if (!mm) return;
-      $('ebookMindmapTitle').textContent = `🧠 ${mm.name}`;
-      $('ebookMindmapFullImg').src = mm.thumbUrl;
-      $('ebookMindmapExternalLink').href = mm.url;
-      $('ebookMindmapDialog').showModal();
-      fetchDriveFileBase64ViaAppsScript(mm.id).then(fData => {
-        if (fData && fData.base64) {
-          $('ebookMindmapFullImg').src = `data:${fData.mimeType || 'image/jpeg'};base64,${fData.base64}`;
-        }
-      });
-      return;
-    }
-
-    // Loa phát âm tiếng Anh
-    const speakBtn = e.target.closest('[data-speak-en]');
-    if (speakBtn) {
-      e.stopPropagation();
-      speakEnglishText(speakBtn.dataset.speakEn);
-      return;
-    }
-
-    // Chuyển trang sách điện tử
-    const gotoPage = e.target.closest('[data-goto-page]');
-    if (gotoPage) {
-      currentEbookPageIdx = Number(gotoPage.dataset.gotoPage) || 0;
-      selectedEbookChip = null;
-      selectedMatchLeft = null;
-      renderEbookWorkspace();
-      return;
-    }
-
-    // Nhảy từ Góc Bài Tập sang Bài tập điện tử
-    const jumpEbook = e.target.closest('[data-jump-ebook]');
-    if (jumpEbook) {
-      const key = jumpEbook.dataset.jumpEbook;
-      switchMainTab('ebook');
-      selectEbookItem(key);
-      return;
-    }
-
-    // Nhảy từ Góc Bài Tập sang Góc Tập Làm Văn
-    const jumpEssay = e.target.closest('[data-jump-essay]');
-    if (jumpEssay) {
-      const sheetKey = jumpEssay.dataset.jumpEssay;
-      switchMainTab('essay');
-      setTimeout(() => {
-        const targetId = 'sheet_' + sheetKey;
-        const found = essayListData.find(x => x.id === targetId || x.sheetTaskId === sheetKey);
-        if (found) selectEssayItem(found.id);
-      }, 250);
-      return;
-    }
-
-    // Chọn bài trong danh sách Bài tập điện tử
-    const selEbook = e.target.closest('[data-select-ebook]');
-    if (selEbook) {
-      selectEbookItem(selEbook.dataset.selectEbook);
-      return;
-    }
-
-    // Bấm chip từ khóa trong phần Writing để chèn nhanh vào đoạn văn
-    const writeKwChip = e.target.closest('[data-insert-writing]');
-    if (writeKwChip) {
-      const wKey = writeKwChip.dataset.insertWriting;
-      const kwText = writeKwChip.dataset.dragWord || '';
-      if (wKey && kwText) {
-        const prev = String(currentEbookUserAnswers[wKey] || '');
-        currentEbookUserAnswers[wKey] = prev ? (prev + ' ' + kwText) : kwText;
-        persistEbookDraft();
-        renderEbookWorkspace();
-      }
-      return;
-    }
-
-    // Bật/tắt bài mẫu tham khảo phần Writing
-    const toggleSampleBtn = e.target.closest('[data-toggle-sample]');
-    if (toggleSampleBtn) {
-      const pIdx = toggleSampleBtn.dataset.toggleSample;
-      currentEbookUserAnswers[`p${pIdx}_show_sample`] = !currentEbookUserAnswers[`p${pIdx}_show_sample`];
-      renderEbookWorkspace();
-      return;
-    }
-
-    // Bấm chọn chip từ trong Word Bank
-    const selectChipBtn = e.target.closest('[data-select-chip]');
-    if (selectChipBtn) {
-      const pIdx = Number(selectChipBtn.dataset.chipPart);
-      const word = selectChipBtn.dataset.selectChip;
-      if (selectedEbookChip && selectedEbookChip.pIdx === pIdx && selectedEbookChip.word === word) {
-        selectedEbookChip = null;
-      } else {
-        selectedEbookChip = { pIdx, word };
-      }
-      renderEbookWorkspace();
-      return;
-    }
-
-    // Chạm vào ô trống hoặc thẻ tranh để điền từ từ chip đang chọn
-    const clickFillEl = e.target.closest('[data-click-fill]');
-    if (clickFillEl && selectedEbookChip) {
-      const ansKey = clickFillEl.dataset.clickFill;
-      if (ansKey.startsWith(`p${selectedEbookChip.pIdx}_`)) {
-        currentEbookUserAnswers[ansKey] = selectedEbookChip.word;
-        selectedEbookChip = null;
-        persistEbookDraft();
-        renderEbookWorkspace();
-        return;
-      }
-    }
-
-    // Nối 2 cột Part 4: Bấm thẻ từ bên trái
-    const matchLeftEl = e.target.closest('[data-match-left-part]');
-    if (matchLeftEl) {
-      const pIdx = Number(matchLeftEl.dataset.matchLeftPart);
-      const iIdx = Number(matchLeftEl.dataset.matchLeftIdx);
-      if (selectedMatchLeft && selectedMatchLeft.pIdx === pIdx && selectedMatchLeft.iIdx === iIdx) {
-        selectedMatchLeft = null;
-      } else {
-        selectedMatchLeft = { pIdx, iIdx };
-      }
-      renderEbookWorkspace();
-      return;
-    }
-
-    // Nối 2 cột Part 4: Bấm thẻ nghĩa bên phải để gắn chữ cái
-    const matchRightEl = e.target.closest('[data-match-right-part]');
-    if (matchRightEl && selectedMatchLeft) {
-      const pIdx = Number(matchRightEl.dataset.matchRightPart);
-      const letter = matchRightEl.dataset.matchRightLetter;
-      if (selectedMatchLeft.pIdx === pIdx && letter) {
-        currentEbookUserAnswers[`p${pIdx}_q${selectedMatchLeft.iIdx}`] = letter;
-        selectedMatchLeft = null;
-        persistEbookDraft();
-        renderEbookWorkspace();
-      }
-      return;
-    }
-
-    // Nút True / False
-    const tfBtn = e.target.closest('[data-tf-ans]');
-    if (tfBtn) {
-      currentEbookUserAnswers[tfBtn.dataset.tfAns] = tfBtn.dataset.tfVal;
-      persistEbookDraft();
-      renderEbookWorkspace();
-      return;
-    }
-
-    // Nút Multiple Choice
-    const mcBtn = e.target.closest('[data-mc-ans]');
-    if (mcBtn) {
-      currentEbookUserAnswers[mcBtn.dataset.mcAns] = mcBtn.dataset.mcVal;
-      persistEbookDraft();
-      renderEbookWorkspace();
-      return;
-    }
-  });
-
-  let draggedEbookWord = '';
 
   document.addEventListener('dragstart', e => {
     const chip = e.target.closest('[data-drag-word]');
@@ -4668,12 +4605,12 @@ CẤU TRÚC JSON ĐẦU RA:
     const target = e.target.closest('[data-drop-target], [data-drop-writing], [data-ebook-ans]');
     if (!target) return;
     e.preventDefault();
-    const card = target.closest('.ebook-pic-card, .ebook-q-row, .ebook-cloze-blank');
+    const card = target.closest('.binocs-card, .ebook-q-row');
     if (card) card.classList.add('drag-over');
   });
 
   document.addEventListener('dragleave', e => {
-    const card = e.target.closest('.ebook-pic-card, .ebook-q-row, .ebook-cloze-blank');
+    const card = e.target.closest('.binocs-card, .ebook-q-row');
     if (card) card.classList.remove('drag-over');
   });
 
@@ -4702,18 +4639,143 @@ CẤU TRÚC JSON ĐẦU RA:
     const ansKey = target.dataset.dropTarget || (target.matches('[data-ebook-ans]') ? target.dataset.ebookAns : '');
     if (ansKey) {
       currentEbookUserAnswers[ansKey] = word;
-      selectedEbookChip = null;
       persistEbookDraft();
       renderEbookWorkspace();
-      toast(`Đã thả từ "${word}"!`);
+    }
+  });
+
+  document.addEventListener('click', async e => {
+    const loadAudioBtn = e.target.closest('[data-load-audio-idx]');
+    if (loadAudioBtn) {
+      const idx = Number(loadAudioBtn.dataset.loadAudioIdx);
+      const au = currentEbookMediaBundle.audios[idx];
+      if (!au) return;
+      loadAudioBtn.disabled = true;
+      loadAudioBtn.textContent = '⏳ Đang tải âm thanh...';
+      const fileData = await fetchDriveFileBase64ViaAppsScript(au.id);
+      const slot = $(`ebookAudioSlot_${idx}`);
+      if (fileData && fileData.base64 && slot) {
+        const mime = fileData.mimeType || 'audio/mpeg';
+        slot.innerHTML = `<audio controls autoplay src="data:${mime};base64,${fileData.base64}" style="width:100%; height:36px;"></audio>`;
+      } else {
+        loadAudioBtn.disabled = false;
+        loadAudioBtn.textContent = '▶️ Nghe trực tiếp';
+        window.open(au.url, '_blank');
+      }
+      return;
+    }
+
+    const openMindmap = e.target.closest('[data-open-mindmap-idx]');
+    if (openMindmap) {
+      const idx = Number(openMindmap.dataset.openMindmapIdx);
+      const mm = currentEbookMediaBundle.mindmaps[idx];
+      if (!mm) return;
+      $('ebookMindmapTitle').textContent = `🧠 ${mm.name}`;
+      $('ebookMindmapFullImg').src = mm.thumbUrl;
+      $('ebookMindmapExternalLink').href = mm.url;
+      $('ebookMindmapDialog').showModal();
+      fetchDriveFileBase64ViaAppsScript(mm.id).then(fData => {
+        if (fData && fData.base64) {
+          $('ebookMindmapFullImg').src = `data:${fData.mimeType || 'image/jpeg'};base64,${fData.base64}`;
+        }
+      });
+      return;
+    }
+
+    const speakBtn = e.target.closest('[data-speak-en]');
+    if (speakBtn) {
+      e.stopPropagation();
+      speakEnglishText(speakBtn.dataset.speakEn);
+      return;
+    }
+
+    const gotoPage = e.target.closest('[data-goto-page]');
+    if (gotoPage) {
+      currentEbookPageIdx = Number(gotoPage.dataset.gotoPage) || 0;
+      renderEbookWorkspace();
+      return;
+    }
+
+    // Bấm chọn từ bên trái ở Part 4 (Matching)
+    const matchLeft = e.target.closest('[data-match-left]');
+    if (matchLeft) {
+      const [pStr, iStr] = matchLeft.dataset.matchLeft.split(':');
+      const pIdx = Number(pStr), iIdx = Number(iStr);
+      if (selectedEbookMatchLeft && selectedEbookMatchLeft.pIdx === pIdx && selectedEbookMatchLeft.iIdx === iIdx) {
+        selectedEbookMatchLeft = null;
+      } else {
+        selectedEbookMatchLeft = { pIdx, iIdx };
+      }
+      renderEbookWorkspace();
+      return;
+    }
+
+    // Bấm chọn nghĩa bên phải để nối ở Part 4 (Matching)
+    const matchRight = e.target.closest('[data-match-right]');
+    if (matchRight && selectedEbookMatchLeft) {
+      const [pStr, letter] = matchRight.dataset.matchRight.split(':');
+      const pIdx = Number(pStr);
+      if (selectedEbookMatchLeft.pIdx === pIdx) {
+        currentEbookUserAnswers[`p${pIdx}_q${selectedEbookMatchLeft.iIdx}`] = letter;
+        selectedEbookMatchLeft = null;
+        persistEbookDraft();
+        renderEbookWorkspace();
+      }
+      return;
+    }
+
+    // Bấm vào ô đích sau khi đã chọn chip từ Word Bank
+    const fillTarget = e.target.closest('[data-click-fill]');
+    if (fillTarget && selectedEbookWordChip && selectedEbookWordChip.pIdx === currentEbookPageIdx) {
+      const ansKey = fillTarget.dataset.clickFill;
+      currentEbookUserAnswers[ansKey] = selectedEbookWordChip.word;
+      selectedEbookWordChip = null;
+      persistEbookDraft();
+      renderEbookWorkspace();
+      return;
+    }
+
+    // Bấm chip ngân hàng từ: chọn chip (hoặc điền nhanh vào ô trống tiếp theo)
+    const wbChip = e.target.closest('[data-wb-word]');
+    if (wbChip && wbChip.dataset.wbWord && currentEbookSchema) {
+      const pIdx = Number(wbChip.dataset.wbPart);
+      const word = wbChip.dataset.wbWord;
+      const part = currentEbookSchema.parts[pIdx];
+      if (part && Array.isArray(part.items)) {
+        const emptyIdx = part.items.findIndex((_, idx) => !String(currentEbookUserAnswers[`p${pIdx}_q${idx}`] || '').trim());
+        if (emptyIdx !== -1) {
+          currentEbookUserAnswers[`p${pIdx}_q${emptyIdx}`] = word;
+          selectedEbookWordChip = null;
+          persistEbookDraft();
+          renderEbookWorkspace();
+        } else {
+          selectedEbookWordChip = (selectedEbookWordChip && selectedEbookWordChip.word === word) ? null : { pIdx, word };
+          renderEbookWorkspace();
+        }
+      }
+      return;
+    }
+
+    const tfBtn = e.target.closest('[data-tf-ans]');
+    if (tfBtn) {
+      currentEbookUserAnswers[tfBtn.dataset.tfAns] = tfBtn.dataset.tfVal;
+      persistEbookDraft();
+      renderEbookWorkspace();
+      return;
+    }
+
+    const mcBtn = e.target.closest('[data-mc-ans]');
+    if (mcBtn) {
+      currentEbookUserAnswers[mcBtn.dataset.mcAns] = mcBtn.dataset.mcVal;
+      persistEbookDraft();
+      renderEbookWorkspace();
+      return;
     }
   });
 
   $('btnEbookPrevPage')?.addEventListener('click', () => {
     if (currentEbookPageIdx > 0) {
       currentEbookPageIdx--;
-      selectedEbookChip = null;
-      selectedMatchLeft = null;
       renderEbookWorkspace();
     }
   });
@@ -4721,8 +4783,6 @@ CẤU TRÚC JSON ĐẦU RA:
   $('btnEbookNextPage')?.addEventListener('click', () => {
     if (currentEbookSchema && currentEbookPageIdx < (currentEbookSchema.parts || []).length - 1) {
       currentEbookPageIdx++;
-      selectedEbookChip = null;
-      selectedMatchLeft = null;
       renderEbookWorkspace();
     }
   });
@@ -4743,7 +4803,10 @@ CẤU TRÚC JSON ĐẦU RA:
   $('btnEbookRegenerate')?.addEventListener('click', async () => {
     if (!currentSelectedEbookId) return;
     const ok = await showCustomConfirm("AI sẽ đọc lại file PDF và dựng lại sách bài tập mới. Tiếp tục nhé?", "AI tạo lại đề", "🤖");
-    if (ok) selectEbookItem(currentSelectedEbookId, true);
+    if (ok) {
+      localStorage.removeItem(`ebook_schema_${currentSelectedEbookId}`);
+      selectEbookItem(currentSelectedEbookId, true);
+    }
   });
 
   async function handleResetEbook() {
@@ -4754,8 +4817,6 @@ CẤU TRÚC JSON ĐẦU RA:
       currentEbookGradeResult = null;
       currentEbookPartGrades = {};
       currentEbookPageIdx = 0;
-      selectedEbookChip = null;
-      selectedMatchLeft = null;
       localStorage.removeItem(`ebook_answers_${currentSelectedEbookId}`);
       localStorage.removeItem(`ebook_grade_${currentSelectedEbookId}`);
       renderEbookWorkspace();
@@ -4811,13 +4872,15 @@ Trả về JSON duy nhất: { "score": <số từ 0 đến ${maxP}>, "feedback":
     const partMax = Number(part.points) || (part.items ? part.items.length : 5);
     if (part.type === 'writing') {
       const wText = currentEbookUserAnswers[`p${pIdx}_writing`] || '';
+      const breakdown = analyzeEbookWritingLocally(part, wText);
       const wGraded = await gradeWritingWithAI(part, wText);
       return {
         title: part.title || `Part ${pIdx + 1}`,
         earned: wGraded.score,
         max: partMax,
         writingText: wText,
-        writingFeedback: wGraded.feedback
+        writingFeedback: wGraded.feedback,
+        rubricBreakdown: breakdown
       };
     }
     const items = Array.isArray(part.items) ? part.items : [];
@@ -4847,7 +4910,6 @@ Trả về JSON duy nhất: { "score": <số từ 0 đến ${maxP}>, "feedback":
     };
   }
 
-  // Nút "✨ Chấm phần này" trên trang hiện tại
   $('btnEbookGradePage')?.addEventListener('click', async () => {
     if (!currentEbookSchema) return;
     const btn = $('btnEbookGradePage');
@@ -4865,7 +4927,6 @@ Trả về JSON duy nhất: { "score": <số từ 0 đến ${maxP}>, "feedback":
     }
   });
 
-  // Nút "🏆 Nộp bài & Chấm điểm" toàn bộ bài
   async function handleFullEbookSubmit() {
     if (!currentSelectedEbookId || !currentEbookSchema) return;
     const item = getEbookTasksList().find(x => x.key === currentSelectedEbookId);
@@ -4917,7 +4978,6 @@ Trả về JSON duy nhất: { "score": <số từ 0 đến ${maxP}>, "feedback":
         saveTaskMetaCache(metaCache);
       }
 
-      // 1. Cập nhật trạng thái bên Góc Bài Tập -> "Chờ mẹ duyệt"
       if (sb && item.taskId && !String(item.taskId).startsWith('local_')) {
         const noteText = `📱 Bài tập tiếng Anh · Điểm: ${scoreDisplay}`;
         const existingSub = state.submissions.find(s => String(s.task_id) === String(item.taskId));
@@ -4928,7 +4988,6 @@ Trả về JSON duy nhất: { "score": <số từ 0 đến ${maxP}>, "feedback":
         }
       }
 
-      // 2. Ghi điểm lên cột score và cộng điểm thưởng points trên Google Sheet Gochoctap
       const scriptUrl = getAppsScriptUrl();
       if (scriptUrl && item.sheetId) {
         try {
@@ -4946,7 +5005,6 @@ Trả về JSON duy nhất: { "score": <số từ 0 đến ${maxP}>, "feedback":
         } catch (postErr) {}
       }
 
-      // 3. Báo Telegram cho Mẹ
       sendTelegramAlert(`${item.title} (Bài tập tiếng Anh)`, `Con đã hoàn thành bài! Điểm: ${scoreDisplay}`);
 
       renderEbookWorkspace();
@@ -4994,7 +5052,6 @@ Trả về JSON duy nhất: { "score": <số từ 0 đến ${maxP}>, "feedback":
     return y;
   }
 
-  // 1. Chụp Ảnh Phiếu Kết Quả (Đăng Facebook - Retina 2x)
   function buildEbookFacebookCardDataUrl() {
     const item = getEbookTasksList().find(x => x.key === currentSelectedEbookId);
     const grade = currentEbookGradeResult;
@@ -5111,7 +5168,6 @@ Trả về JSON duy nhất: { "score": <số từ 0 đến ${maxP}>, "feedback":
     return canvas.toDataURL('image/png');
   }
 
-  // 2. Chụp Toàn Bộ Bài Làm (Full PNG - Retina 2x)
   function buildEbookFullWorksheetDataUrl() {
     const item = getEbookTasksList().find(x => x.key === currentSelectedEbookId);
     if (!item || !currentEbookSchema) return '';
@@ -5221,7 +5277,6 @@ Trả về JSON duy nhất: { "score": <số từ 0 đến ${maxP}>, "feedback":
     $('ebookShareDialog').showModal();
   });
 
-  // 3 & 4. Xuất File PDF (Khổ A4) & In Bài Làm
   function buildPrintableWorksheetHtml() {
     const item = getEbookTasksList().find(x => x.key === currentSelectedEbookId);
     if (!item || !currentEbookSchema) return '';
@@ -5293,7 +5348,6 @@ Trả về JSON duy nhất: { "score": <số từ 0 đến ${maxP}>, "feedback":
   });
   $('btnEbookPrint')?.addEventListener('click', triggerPrintA4);
 
-  // 5. Xuất File Báo Cáo Word (.doc)
   $('btnEbookExportDoc')?.addEventListener('click', () => {
     if (!currentEbookSchema) return;
     const item = getEbookTasksList().find(x => x.key === currentSelectedEbookId);
