@@ -4112,8 +4112,10 @@ QUY TẮC BẮT BUỘC:
 
 CẤU TRÚC JSON ĐẦU RA:
 {
+  "brandTitle": "Tên sách hoặc bộ tài liệu từ file PDF (ví dụ: Prepare 2, Campath 3, Binocs Cùng Linh...)",
+  "badge": "Nhãn ngắn ở góc phải (ví dụ: UNIT 1, WEEK 02, BÀI 1...)",
   "title": "${item.title.replace(/"/g, '\\"')}",
-  "subtitle": "Watch · Read · Speak · Write",
+  "subtitle": "Mô tả ngắn tương ứng với sách/bài",
   "totalPoints": 35,
   "parts": [
     {
@@ -4557,13 +4559,23 @@ CẤU TRÚC JSON ĐẦU RA:
     const completedParts = parts.filter((p, idx) => isPartCompleted(p, idx)).length;
     const totalMax = computeTotalMaxPoints(currentEbookSchema);
 
-    const rawTitle = currentEbookSchema.title || 'Week 01';
-    const weekMatch = rawTitle.match(/(week\s*\d+|tuần\s*\d+)/i);
-    const weekTag = weekMatch ? weekMatch[0].toUpperCase() : 'WEEK 01';
-    $('ebookBookHeading').textContent = currentEbookSchema.brandTitle || 'Binocs Cùng Linh';
-    $('ebookSubTitleText').textContent = 'TeamXomLa-English · Watch · Read · Speak · Write';
+    const activeItem = getEbookTasksList().find(x => x.key === currentSelectedEbookId);
+    const rawTitle = String(currentEbookSchema.title || (activeItem && activeItem.title) || '').trim();
+    const isBinocs = /binocs|week\s*0?\d|tuần\s*0?\d/i.test(`${rawTitle} ${currentEbookSchema.brandTitle || ''}`);
+
+    const dynamicHeading = currentEbookSchema.brandTitle
+      || (isBinocs ? 'Binocs Cùng Linh' : (rawTitle || 'Sách Bài Tập Điện Tử'));
+    const dynamicSub = currentEbookSchema.subtitle
+      || (isBinocs ? 'TeamXomLa-English · Watch · Read · Speak · Write' : `${(activeItem && activeItem.subject) || 'Tiếng Anh'} · ${rawTitle || 'Bài tập tương tác'}`);
+
+    const weekMatch = rawTitle.match(/(?:week|tuần|unit|bài|lesson|part)\s*0?\d+/i);
+    const dynamicBadge = currentEbookSchema.badge
+      || (weekMatch ? weekMatch[0].toUpperCase() : (rawTitle ? rawTitle.slice(0, 18).toUpperCase() : 'BÀI TẬP'));
+
+    $('ebookBookHeading').textContent = dynamicHeading;
+    $('ebookSubTitleText').textContent = dynamicSub;
     if ($('binocsWeekBadge')) {
-      $('binocsWeekBadge').textContent = weekTag;
+      $('binocsWeekBadge').textContent = dynamicBadge;
     }
     if ($('ebookProgressLabel')) $('ebookProgressLabel').textContent = `Tiến độ hoàn thành: ${completedParts}/${totalParts} phần`;
     const pct = totalParts > 0 ? Math.round((completedParts / totalParts) * 100) : 0;
@@ -5770,9 +5782,12 @@ Trả về JSON duy nhất: { "score": <số từ 0 đến ${maxP}>, "feedback":
     const scoreStr = currentEbookGradeResult
       ? `${currentEbookGradeResult.scoreEarned} / ${totalMax}`
       : (gradedParts.length > 0 ? `${Math.round(partialSum * 10) / 10} / ${totalMax}` : `___ / ${totalMax}`);
-    const rawTitle = currentEbookSchema.title || item.title || 'Week 01';
-    const weekMatch = rawTitle.match(/(week\s*\d+|tuần\s*\d+)/i);
-    const weekBadgeText = weekMatch ? weekMatch[0].toUpperCase() : 'WEEK 01';
+    const rawTitle = String(currentEbookSchema.title || item.title || '').trim();
+    const isBinocsPrint = /binocs|week\s*0?\d|tuần\s*0?\d/i.test(`${rawTitle} ${currentEbookSchema.brandTitle || ''}`);
+    const printHeading = currentEbookSchema.brandTitle || (isBinocsPrint ? 'Binocs Cùng Linh' : (rawTitle || 'Sách Bài Tập Điện Tử'));
+    const printSub = currentEbookSchema.subtitle || (isBinocsPrint ? 'TeamXomLa-English · Watch · Read · Speak · Write' : `${item.subject || 'Tiếng Anh'} · ${rawTitle}`);
+    const weekMatch = rawTitle.match(/(?:week|tuần|unit|bài|lesson|part)\s*0?\d+/i);
+    const weekBadgeText = currentEbookSchema.badge || (weekMatch ? weekMatch[0].toUpperCase() : (rawTitle ? rawTitle.slice(0, 18).toUpperCase() : 'BÀI TẬP'));
     const customLogo = getSavedEbookLogoDataUrl();
     const liveSvg = $('ebookDefaultLogoSvg');
     const logoHtml = customLogo
@@ -5787,8 +5802,8 @@ Trả về JSON duy nhất: { "score": <số từ 0 đến ${maxP}>, "feedback":
           <div style="display:flex;align-items:center;gap:12px;">
             ${logoHtml}
             <div>
-              <div style="margin:0;color:#15803d;font-size:21px;font-weight:900;line-height:1.15;">Binocs Cùng Linh</div>
-              <div style="font-size:12.5px;font-weight:700;color:#64748b;margin-top:2px;">TeamXomLa-English · Watch · Read · Speak · Write</div>
+              <div style="margin:0;color:#15803d;font-size:21px;font-weight:900;line-height:1.15;">${escapeHTML(printHeading)}</div>
+              <div style="font-size:12.5px;font-weight:700;color:#64748b;margin-top:2px;">${escapeHTML(printSub)}</div>
             </div>
           </div>
           <span style="background:#fbbf24;color:#ffffff;font-weight:900;font-size:12px;padding:5px 14px;border-radius:999px;">${escapeHTML(weekBadgeText)}</span>
