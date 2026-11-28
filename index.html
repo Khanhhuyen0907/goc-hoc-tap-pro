@@ -3044,6 +3044,39 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     if (url || scriptUrl) syncGoogleSheetsToSupabase();
   };
 
+
+  const DEFAULT_ROOT_DRIVE_URL = "https://drive.google.com/drive/folders/11CZej8ED8jYDyXj1DaFpOjrHXKJhoWAV";
+
+  async function fetchLessonBundleViaAppsScript(detailUrl, answerKeyUrl = '') {
+    const scriptUrl = getAppsScriptUrl();
+    if (!scriptUrl || !scriptUrl.startsWith('http')) {
+      throw new Error("NO_SCRIPT_URL");
+    }
+    const cleanUrl = String(detailUrl || '').trim();
+    if (!cleanUrl) {
+      throw new Error("NO_DETAIL_URL");
+    }
+    const sep = scriptUrl.indexOf('?') !== -1 ? '&' : '?';
+    const reqUrl = `${scriptUrl}${sep}action=getLessonBundle&url=${encodeURIComponent(cleanUrl)}&keyUrl=${encodeURIComponent(String(answerKeyUrl || '').trim())}`;
+    const res = await fetch(reqUrl);
+    if (!res.ok) {
+      throw new Error(`HTTP_${res.status}`);
+    }
+    const data = await res.json();
+    if (!data || data.ok === false || !data.worksheetBase64) {
+      throw new Error((data && data.error) || "NO_WORKSHEET_PDF");
+    }
+    return {
+      worksheetName: data.worksheetName || '',
+      worksheetBase64: data.worksheetBase64,
+      answerKeyName: data.answerKeyName || '',
+      answerKeyBase64: data.answerKeyBase64 || '',
+      audios: Array.isArray(data.audios) ? data.audios : [],
+      mindmaps: Array.isArray(data.mindmaps) ? data.mindmaps : [],
+      videos: Array.isArray(data.videos) ? data.videos : []
+    };
+  }
+
   async function syncGoogleSheetsToSupabase(silent = false) {
     const rawUrl = getStoredSheetUrl();
     const scriptUrl = getAppsScriptUrl();
@@ -3055,6 +3088,10 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
       const tasksToUpsert = [];
 
       if (scriptUrl && scriptUrl.startsWith('http')) {
+        try {
+          const scanSep = scriptUrl.indexOf('?') !== -1 ? '&' : '?';
+          await fetch(`${scriptUrl}${scanSep}action=scanDrive`);
+        } catch (scanErr) {}
         const res = await fetch(scriptUrl);
         const items = await res.json();
         if (Array.isArray(items) && items.length > 0) {
@@ -4006,7 +4043,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
     box.innerHTML = `
       <div class="ebook-media-hub">
         <div class="row-between" style="flex-wrap:wrap; gap:6px;">
-          <span style="font-weight:900; font-size:13.5px; color:#15803d;">🎒 Học liệu đi kèm từ cô giáo (Audio · Mindmap · Video)</span>
+          <span style="font-weight:900; font-size:13.5px; color:#15803d;">🎒 Học liệu đi kèm (Audio · Mindmap · Video)</span>
           <a href="${escapeHTML(driveFolderUrl)}" target="_blank" rel="noopener noreferrer" class="small-note" style="font-weight:800; color:#0284c7; text-decoration:none;">📂 Thư mục bài học Drive ↗</a>
         </div>
         <div class="ebook-media-grid">${cardsHtml}</div>
@@ -5007,6 +5044,25 @@ CẤU TRÚC JSON ĐẦU RA:
       return;
     }
     // Nhảy từ Góc Bài Tập sang Bài tập điện tử và mở đúng bài tương ứng
+    const jumpEssay = e.target.closest('[data-jump-essay]');
+    if (jumpEssay) {
+      const rawKey = jumpEssay.dataset.jumpEssay;
+      const matchedTask = state.tasks.find(t => String(t.id) === String(rawKey) || String(t.sheet_id) === String(rawKey));
+      switchMainTab('essay');
+      if (matchedTask) {
+        const eid = 'sheet_' + (matchedTask.sheet_id || matchedTask.id);
+        setTimeout(() => {
+          if (essayListData.some(x => x.id === eid)) {
+            selectEssayItem(eid);
+          } else {
+            const byTitle = essayListData.find(x => x.tieuDe.toLowerCase().trim() === String(matchedTask.title || '').toLowerCase().trim());
+            if (byTitle) selectEssayItem(byTitle.id);
+          }
+        }, 150);
+      }
+      return;
+    }
+
     const jumpEbook = e.target.closest('[data-jump-ebook]');
     if (jumpEbook) {
       const key = jumpEbook.dataset.jumpEbook;
@@ -5032,9 +5088,28 @@ CẤU TRÚC JSON ĐẦU RA:
         saveTaskMetaCache(metaCache);
       }
 
+      if (matchedTask) {
+        const metaCache = getTaskMetaCache();
+        const cacheKey = targetKey || String(matchedTask.id);
+        metaCache[cacheKey] = {
+          ...(metaCache[cacheKey] || {}),
+          sheet_id: cacheKey,
+          title: matchedTask.title,
+          subject: matchedTask.subject || 'Tiếng Anh',
+          date: matchedTask.task_date || '',
+          detail: matchedTask.detail || '',
+          points: Number(matchedTask.points) || 2,
+          tab: 'Bài tập điện tử'
+        };
+        saveTaskMetaCache(metaCache);
+      }
       switchMainTab('ebook');
       const finalItems = getEbookTasksList();
-      const chosenKey = (matchedEbook && matchedEbook.key) || (finalItems.find(x => x.key === targetKey)?.key) || (finalItems[0]?.key) || targetKey;
+      const chosenKey = (matchedEbook && matchedEbook.key)
+        || (matchedTask && finalItems.find(x => x.title.toLowerCase().trim() === String(matchedTask.title || '').toLowerCase().trim())?.key)
+        || (finalItems.find(x => x.key === targetKey)?.key)
+        || (finalItems[0]?.key)
+        || targetKey;
       if (chosenKey) {
         selectEbookItem(chosenKey);
         setTimeout(() => {
