@@ -4689,6 +4689,47 @@ CẤU TRÚC JSON ĐẦU RA:
       return;
     }
 
+    // Nhảy từ Góc Bài Tập sang Bài tập điện tử và mở đúng bài tương ứng
+    const jumpEbook = e.target.closest('[data-jump-ebook]');
+    if (jumpEbook) {
+      const key = jumpEbook.dataset.jumpEbook;
+      switchMainTab('ebook');
+      if (key) {
+        selectEbookItem(key);
+        setTimeout(() => {
+          const activeCard = document.querySelector(`.ebook-item-card[data-select-ebook="${CSS.escape(key)}"]`);
+          if (activeCard) activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 120);
+      }
+      return;
+    }
+
+    // Nhảy từ Góc Bài Tập sang Góc Tập Làm Văn và mở đúng bài tương ứng
+    const jumpEssay = e.target.closest('[data-jump-essay]');
+    if (jumpEssay) {
+      const sheetKey = jumpEssay.dataset.jumpEssay;
+      switchMainTab('essay');
+      setTimeout(() => {
+        const targetId = 'sheet_' + sheetKey;
+        const found = essayListData.find(x => x.id === targetId || String(x.sheetTaskId) === String(sheetKey));
+        if (found) {
+          selectEssayItem(found.id);
+          setTimeout(() => {
+            const activeCard = document.querySelector(`.essay-item-card[data-essay-id="${CSS.escape(found.id)}"]`);
+            if (activeCard) activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 120);
+        }
+      }, 250);
+      return;
+    }
+
+    // Chọn bài trong danh sách Bài tập điện tử bên cột trái
+    const selEbook = e.target.closest('[data-select-ebook]');
+    if (selEbook) {
+      selectEbookItem(selEbook.dataset.selectEbook);
+      return;
+    }
+
     const gotoPage = e.target.closest('[data-goto-page]');
     if (gotoPage) {
       currentEbookPageIdx = Number(gotoPage.dataset.gotoPage) || 0;
