@@ -3214,6 +3214,19 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
       }
 
       saveTaskMetaCache(metaCache);
+      const validEbookKeys = new Set(
+        Object.values(metaCache)
+          .filter(m => normalizeTabType(m.tab) === 'Bài tập điện tử')
+          .map(m => String(m.sheet_id))
+      );
+      Object.keys(localStorage).forEach(k => {
+        if (k.startsWith('ebook_schema_') || k.startsWith('ebook_media_')) {
+          const idPart = k.replace(/^ebook_(schema|media)_/, '');
+          if (!validEbookKeys.has(idPart)) {
+            localStorage.removeItem(k);
+          }
+        }
+      });
       const totalSynced = Object.keys(metaCache).length;
       if (totalSynced === 0) throw new Error("Chưa có dòng bài tập nào trong Gochoctap.");
       if (sb && tasksToUpsert.length > 0) {
@@ -3358,7 +3371,7 @@ dialog::backdrop{background:rgba(60,36,48,.4);backdrop-filter:blur(3px)}
         : '';
 
       let jumpTabBtnHtml = '';
-      const isEnglishOrEbook = targetTab === 'Bài tập điện tử' || /tiếng anh|binocs|week\s*0?\d|ebook/i.test(`${t.subject || ''} ${t.title || ''} ${t.detail || ''}`);
+      const isEnglishOrEbook = targetTab === 'Bài tập điện tử';
       if (isEnglishOrEbook) {
         jumpTabBtnHtml = `<div style="margin-top:6px;"><button type="button" class="btn-quiz" style="background:#e3f2ff; color:#1558b0; border-color:#b6d7ff;" data-jump-ebook="${escapeHTML(t.sheet_id || t.id)}">📱 ${isApproved || isPending ? 'Xem / Làm lại bài tập điện tử' : 'Làm bài tập điện tử ngay →'}</button></div>`;
       } else if (targetTab === 'Góc tập làm văn') {
@@ -5077,23 +5090,7 @@ CẤU TRÚC JSON ĐẦU RA:
       const ebookItems = getEbookTasksList();
       const matchedEbook = ebookItems.find(x => x.key === targetKey || x.taskId === key || (matchedTask && x.title === matchedTask.title));
 
-      if (matchedTask && !matchedEbook && normalizeTabType(meta.tab) !== 'Bài tập điện tử') {
-        const metaCache = getTaskMetaCache();
-        const cacheKey = targetKey || String(matchedTask.id);
-        metaCache[cacheKey] = {
-          ...(metaCache[cacheKey] || {}),
-          sheet_id: targetKey || String(matchedTask.id),
-          title: matchedTask.title,
-          subject: matchedTask.subject || 'Tiếng Anh',
-          date: matchedTask.task_date || '',
-          detail: matchedTask.detail || '',
-          points: Number(matchedTask.points) || 2,
-          tab: 'Bài tập điện tử'
-        };
-        saveTaskMetaCache(metaCache);
-      }
-
-      if (matchedTask) {
+      if (matchedTask && normalizeTabType(meta.tab) === 'Bài tập điện tử') {
         const metaCache = getTaskMetaCache();
         const cacheKey = targetKey || String(matchedTask.id);
         metaCache[cacheKey] = {
@@ -5107,6 +5104,19 @@ CẤU TRÚC JSON ĐẦU RA:
           tab: 'Bài tập điện tử'
         };
         saveTaskMetaCache(metaCache);
+      const validEbookKeys = new Set(
+        Object.values(metaCache)
+          .filter(m => normalizeTabType(m.tab) === 'Bài tập điện tử')
+          .map(m => String(m.sheet_id))
+      );
+      Object.keys(localStorage).forEach(k => {
+        if (k.startsWith('ebook_schema_') || k.startsWith('ebook_media_')) {
+          const idPart = k.replace(/^ebook_(schema|media)_/, '');
+          if (!validEbookKeys.has(idPart)) {
+            localStorage.removeItem(k);
+          }
+        }
+      });
       }
       switchMainTab('ebook');
       const finalItems = getEbookTasksList();
@@ -5420,6 +5430,19 @@ Trả về JSON duy nhất: { "score": <số từ 0 đến ${maxP}>, "feedback":
       if (metaCache[item.key]) {
         metaCache[item.key].score = scoreDisplay;
         saveTaskMetaCache(metaCache);
+      const validEbookKeys = new Set(
+        Object.values(metaCache)
+          .filter(m => normalizeTabType(m.tab) === 'Bài tập điện tử')
+          .map(m => String(m.sheet_id))
+      );
+      Object.keys(localStorage).forEach(k => {
+        if (k.startsWith('ebook_schema_') || k.startsWith('ebook_media_')) {
+          const idPart = k.replace(/^ebook_(schema|media)_/, '');
+          if (!validEbookKeys.has(idPart)) {
+            localStorage.removeItem(k);
+          }
+        }
+      });
       }
 
       if (sb && item.taskId && !String(item.taskId).startsWith('local_')) {
